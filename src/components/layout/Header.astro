@@ -38,6 +38,7 @@ function isTrainingCoursesCurrent(): boolean {
 
 function submenuItemCurrent(path: string): boolean {
   if (path === '/programs/') return isTrainingCoursesCurrent();
+  if (path.includes('#')) return false;
   return isCurrent(path);
 }
 ---

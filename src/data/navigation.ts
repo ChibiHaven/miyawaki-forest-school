@@ -21,7 +21,7 @@ export const coursesNav: NavItem[] = [
   },
   {
     id: 'instructors',
-    path: '/programs/instructors/',
+    path: '/programs/#instructors',
     labels: { th: 'วิทยากร', en: 'Instructors', zh: '讲师', ja: '講師' },
   },
   {

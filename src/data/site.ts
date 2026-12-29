@@ -96,9 +96,12 @@ export function assetSrcset(srcset: string | undefined): string | undefined {
 }
 
 export function withBase(path: string, locale: Locale): string {
-  const clean = path.startsWith('/') ? path : `/${path}`;
+  const hashIndex = path.indexOf('#');
+  const hash = hashIndex === -1 ? '' : path.slice(hashIndex);
+  const withoutHash = hashIndex === -1 ? path : path.slice(0, hashIndex) || '/';
+  const clean = withoutHash.startsWith('/') ? withoutHash : `/${withoutHash}`;
   const local = clean === '/' ? `/${locale}/` : `/${locale}${clean.endsWith('/') ? clean : `${clean}/`}`;
-  return withDeployBase(local);
+  return `${withDeployBase(local)}${hash}`;
 }
 
 export function switchLocalePath(pathname: string, next: Locale): string {
