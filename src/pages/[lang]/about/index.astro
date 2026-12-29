@@ -38,11 +38,17 @@ const aboutRecords = recordsForSection('about').filter(
     </ul>
     <p class="note">{copy.foundingCorroboration}</p>
     <p class="note">
-      {copy.postDateLabel}: {formatIsoDate(founding.publishedOn, locale)}
+      {
+        founding.publishedOn && (
+          <>
+            {copy.postDateLabel}: {formatIsoDate(founding.publishedOn, locale)}
+          </>
+        )
+      }
       {
         founding.eventStart && (
           <>
-            {' · '}
+            {founding.publishedOn ? ' · ' : ''}
             {copy.eventDateLabel}: {formatIsoDate(founding.eventStart, locale)}
           </>
         )

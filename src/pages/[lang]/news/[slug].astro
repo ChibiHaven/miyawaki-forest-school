@@ -1,0 +1,112 @@
+---
+import '../../../styles/news.css';
+import InnerPage from '../../../components/layout/InnerPage.astro';
+import { locales, withBase } from '../../../data/site';
+import { requireLocale } from '../../../lib/locale';
+import { t } from '../../../i18n';
+import {
+  getNewsArticle,
+  localizedNews,
+  newsArticles,
+  newsCoverSrc,
+  newsDateKind,
+  newsDisplayDate,
+} from '../../../data/news-articles';
+import { formatIsoDate, formatIsoDateRange } from '../../../lib/format';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) =>
+    newsArticles.map((article) => ({
+      params: { lang, slug: article.slug },
+    })),
+  );
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+const article = getNewsArticle(Astro.params.slug ?? '');
+const text = localizedNews(article, locale);
+const dateKind = newsDateKind(article);
+const displayDate = newsDisplayDate(article);
+const resource = article.resource;
+---
+
+<InnerPage
+  locale={locale}
+  title={`${text.title} | ${copy.brandName}`}
+  description={text.summary}
+  canonicalPath={`/${locale}/news/${article.slug}/`}
+  heading={text.title}
+  showPreparation={false}
+>
+  <article class="prose news-article" data-news-id={article.id}>
+    {
+      dateKind && displayDate && (
+        <p class="note">
+          {dateKind === 'event' ? copy.eventDateLabel : copy.publicationDateLabel}:{' '}
+          {dateKind === 'event'
+            ? formatIsoDateRange(article.eventStart!, article.eventEnd, locale)
+            : formatIsoDate(displayDate, locale)}
+          {article.eventTimeLocal ? ` · ${article.eventTimeLocal}` : ''}
+        </p>
+      )
+    }
+    {
+      article.publishedOn && dateKind === 'event' && (
+        <p class="note">
+          {copy.publicationDateLabel}: {formatIsoDate(article.publishedOn, locale)}
+        </p>
+      )
+    }
+    {
+      article.cover && (
+        <figure class="news-article-cover">
+          <img
+            src={newsCoverSrc(article.cover)}
+            alt={article.cover.alt[locale]}
+            width={article.cover.width}
+            height={article.cover.height}
+            loading="lazy"
+          />
+        </figure>
+      )
+    }
+    <div class="news-article-body">
+      {text.body.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    {
+      resource && (
+        <p>
+          {resource.destinationVerified ? (
+            <a href={resource.url} rel="noopener noreferrer">
+              {copy.openVerifiedVideo}
+            </a>
+          ) : (
+            <span class="note">
+              {copy.unconfirmedResource}: {resource.url}
+            </span>
+          )}
+        </p>
+      )
+    }
+    {
+      article.sources.length > 0 && (
+        <div class="source-list">
+          <p class="note">{copy.sourceLabel}</p>
+          <ul>
+            {article.sources.map((source) => (
+              <li>
+                <a href={source} rel="noopener noreferrer">
+                  {copy.sourceReferenceLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    <p>
+      <a class="btn btn-secondary" href={withBase('/news/', locale)}>{copy.backToNews}</a>
+    </p>
+  </article>
+</InnerPage>

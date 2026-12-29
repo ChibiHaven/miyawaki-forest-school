@@ -1,9 +1,19 @@
 ---
+import '../../../styles/news.css';
 import InnerPage from '../../../components/layout/InnerPage.astro';
-import ImportedRecord from '../../../components/content/ImportedRecord.astro';
+import NewsCard from '../../../components/news/NewsCard.astro';
+import NewsPagination from '../../../components/news/NewsPagination.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
-import { getImportedRecord, importedRecords } from '../../../data/imported-records';
+import { withBase } from '../../../data/site';
+import {
+  localizedNews,
+  newsArchivePageSize,
+  newsArticlesForPage,
+  newsKnowledge,
+  newsPageCount,
+} from '../../../data/news-articles';
+import { formatIsoDate } from '../../../lib/format';
 
 export function getStaticPaths() {
   return localePaths();
@@ -11,15 +21,10 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
-const symposium = getImportedRecord('international-miyawaki-symposium-2026');
-const knowledge = getImportedRecord('miyawaki-method-native-plants');
-const newsRecords = importedRecords.filter(
-  (record) =>
-    record.sections.includes('news') &&
-    record.id !== 'international-miyawaki-symposium-2026' &&
-    record.id !== 'miyawaki-method-native-plants' &&
-    record.id !== 'mfs-foundation-2026',
-);
+const currentPage = 1;
+const pageCount = newsPageCount();
+const articles = newsArticlesForPage(currentPage, newsArchivePageSize);
+const knowledge = localizedNews(newsKnowledge, locale);
 ---
 
 <InnerPage
@@ -28,27 +33,45 @@ const newsRecords = importedRecords.filter(
   description={copy.metaNewsDescription}
   canonicalPath={`/${locale}/news/`}
   heading={copy.newsTitle}
+  showPreparation={false}
 >
-  <div class="prose">
-    <p>{copy.newsLead}</p>
-    <p class="note">{copy.draftPreviewNote}</p>
-    <p>{copy.newsEmpty}</p>
+  <p class="lead">{copy.newsLead}</p>
+  <div class="news-grid news-grid-archive">
+    {articles.map((article) => (
+      <NewsCard article={article} locale={locale} />
+    ))}
+  </div>
+  <NewsPagination locale={locale} currentPage={currentPage} pageCount={pageCount} />
 
-    <h2>{copy.knowledgeHeading}</h2>
-    <ImportedRecord record={knowledge} locale={locale} headingLevel="h3" />
+  <section class="news-related prose" aria-labelledby="knowledge-heading">
+    <h2 id="knowledge-heading">{copy.knowledgeHeading}</h2>
+    <article id={newsKnowledge.id}>
+      <h3>{knowledge.title}</h3>
+      {
+        newsKnowledge.publishedOn && (
+          <p class="note">
+            {copy.publicationDateLabel}: {formatIsoDate(newsKnowledge.publishedOn, locale)}
+          </p>
+        )
+      }
+      <p>{knowledge.summary}</p>
+      {knowledge.body.map((paragraph) => <p>{paragraph}</p>)}
+    </article>
+  </section>
 
-    <h2>{copy.pastActivitiesHeading}</h2>
-    <div class="imported-list">
-      {newsRecords.map((record) => (
-        <ImportedRecord record={record} locale={locale} />
-      ))}
-    </div>
+  <section class="news-related prose" aria-labelledby="resources-heading">
+    <h2 id="resources-heading">{copy.learningResourcesHeading}</h2>
+    <p>{copy.ebookLearningResourceNote}</p>
+    <p>
+      <a href={withBase('/programs/ebooks/', locale)}>{copy.programsEbookTitle}</a>
+    </p>
+  </section>
 
-    <h2>{copy.newsArchiveLabel}</h2>
+  <section class="news-related prose" aria-labelledby="archive-heading">
+    <h2 id="archive-heading">{copy.newsArchiveLabel}</h2>
     <article id="existing-international-symposium-2026">
       <h3>{copy.symposiumTitle}</h3>
       <p>{copy.symposiumBody}</p>
     </article>
-    <ImportedRecord record={symposium} locale={locale} />
-  </div>
+  </section>
 </InnerPage>

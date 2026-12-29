@@ -1,0 +1,57 @@
+---
+import type { Locale } from '../../data/site';
+import { withBase } from '../../data/site';
+import { t } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  currentPage: number;
+  pageCount: number;
+}
+
+const { locale, currentPage, pageCount } = Astro.props;
+const copy = t(locale);
+
+function pageHref(page: number): string {
+  return page <= 1 ? withBase('/news/', locale) : withBase(`/news/page/${page}/`, locale);
+}
+---
+
+{
+  pageCount > 1 && (
+    <nav class="news-pagination" aria-label={copy.paginationLabel}>
+      {currentPage > 1 ? (
+        <a class="btn btn-secondary" href={pageHref(currentPage - 1)}>
+          {copy.paginationPrev}
+        </a>
+      ) : (
+        <span class="btn btn-secondary is-disabled" aria-disabled="true">
+          {copy.paginationPrev}
+        </span>
+      )}
+      <ol>
+        {Array.from({ length: pageCount }, (_, index) => {
+          const page = index + 1;
+          return (
+            <li>
+              {page === currentPage ? (
+                <span aria-current="page">{page}</span>
+              ) : (
+                <a href={pageHref(page)}>{page}</a>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {currentPage < pageCount ? (
+        <a class="btn btn-secondary" href={pageHref(currentPage + 1)}>
+          {copy.paginationNext}
+        </a>
+      ) : (
+        <span class="btn btn-secondary is-disabled" aria-disabled="true">
+          {copy.paginationNext}
+        </span>
+      )}
+    </nav>
+  )
+}
