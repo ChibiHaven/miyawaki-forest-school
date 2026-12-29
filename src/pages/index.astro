@@ -1,4 +1,27 @@
 ---
 const home = `${import.meta.env.BASE_URL}th/`;
-return Astro.redirect(home);
+const canonical = 'https://miyawakiforestschool.com/th/';
 ---
+
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>โรงเรียนสอนปลูกป่ามิยาวากิ</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={`0;url=${home}`} />
+    <style is:inline>
+      html,
+      body {
+        margin: 0;
+        background: #f5f2e8;
+      }
+    </style>
+    <script is:inline define:vars={{ home }}>
+      location.replace(home);
+    </script>
+  </head>
+  <body></body>
+</html>
