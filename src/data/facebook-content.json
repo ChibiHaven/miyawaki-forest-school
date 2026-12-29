@@ -1,0 +1,789 @@
+{
+  "schemaVersion": "1.0",
+  "sourcePage": "https://www.facebook.com/MiyawakiForestSchool",
+  "entries": [
+    {
+      "id": "mfs-foundation-2026",
+      "category": "about",
+      "sections": [
+        "about",
+        "timeline"
+      ],
+      "publishedOn": "2026-08-04",
+      "eventStart": "2026-07-29",
+      "eventEnd": "2026-07-29",
+      "eventStatus": "historical",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/MiyawakiForestSchool/posts/pfbid02EwPrqi9bodbAyV1ADuCwRHa6hhyTuMJAQRynacUdogAsX7rpCQx8ZFucAHbendB3l",
+          "kind": "featured_post",
+          "postedOn": "2026-08-04",
+          "note": null
+        }
+      ],
+      "mediaReferences": [],
+      "locales": {
+        "th": {
+          "title": "จุดเริ่มต้นของโรงเรียนสอนปลูกป่ามิยาวากิ",
+          "summary": "MFS ก่อตั้งเมื่อวันที่ 29 กรกฎาคม 2569 ณ วัดไร่เชิญตะวัน จังหวัดเชียงราย โดยพระเมธีวชิโรดม (ว.วชิรเมธี)",
+          "body": "โรงเรียนมุ่งเชื่อมโยงการเรียนรู้ธรรมะ การฟื้นฟูป่าด้วยวิธีมิยาวากิ และการสร้างสันติภาพ โดยตั้งขึ้นเพื่อระลึกถึงการแสดงปฐมเทศนาของพระพุทธเจ้า เป็นพื้นที่สาธิตให้ผู้สนใจฝึกปลูกป่า และพัฒนาสภาพแวดล้อมที่เกื้อกูลต่อความสงบภายในใจ"
+        },
+        "en": {
+          "title": "The founding of Miyawaki Forest School",
+          "summary": "MFS was founded by Venerable Phra Medhivajirodom (V. Vajiramedhi) at Rai Cherntawan Temple in Chiang Rai on 29 July 2026.",
+          "body": "The school connects Buddhist learning, ecological restoration through the Miyawaki Method, and peacebuilding. Its founding objectives are to commemorate the Buddha’s first sermon, provide a demonstration site for learners, and create an environment supportive of inner peace."
+        },
+        "zh": {
+          "title": "宫胁森林学校的创立",
+          "summary": "宫胁森林学校（MFS）于2026年7月29日由泰国僧侣V. Vajiramedhi在清莱Rai Cherntawan寺创立。",
+          "body": "学校将佛法学习、宫胁式森林恢复与和平建设相结合。其宗旨包括纪念佛陀首次说法、为学习者提供植林示范场地，以及营造有助于培养内心平静的环境。"
+        },
+        "ja": {
+          "title": "宮脇フォレストスクールの創立",
+          "summary": "MFSは2026年7月29日、チェンライのライ・チェンタワン寺院でV. Vajiramedhi師によって創立されました。",
+          "body": "仏教の学び、宮脇方式による森林再生、平和の育成を結び付ける学校です。仏陀の初転法輪を記念し、植林を学ぶ実践の場を提供するとともに、心の平穏を育む環境づくりを目指します。"
+        }
+      },
+      "mergeKey": "existing-about-school-foundation",
+      "reviewNotes": [
+        "Use to corroborate the already supplied MFS poster and e-book; do not create duplicate founding article. Location in the post is the founding site, not confirmation of postal address."
+      ]
+    },
+    {
+      "id": "asahla-puja-tree-planting-2026",
+      "category": "activity",
+      "sections": [
+        "news",
+        "gallery",
+        "timeline"
+      ],
+      "publishedOn": "2026-08-20",
+      "eventStart": "2026-07-29",
+      "eventEnd": "2026-07-29",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122143596213071369&set=pcb.122143596291071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-08-20",
+          "note": "Caption of MFS post reports the activity and number."
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122143596213071369&set=pcb.122143596291071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        },
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122143596207071369&set=pcb.122143596291071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "ปลูกต้นไม้เนื่องในวันอาสาฬหบูชา",
+          "summary": "เมื่อวันที่ 29 กรกฎาคม 2569 พระเมธีวชิโรดม พร้อมคณาจารย์และนักเรียน ร่วมปลูกต้นโพธิ์และพรรณไม้ที่เกี่ยวข้องกับพุทธประวัติรวม 29 ต้น",
+          "body": "กิจกรรมนี้สะท้อนการเชื่อมโยงพุทธศาสนากับการดูแลธรรมชาติ และเป็นส่วนหนึ่งของบรรยากาศการเรียนรู้ในช่วงก่อตั้งโรงเรียน"
+        },
+        "en": {
+          "title": "Tree planting on Asalha Puja Day",
+          "summary": "On 29 July 2026, V. Vajiramedhi, teachers and students planted 29 Bodhi and other trees associated with Buddhist history.",
+          "body": "This activity connected Buddhist practice with care for nature during the period of the school’s establishment."
+        },
+        "zh": {
+          "title": "三宝节植树活动",
+          "summary": "2026年7月29日，V. Vajiramedhi法师与教师、学生共同种植29棵菩提树及与佛教历史有关的其他树木。",
+          "body": "此次活动体现了佛教实践与自然保护之间的联系，并记录了学校创立时期的学习实践。"
+        },
+        "ja": {
+          "title": "アーサーラ・プージャーの日の植樹",
+          "summary": "2026年7月29日、V. Vajiramedhi師と教員、生徒は菩提樹など仏教の歴史にゆかりのある樹木を計29本植えました。",
+          "body": "創立期の学びの一環として、仏教の実践と自然を大切にする姿勢を結び付けた活動です。"
+        }
+      },
+      "reviewNotes": [
+        "29 is the figure stated in this specific post, not a cumulative impact statistic."
+      ]
+    },
+    {
+      "id": "demonstration-forest-plot-1",
+      "category": "activity",
+      "sections": [
+        "news",
+        "gallery",
+        "programs/onsite"
+      ],
+      "publishedOn": "2026-08-04",
+      "eventStart": null,
+      "eventEnd": null,
+      "eventStatus": "reported_past",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122141977953071369&set=pcb.122141978325071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-08-04",
+          "note": "Post heading and accessible caption. Actual event date not stated in accessible text."
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122141977953071369&set=pcb.122141978325071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        },
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122141978205071369&set=pcb.122141978325071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "กิจกรรมแปลงปลูกป่าสาธิตที่ 1",
+          "summary": "ผู้เข้าร่วมลงมือปลูกป่าร่วมกันตามแนวทางของศาสตราจารย์อากิระ มิยาวากิ",
+          "body": "แปลงสาธิตที่ 1 แสดงให้เห็นการเรียนรู้ผ่านประสบการณ์จริง โดยใช้พื้นที่ปลูกป่าเป็นจุดเริ่มต้นของการฟื้นฟูธรรมชาติ"
+        },
+        "en": {
+          "title": "Demonstration planting plot 1",
+          "summary": "Participants planted trees together using the approach of Professor Akira Miyawaki.",
+          "body": "The first demonstration plot illustrates hands-on learning through forest restoration practice."
+        },
+        "zh": {
+          "title": "第一个植林示范地块",
+          "summary": "参与者按照宫胁昭教授的植林理念共同开展植树活动。",
+          "body": "第一个示范地块展示了通过实际植林来学习生态恢复的方式。"
+        },
+        "ja": {
+          "title": "植林実習区画1",
+          "summary": "参加者は宮脇昭教授の考え方に沿って協力しながら植樹しました。",
+          "body": "第1実習区画では、森林再生の実践を通じた体験型学習が行われました。"
+        }
+      },
+      "reviewNotes": [
+        "Publication date only; do not use as date of planting. No plot size, species count or total trees supplied by this caption."
+      ]
+    },
+    {
+      "id": "demonstration-forest-plot-2",
+      "category": "activity",
+      "sections": [
+        "news",
+        "gallery",
+        "programs/onsite"
+      ],
+      "publishedOn": "2026-08-19",
+      "eventStart": null,
+      "eventEnd": null,
+      "eventStatus": "reported_past",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122143489305071369&set=pcb.122143490871071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-08-19",
+          "note": null
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122143489305071369&set=pcb.122143490871071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        },
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122143489215071369&set=pcb.122143490871071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "กิจกรรมแปลงปลูกป่าสาธิตที่ 2",
+          "summary": "MFS นำการเรียนรู้เรื่องป่ามิยาวากิสู่การปลูกต้นไม้ร่วมกันในแปลงสาธิตที่ 2",
+          "body": "กิจกรรมเน้นการลงมือทำตามแนวทางของศาสตราจารย์อากิระ มิยาวากิ เพื่อเริ่มต้นเปลี่ยนพื้นที่ว่างให้เป็นพื้นที่ป่าในอนาคต"
+        },
+        "en": {
+          "title": "Demonstration planting plot 2",
+          "summary": "MFS put Miyawaki forest learning into practice at its second demonstration plot.",
+          "body": "Participants applied the principles of Akira Miyawaki through planting, beginning the long-term transformation of open ground into forest."
+        },
+        "zh": {
+          "title": "第二个植林示范地块",
+          "summary": "MFS在第二个示范地块将宫胁式植林知识转化为实际种植。",
+          "body": "参与者通过植树实践宫胁昭的植林理念，为将空地逐步恢复为森林奠定基础。"
+        },
+        "ja": {
+          "title": "植林実習区画2",
+          "summary": "MFSは第2実習区画で宮脇方式の学びを植樹の実践へとつなげました。",
+          "body": "参加者は宮脇昭教授の方法に沿って植樹し、空き地を将来の森林へと再生する第一歩を踏み出しました。"
+        }
+      },
+      "reviewNotes": [
+        "Publication date only. Do not equate these MFS demonstration labels with the plot IDs in the e-book plantation table without confirmation."
+      ]
+    },
+    {
+      "id": "amphawan-learning-site",
+      "category": "about",
+      "sections": [
+        "about",
+        "news",
+        "programs/onsite"
+      ],
+      "publishedOn": "2026-08-21",
+      "eventStart": null,
+      "eventEnd": null,
+      "eventStatus": "reported_past",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/MiyawakiForestSchool",
+          "kind": "page_reference",
+          "postedOn": "2026-08-21",
+          "note": "Text-only/reel post: exact permalink was not exposed in the inspected page view; locate by publication date and title."
+        }
+      ],
+      "mediaReferences": [],
+      "locales": {
+        "th": {
+          "title": "แหล่งเรียนรู้สวนอัมพวัน",
+          "summary": "MFS รายงานการเปิดการเรียนการสอน ณ สวนอัมพวัน (ป่ามะม่วง)",
+          "body": "พื้นที่แห่งนี้ใช้เป็นแหล่งเรียนรู้เกี่ยวกับการฟื้นฟูป่าและการดูแลสิ่งแวดล้อม ผ่านการเรียนรู้ด้านธรรมชาติควบคู่กับแนวคิดสันติภาพ"
+        },
+        "en": {
+          "title": "Learning at Amphawan Garden",
+          "summary": "MFS reported the start of teaching activities at Amphawan Garden (the mango grove).",
+          "body": "The site serves as a learning environment for forest restoration and environmental stewardship, connecting ecological learning with peace."
+        },
+        "zh": {
+          "title": "Amphawan芒果园学习场地",
+          "summary": "MFS发布了在Amphawan芒果园开展教学活动的消息。",
+          "body": "该场地用于学习森林恢复与环境保护，并将自然教育与和平理念相结合。"
+        },
+        "ja": {
+          "title": "アンパワン園での学び",
+          "summary": "MFSはアンパワン園（マンゴー林）で教育活動を開始したと報告しました。",
+          "body": "森林再生と環境保全を学ぶための場として、自然の学びと平和の理念を結び付けています。"
+        }
+      },
+      "reviewNotes": [
+        "Confirm specific location/map and facility information. The post date is not necessarily the first teaching date."
+      ]
+    },
+    {
+      "id": "online-introduction-miyawaki-2026-08-23",
+      "category": "course_archive",
+      "sections": [
+        "programs/online",
+        "news"
+      ],
+      "publishedOn": "2026-08-22",
+      "eventStart": "2026-08-23",
+      "eventEnd": "2026-08-23",
+      "eventStatus": "past_announcement",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/MiyawakiForestSchool/posts/pfbid02F8KFgjyxob15XhUA3jxw4bemxeygpQ2ZEUY4joMmaLKQtvzYLVxjgVu88PNBQyY9l",
+          "kind": "post",
+          "postedOn": "2026-08-22",
+          "note": null
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122144075745071369&set=a.122099779755071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "เรียนออนไลน์: ป่ามิยาวากิคืออะไร และมีประโยชน์อย่างไร",
+          "summary": "MFS ประกาศจัดการเรียนออนไลน์ฟรี วันที่ 23 สิงหาคม 2569 เวลา 10.00–11.00 น. ผ่าน Zoom",
+          "body": "เนื้อหาที่ประกาศไว้ครอบคลุมแนวคิดและหลักการปลูกป่ามิยาวากิ ประโยชน์ต่อสิ่งแวดล้อม เมืองและชุมชน ตลอดจนตัวอย่างการปลูกป่าในประเทศไทย รายการนี้เป็นประกาศหลักสูตรที่ผ่านมา ไม่ได้เปิดรับสมัครใหม่"
+        },
+        "en": {
+          "title": "Online session: Introducing the Miyawaki forest",
+          "summary": "MFS announced a free introductory Zoom session for 23 August 2026, from 10:00 to 11:00 Thai time.",
+          "body": "The announced programme covered Miyawaki principles, benefits for environments, cities and communities, and examples in Thailand. This is an archived course announcement, not an active enrolment."
+        },
+        "zh": {
+          "title": "线上课程：认识宫胁森林及其价值",
+          "summary": "MFS曾宣布于2026年8月23日泰国时间10:00至11:00免费举办Zoom入门课程。",
+          "body": "公布的课程内容包括宫胁式植林理念、对环境、城市和社区的价值，以及泰国植林案例。此为历史课程公告，目前不接受报名。"
+        },
+        "ja": {
+          "title": "オンライン講座：宮脇方式の森林とその価値",
+          "summary": "MFSは2026年8月23日、タイ時間10時から11時まで、Zoomによる無料入門講座を開催すると告知しました。",
+          "body": "告知された内容は宮脇方式の原則、環境・都市・地域社会への意義、タイ国内の植林事例です。過去の講座告知であり、現在の申込受付ではありません。"
+        }
+      },
+      "format": "online",
+      "timeLocal": "10:00–11:00",
+      "timezone": "Asia/Bangkok",
+      "feeAtAnnouncement": "free",
+      "registrationStatus": "closed",
+      "reviewNotes": [
+        "Only announcement verified; no recording or attendance was confirmed. Old meeting link, access code and credentials are deliberately omitted."
+      ]
+    },
+    {
+      "id": "forest-visit-aed-carabao-2026",
+      "category": "activity",
+      "sections": [
+        "news",
+        "gallery"
+      ],
+      "publishedOn": "2026-10-21",
+      "eventStart": "2026-10-19",
+      "eventEnd": "2026-10-19",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122151112281071369&set=pcb.122151112923071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-10-21",
+          "note": null
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122151112281071369&set=pcb.122151112923071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        },
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122151112587071369&set=pcb.122151112923071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "แอ๊ด คาราบาว เยี่ยมชมป่ามิยาวากิ ณ วัดไร่เชิญตะวัน",
+          "summary": "วันที่ 19 ตุลาคม 2569 แอ๊ด คาราบาว ศิลปินแห่งชาติ เดินทางมาสนทนาธรรมกับพระเมธีวชิโรดมและเยี่ยมชมโครงการป่ามิยาวากิ",
+          "body": "การเดินชมพื้นที่เป็นโอกาสแลกเปลี่ยนแนวคิดเกี่ยวกับการฟื้นฟูป่า ความสำคัญของธรรมชาติ และคุณค่าของป่าในฐานะมรดกสำหรับคนรุ่นหลัง"
+        },
+        "en": {
+          "title": "Aed Carabao visits Rai Cherntawan’s Miyawaki forest",
+          "summary": "On 19 October 2026, Thai national artist Aed Carabao visited V. Vajiramedhi for a Dhamma conversation and toured the Miyawaki forest project.",
+          "body": "The visit offered an opportunity to discuss forest restoration, the importance of nature, and forests as a legacy for future generations."
+        },
+        "zh": {
+          "title": "Aed Carabao参访Rai Cherntawan的宫胁森林",
+          "summary": "2026年10月19日，泰国国家艺术家Aed Carabao与V. Vajiramedhi法师交流佛法，并参观宫胁森林项目。",
+          "body": "参访期间交流了森林恢复、自然环境的重要性以及为后代留下森林遗产的理念。"
+        },
+        "ja": {
+          "title": "エート・カラバオ氏が宮脇方式の森林を訪問",
+          "summary": "2026年10月19日、タイの国家芸術家エート・カラバオ氏はV. Vajiramedhi師と仏法について対話し、ライ・チェンタワンの森林再生事業を見学しました。",
+          "body": "森林再生の重要性、自然の価値、次世代に残す森林について考える機会となりました。"
+        }
+      },
+      "reviewNotes": [
+        "Do not imply an endorsement, formal partnership or confirmed future planting commitment. Unverified national project counts and speed claims in the original post are excluded."
+      ]
+    },
+    {
+      "id": "international-miyawaki-symposium-2026",
+      "category": "event_archive",
+      "sections": [
+        "news",
+        "programs",
+        "knowledge",
+        "timeline"
+      ],
+      "publishedOn": "2026-11-12",
+      "eventStart": "2026-11-07",
+      "eventEnd": "2026-11-10",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122153965803071369&set=pcb.122153966805071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-11-12",
+          "note": null
+        },
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122153620521071369&set=pcb.122153621055071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-11-07",
+          "note": "Related coverage; day shown on feed."
+        },
+        {
+          "url": "https://www.facebook.com/MiyawakiForestSchool",
+          "kind": "page_reference",
+          "postedOn": null,
+          "note": "Registration announcement observed, corroborated by the client-provided E-Book Rai Cherntawan.pdf; omit outdated registration link."
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122153965803071369&set=pcb.122153966805071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        },
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122153620521071369&set=pcb.122153621055071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "การประชุมวิชาการนานาชาติด้านป่ามิยาวากิ 2026",
+          "summary": "International Symposium on Miyawaki Forests 2026 จัดขึ้นระหว่างวันที่ 7–10 พฤศจิกายน 2569 ภายใต้หัวข้อการใช้ธรรมชาติเป็นทางออกเพื่อความยั่งยืน",
+          "body": "การประชุมระยะกรุงเทพฯ จัดที่ศูนย์การประชุมแห่งชาติสิริกิติ์ และระยะเชียงรายจัดที่ไร่เชิญตะวัน วิทยากรแลกเปลี่ยนองค์ความรู้ด้านการปลูกป่าเลียนแบบธรรมชาติ พรรณไม้พื้นถิ่น และการฟื้นฟูระบบนิเวศ กิจกรรมนี้อยู่ในหมวดประวัติงานที่ผ่านมา"
+        },
+        "en": {
+          "title": "International Symposium on Miyawaki Forests 2026",
+          "summary": "The International Symposium on Miyawaki Forests, held from 7 to 10 November 2026, focused on nature-based solutions for sustainability.",
+          "body": "The Bangkok sessions took place at the Queen Sirikit National Convention Center, followed by a Chiang Rai programme at Rai Cherntawan. Contributors exchanged knowledge about nature-inspired forest formation, native plants and ecological restoration. This is a past-event entry."
+        },
+        "zh": {
+          "title": "2026年宫胁森林国际研讨会",
+          "summary": "宫胁森林国际研讨会于2026年11月7日至10日举行，主题为以自然为基础的可持续发展解决方案。",
+          "body": "会议先在曼谷诗丽吉王后国家会议中心举行，后在清莱Rai Cherntawan开展相关活动。与会者交流仿自然植林、本地植物物种与生态恢复知识。此条目为历史活动记录。"
+        },
+        "ja": {
+          "title": "宮脇の森国際シンポジウム2026",
+          "summary": "2026年11月7日から10日にかけて開催された国際シンポジウムでは、自然を活用した持続可能性のための解決策がテーマとなりました。",
+          "body": "バンコクのクイーン・シリキット国立会議場とチェンライのライ・チェンタワンで、自然に学んだ植林、在来植物、生態系の再生について知見を共有しました。過去のイベントとして掲載します。"
+        }
+      },
+      "mergeKey": "existing-international-symposium-2026",
+      "registrationStatus": "closed",
+      "reviewNotes": [
+        "Dates and location cross-checked with E-Book Rai Cherntawan.pdf previously supplied. Merge with existing event archive. Do not re-enable registration."
+      ]
+    },
+    {
+      "id": "miyawaki-method-native-plants",
+      "category": "knowledge",
+      "sections": [
+        "news",
+        "knowledge",
+        "programs"
+      ],
+      "publishedOn": "2026-11-12",
+      "eventStart": null,
+      "eventEnd": null,
+      "eventStatus": "not_applicable",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122153965803071369&set=pcb.122153966805071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-11-12",
+          "note": "MFS post shares symposium coverage."
+        }
+      ],
+      "mediaReferences": [],
+      "locales": {
+        "th": {
+          "title": "หลักการปลูกป่ามิยาวากิ: เรียนรู้จากธรรมชาติ",
+          "summary": "วิธีมิยาวากิได้รับแรงบันดาลใจจากงานของศาสตราจารย์อากิระ มิยาวากิ นักพฤกษศาสตร์และนักนิเวศวิทยาพืชชาวญี่ปุ่น",
+          "body": "แนวทางนี้มุ่งจำลององค์ประกอบของป่าธรรมชาติ โดยให้ความสำคัญกับพันธุ์ไม้พื้นถิ่นและการปลูกเพื่อส่งเสริมการฟื้นฟูระบบนิเวศ ความก้าวหน้าของป่าแต่ละแห่งขึ้นกับสภาพพื้นที่ พรรณไม้ และการดูแล"
+        },
+        "en": {
+          "title": "The Miyawaki Method: Learning from nature",
+          "summary": "The Miyawaki approach draws on the work of Japanese botanist and vegetation ecologist Professor Akira Miyawaki.",
+          "body": "It seeks to emulate characteristics of natural forest communities, emphasizing locally appropriate native plants and ecological restoration. The progress of an individual forest depends on its site, species and management."
+        },
+        "zh": {
+          "title": "宫胁式植林：向自然学习",
+          "summary": "宫胁式植林法源于日本植物学家、植被生态学家宫胁昭教授的研究。",
+          "body": "该方法旨在模拟自然森林群落的特点，重视适合当地环境的本土植物和生态恢复。具体森林的生长进程取决于场地、物种和养护条件。"
+        },
+        "ja": {
+          "title": "宮脇方式の植林：自然に学ぶ",
+          "summary": "宮脇方式は、日本の植物学者・植生生態学者である宮脇昭教授の研究に由来します。",
+          "body": "自然の森林群落の特徴を再現することを目指し、地域に適した在来植物と生態系再生を重視します。森林の成長は立地、樹種、維持管理などの条件によって異なります。"
+        }
+      },
+      "mergeKey": "what-is-miyawaki-forest",
+      "reviewNotes": [
+        "General introduction only. Do not assert universal tenfold growth or equivalence of ten-year and hundred-year forests. No new evidence cited for numerical claims."
+      ]
+    },
+    {
+      "id": "sx-2026-forest-dhamma-peace-video",
+      "category": "video_resource",
+      "sections": [
+        "mfs-channel",
+        "programs/ebooks",
+        "news"
+      ],
+      "publishedOn": "2026-11-12",
+      "eventStart": null,
+      "eventEnd": null,
+      "eventStatus": "not_applicable",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122153962257071369&set=pcb.122153962413071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-11-12",
+          "note": null
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122153962257071369&set=pcb.122153962413071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        },
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122153962341071369&set=pcb.122153962413071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "เวทีเรียนรู้ปลูกธรรม ปลูกป่า ปลูกสันติภาพ — SX 2026",
+          "summary": "MFS แชร์สื่อวิดีโอจากเวที SX Grand Plenary Hall ที่นำเสนอการฟื้นฟูป่าผ่านวิธีมิยาวากิและการพัฒนาความยั่งยืนจากภายใน",
+          "body": "เนื้อหาที่เพจแนะนำครอบคลุมแนวทางปลูกป่าด้วยไม้พื้นถิ่น ตลอดจนประสบการณ์และมุมมองจากผู้เชี่ยวชาญไทยและต่างประเทศ ใช้เป็นสื่อประกอบการเรียนรู้ในหมวด MFS Channel ได้เมื่อยืนยันลิงก์แล้ว"
+        },
+        "en": {
+          "title": "Planting Dhamma, Forests and Peace — SX 2026",
+          "summary": "MFS shared a video from the SX Grand Plenary Hall on forest restoration through the Miyawaki Method and sustainability from within.",
+          "body": "The recommended material covers native-species forest restoration and perspectives from Thai and international specialists. It can be linked in the MFS Channel after the destination is checked."
+        },
+        "zh": {
+          "title": "植法、植林与培育和平——2026可持续发展博览会",
+          "summary": "MFS分享了来自SX大会主会场的视频，内容涉及宫胁式森林恢复及由内而外的可持续发展。",
+          "body": "相关资料介绍本土物种植林，以及泰国和国际专家的经验与观点。确认链接有效后，可作为MFS频道的学习资源。"
+        },
+        "ja": {
+          "title": "仏法・森・平和を育む — SX 2026",
+          "summary": "MFSは宮脇方式による森林再生と内面から始まる持続可能性を扱うSXのメインセッション動画を紹介しました。",
+          "body": "在来植物による森林再生や、タイ国内外の専門家の知見を扱う資料として、リンクの確認後にMFSチャンネルで案内できます。"
+        }
+      },
+      "resource": {
+        "type": "video_link",
+        "url": "https://youtu.be/-6ekhHHlWIg",
+        "provider": "YouTube",
+        "destinationVerified": true,
+        "action": "external_link",
+        "embeddingApproved": false
+      },
+      "reviewNotes": [
+        "Link was explicitly published on the MFS page; video content/playability and embedding permissions have not been verified. Do not download/re-host it."
+      ]
+    },
+    {
+      "id": "miyawaki-2026-book-of-abstracts",
+      "category": "ebook_resource",
+      "sections": [
+        "programs/ebooks",
+        "knowledge"
+      ],
+      "publishedOn": "2026-11-04",
+      "eventStart": null,
+      "eventEnd": null,
+      "eventStatus": "not_applicable",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122152975275071369&set=a.122099779755071369",
+          "kind": "photo_reference",
+          "postedOn": "2026-11-04",
+          "note": null
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122152975275071369&set=a.122099779755071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "Book of Abstracts — Miyawaki Forests 2026",
+          "summary": "เพจ MFS ประกาศเผยแพร่หนังสือรวมบทคัดย่อการประชุมด้านป่ามิยาวากิครั้งที่ 1 ในประเทศไทย",
+          "body": "เอกสารดังกล่าวรวบรวมความรู้และผลงานทางวิชาการด้านป่าไม้และความยั่งยืน เหมาะสำหรับจัดไว้ในหมวด E-book เป็นลิงก์ไปยังแหล่งเผยแพร่เมื่อผ่านการตรวจสอบ"
+        },
+        "en": {
+          "title": "Book of Abstracts — Miyawaki Forests 2026",
+          "summary": "MFS announced a collection of abstracts from the first international Miyawaki forests conference in Thailand.",
+          "body": "The announced resource brings together academic work concerning forests and sustainability. List it in E-books with the original external link after checking that it is accessible."
+        },
+        "zh": {
+          "title": "2026年宫胁森林研讨会摘要集",
+          "summary": "MFS宣布发布泰国首届宫胁森林国际会议的论文摘要集。",
+          "body": "该资料汇集有关森林与可持续发展的学术成果。确认原始发布链接可访问后，可将其列入电子书资源。"
+        },
+        "ja": {
+          "title": "宮脇の森2026 — 講演要旨集",
+          "summary": "MFSはタイでの第1回宮脇の森国際会議の講演要旨集を案内しました。",
+          "body": "森林や持続可能性に関する学術成果をまとめた資料として、公開元リンクを確認のうえ電子書籍一覧に掲載できます。"
+        }
+      },
+      "resource": {
+        "type": "external_ebook_link",
+        "url": "https://claude.ai/artifact/8uEdh7bjxUNr3JPAB9oJvp#p8",
+        "destinationVerified": false,
+        "action": "labelled_reference",
+        "localDownloadApproved": false
+      },
+      "reviewNotes": [
+        "This is the Book of Abstracts advertised on Facebook, not the client-supplied E-Book Rai Cherntawan.pdf. Do not label it as that PDF or mirror it."
+      ]
+    },
+    {
+      "id": "peace-garden-opening-2026",
+      "category": "activity",
+      "sections": [
+        "news",
+        "gallery",
+        "peace",
+        "timeline"
+      ],
+      "publishedOn": "2026-12-13",
+      "eventStart": "2026-11-29",
+      "eventEnd": "2026-11-29",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122157138645071369&set=pcb.122157140259071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-12-13",
+          "note": "Opening ceremony post."
+        },
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122157136767071369&set=pcb.122157137271071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-12-13",
+          "note": "Mindful walk and opening post; same event merged."
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122157138645071369&set=pcb.122157140259071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        },
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122157136767071369&set=pcb.122157137271071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "เดินเพื่อสันติภาพและเปิดสวนสันติภาพ ณ วัดไร่เชิญตะวัน",
+          "summary": "เมื่อวันที่ 29 พฤศจิกายน 2569 มีการเดินอย่างมีสติและพิธีเปิดสวนสันติภาพที่วัดไร่เชิญตะวัน จังหวัดเชียงราย",
+          "body": "พระปัญญากรภิกขุจากโครงการ Walk for Peace พระเมธีวชิโรดม ดร.สุเมธ ตันติเวชกุล และผู้ร่วมกิจกรรม พบกันเพื่อส่งเสริมแนวคิดสันติภาพ สวนสันติภาพเป็นพื้นที่ที่ออกแบบให้เกื้อกูลต่อการฝึกสติและความสงบภายใน"
+        },
+        "en": {
+          "title": "Mindful walk and Peace Garden opening at Rai Cherntawan",
+          "summary": "On 29 November 2026, Rai Cherntawan Temple in Chiang Rai hosted a mindful walk and the opening of its Peace Garden.",
+          "body": "Participants included a monk from the Walk for Peace initiative, V. Vajiramedhi, Dr Sumet Tantivejkul and others. The garden is intended to support mindfulness, personal development and inner peace."
+        },
+        "zh": {
+          "title": "Rai Cherntawan寺和平步行与和平花园开幕",
+          "summary": "2026年11月29日，清莱Rai Cherntawan寺举行正念步行及和平花园开幕活动。",
+          "body": "来自Walk for Peace项目的僧侣、V. Vajiramedhi法师、Sumet Tantivejkul博士等参加。和平花园旨在为正念练习、个人成长与内心安宁提供环境。"
+        },
+        "ja": {
+          "title": "ライ・チェンタワンの平和の庭開園と歩行瞑想",
+          "summary": "2026年11月29日、チェンライのライ・チェンタワン寺院で歩行瞑想と「平和の庭」の開園が行われました。",
+          "body": "Walk for Peaceの僧侶、V. Vajiramedhi師、Sumet Tantivejkul博士らが参加。庭園はマインドフルネス、自己の成長、内面の平和を育む環境として設けられています。"
+        }
+      },
+      "reviewNotes": [
+        "Two December posts refer to the same November event; publish one combined record. Do not imply partnerships or UN endorsements. Use the Thai names as authoritative pending confirmation of international romanization."
+      ]
+    },
+    {
+      "id": "watershed-forest-ordination-phayao-2026",
+      "category": "activity",
+      "sections": [
+        "news",
+        "gallery",
+        "knowledge",
+        "peace"
+      ],
+      "publishedOn": "2026-12-14",
+      "eventStart": "2026-12-02",
+      "eventEnd": "2026-12-02",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/MiyawakiForestSchool/posts/pfbid05Ap8tFqu1rNyxuYBS1FNyMWp9vbMTG9Q7Dt31cTWmZpAzHAA3rwoph7tXudRqSQal",
+          "kind": "post",
+          "postedOn": "2026-12-14",
+          "note": null
+        }
+      ],
+      "mediaReferences": [
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122157219921071369&set=pcb.122157220071071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        },
+        {
+          "sourceUrl": "https://www.facebook.com/photo/?fbid=122157219915071369&set=pcb.122157220071369",
+          "approvedForReuse": false,
+          "localAsset": null,
+          "description": "Reference only; link points to Facebook, not a downloadable image."
+        }
+      ],
+      "locales": {
+        "th": {
+          "title": "วนยาตรา: บวชป่าต้นน้ำ จังหวัดพะเยา",
+          "summary": "วันที่ 2 ธันวาคม 2569 พระเมธีวชิโรดม พร้อมผู้เชี่ยวชาญด้านพฤกษศาสตร์ ผู้นำชุมชน และเจ้าหน้าที่ป่าไม้ ร่วมสำรวจป่าชุมชนตำบลบ้านถ้ำ อำเภอดอกคำใต้ จังหวัดพะเยา",
+          "body": "การเดินสำรวจและพิธีบวชป่ามุ่งสนับสนุนความร่วมมือในการดูแลป่าต้นน้ำและย้ำความสัมพันธ์ระหว่างชุมชนกับธรรมชาติ ตามที่เพจรายงาน ชุมชนได้ฟื้นฟูพื้นที่ที่เคยเสื่อมโทรมต่อเนื่องมาเป็นเวลาหลายทศวรรษ"
+        },
+        "en": {
+          "title": "Forest pilgrimage and watershed forest ordination in Phayao",
+          "summary": "On 2 December 2026, V. Vajiramedhi, plant specialists, community leaders and forestry officers visited Ban Tham’s community forest in Dok Khamtai district, Phayao.",
+          "body": "The visit and Buddhist forest ordination ceremony aimed to encourage community-led watershed conservation. According to the MFS account, the community has worked over several decades to restore formerly degraded land."
+        },
+        "zh": {
+          "title": "帕尧府森林朝行与水源林护林仪式",
+          "summary": "2026年12月2日，V. Vajiramedhi法师、植物专家、社区代表和林业工作人员走访帕尧府Dok Khamtai县Ban Tham社区森林。",
+          "body": "走访和佛教护林仪式旨在加强社区主导的水源林保护。根据MFS发布的记录，当地社区已持续数十年开展退化土地恢复工作。"
+        },
+        "ja": {
+          "title": "パヤオ県での森林巡礼・水源林保全の儀式",
+          "summary": "2026年12月2日、V. Vajiramedhi師、植物の専門家、地域指導者、森林担当者らがパヤオ県ドークカムタイ郡バーンタムの地域林を訪れました。",
+          "body": "森林の巡礼と仏教の儀式を通じ、地域主体の水源林保全を促進しました。MFSの報告によると、地域では数十年にわたり劣化した土地の再生に取り組んできました。"
+        }
+      },
+      "reviewNotes": [
+        "This is a community-conservation visit, not necessarily a Miyawaki restoration plot. No independently validated area, water-flow or forest recovery statistics are asserted."
+      ]
+    }
+  ]
+}

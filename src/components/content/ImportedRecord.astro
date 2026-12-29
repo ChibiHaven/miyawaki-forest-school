@@ -1,0 +1,100 @@
+---
+import { assetUrl } from '../../data/site';
+import type { Locale } from '../../data/site';
+import {
+  localizedRecord,
+  type ImportedRecord,
+} from '../../data/imported-records';
+import { t } from '../../i18n';
+import { formatIsoDate, formatIsoDateRange } from '../../lib/format';
+
+interface Props {
+  record: ImportedRecord;
+  locale: Locale;
+  headingLevel?: 'h2' | 'h3';
+  compact?: boolean;
+}
+
+const { record, locale, headingLevel = 'h3', compact = false } = Astro.props;
+const copy = t(locale);
+const text = localizedRecord(record, locale);
+const Heading = headingLevel;
+const showEventDate = Boolean(record.eventStart);
+const showMissingEventDate =
+  !record.eventStart &&
+  record.eventStatus !== 'not_applicable' &&
+  record.category !== 'knowledge' &&
+  record.category !== 'ebook_resource' &&
+  record.category !== 'video_resource';
+const resource = record.resource;
+const resourceIsActive = Boolean(resource?.destinationVerified);
+---
+
+<article class="imported-record news-item" id={record.id} data-record-id={record.id} data-event-status={record.eventStatus}>
+  <span class="badge">{copy.archived}</span>
+  <Heading>{text.title}</Heading>
+  <p class="note">
+    {copy.postDateLabel}: {formatIsoDate(record.publishedOn, locale)}
+  </p>
+  {
+    showEventDate && record.eventStart && (
+      <p class="note">
+        {copy.eventDateLabel}: {formatIsoDateRange(record.eventStart, record.eventEnd, locale)}
+      </p>
+    )
+  }
+  {showMissingEventDate && <p class="note">{copy.eventDateUnknown}</p>}
+  {record.registrationStatus === 'closed' && <p class="badge">{copy.registrationClosed}</p>}
+  <p>{text.summary}</p>
+  {!compact && <p>{text.body}</p>}
+  {
+    record.mediaReferences.length > 0 && (
+      <figure class="imported-placeholder">
+        <img
+          src={assetUrl('/media/placeholders/placeholder-forest.svg')}
+          alt={copy.genericPlaceholder}
+          width="1200"
+          height="800"
+          loading="lazy"
+        />
+        <figcaption class="note">{copy.photoReferenceNote}</figcaption>
+      </figure>
+    )
+  }
+  {
+    resource && (
+      <p>
+        {resourceIsActive ? (
+          <a href={resource.url} rel="noopener noreferrer">
+            {copy.openVerifiedVideo}
+          </a>
+        ) : (
+          <span class="note">
+            {copy.unconfirmedResource}: {resource.url}
+          </span>
+        )}
+      </p>
+    )
+  }
+  <div class="source-list">
+    <p class="note">{copy.sourceLabel}</p>
+    <ul>
+      {
+        record.sources.map((source) => (
+          <li>
+            <a href={source.url} rel="noopener noreferrer">
+              {copy.sourceReferenceLabel}
+            </a>
+            {source.postedOn && (
+              <span class="note">
+                {' '}
+                · {copy.postDateLabel}: {formatIsoDate(source.postedOn, locale)}
+              </span>
+            )}
+            {source.note && <span class="note"> · {source.note}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</article>

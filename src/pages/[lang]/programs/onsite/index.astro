@@ -1,10 +1,12 @@
 ---
 import InnerPage from '../../../../components/layout/InnerPage.astro';
+import ImportedRecord from '../../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../../lib/locale';
 import { t } from '../../../../i18n';
 import { programs } from '../../../../data/programs';
 import { formatEventLabel } from '../../../../lib/format';
 import { getPublicCourse } from '../../../../data/courses';
+import { recordsForSection } from '../../../../data/imported-records';
 
 export function getStaticPaths() {
   return localePaths();
@@ -13,6 +15,7 @@ export function getStaticPaths() {
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
 const course = getPublicCourse('onsite');
+const pastOnsite = recordsForSection('programs/onsite');
 ---
 
 <InnerPage
@@ -48,5 +51,12 @@ const course = getPublicCourse('onsite');
         ))
       }
     </ul>
+    <h2>{copy.pastActivitiesHeading}</h2>
+    <p class="note">{copy.draftPreviewNote}</p>
+    <div class="imported-list">
+      {pastOnsite.map((record) => (
+        <ImportedRecord record={record} locale={locale} />
+      ))}
+    </div>
   </div>
 </InnerPage>

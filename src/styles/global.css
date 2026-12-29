@@ -404,6 +404,30 @@ p {
   max-width: var(--measure);
 }
 
+.imported-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.imported-record h2,
+.imported-record h3 {
+  margin-bottom: var(--space-2);
+}
+
+.imported-placeholder {
+  margin: var(--space-3) 0;
+}
+
+.imported-placeholder img {
+  border-radius: var(--radius-md);
+}
+
+.source-list ul {
+  margin: 0 0 var(--space-3);
+  padding-left: 1.2rem;
+}
+
 @media (min-width: 720px) {
   .lang-switch {
     display: flex;

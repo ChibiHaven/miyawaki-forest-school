@@ -208,6 +208,31 @@
   box-shadow: var(--shadow-soft);
 }
 
+.channel-embed {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 0 var(--space-4);
+  background: var(--color-ivory);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.channel-embed iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+}
+
+.channel-panel .btn {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
 .event-list,
 .news-list {
   display: grid;

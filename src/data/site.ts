@@ -43,6 +43,16 @@ export const site = {
     facebookUrl: 'https://www.facebook.com/MiyawakiForestSchool',
     facebookLabel: 'facebook.com/MiyawakiForestSchool',
   },
+  channelVideo: {
+    reelUrl: 'https://www.facebook.com/reel/1618033533447084',
+    canonicalUrl:
+      'https://www.facebook.com/MiyawakiForestSchool/videos/เพลง-ยิ่งกตัญญู-โรงเรียนสอนปลูกป่ามิยาวากิ/1618033533447084/',
+    publicTitle: 'เพลง ยิ่งกตัญญู',
+    publicCaption:
+      'Miyawaki Forest School (โรงเรียนสอนปลูกป่ามิยาวากิ) ณ สวนอัมพวัน (ป่ามะม่วง) เปิดการเรียนการสอน เพื่อพลิกฟื้นผืนป่าให้กลับมาอุดมสมบูรณ์ สร้างแหล่งเรียนรู้ทางธรรมชาติ และส่งต่อสิ่งแวดล้อมที่ยั่งยืนสู่คนรุ่นต่อไป',
+    embedSrc:
+      'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1618033533447084&show_text=false&autoplay=false',
+  },
   registration: 'closed' as const,
   seedRequests: 'closed' as const,
   previewNoIndex: true,

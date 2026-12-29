@@ -12,7 +12,9 @@ This preview is **not** ready for public publication. Items below need MFS confi
 - [ ] The original poster PDF `MFS 60 x 160 cm.pdf` itself was still not uploaded. The extracted package is the source now used for logo, icons, and photographs.
 - [ ] Poster QR code is stored only in `source/mfs-web-assets/brand/poster-qr-code.png`. It decodes to `https://qrdynamic.app/gotowebv2?id=15df21f7-e8da-47c4-ab4a-6f2953fe0f0f`, which redirects through a QR Dynamic interstitial. The destination was not confirmed, so the QR is not shown as an active link.
 - [ ] A separate cartoon image mentioned in chat was not present at the given path and is not listed in the package manifest. It was not used. The official symbol is the package file above.
-- [ ] No approved hero video or MFS Channel video/link was supplied. The channel panel remains a labelled reserved placeholder.
+- [ ] No approved hero video was supplied.
+- [x] MFS Channel embeds the verified public Facebook reel `https://www.facebook.com/reel/1618033533447084` without autoplay, and keeps a clear link to that reel. The video is not downloaded and the Facebook thumbnail is not copied into the repo.
+- [x] MFS Channel still links to the checked YouTube video `https://youtu.be/-6ekhHHlWIg` (public oEmbed title: The 1st International Symposium on Miyawaki Forests 2026 in Thailand, Sustainability Expo). That video is linked, not embedded.
 
 ## Domain and contact
 
@@ -25,7 +27,8 @@ This preview is **not** ready for public publication. Items below need MFS confi
   - Public pages show district/province only. No map pin is published.
 - [ ] Phone `+66 65 662 4199` and `facebook.com/MiyawakiForestSchool` appear in the e-book and the asset README. Confirm they are current.
 - [ ] Site-map contact labels “Thai / Japan / US / ZH” are ambiguous. No international offices or personnel were invented.
-- [ ] MFS Channel link and any social channels other than the supplied Facebook page.
+- [x] MFS Channel lists the official Facebook page `https://www.facebook.com/MiyawakiForestSchool` from the site data, master prompt, asset README, e-book, and Facebook content JSON. No other social accounts were added.
+- [ ] The Facebook page URL itself currently redirects unsigned visitors to a login wall. A public post on that page still identifies “MFS Miyawaki Forest School”. The channel link uses the supplied official URL.
 
 ## Facts and wording
 
@@ -48,7 +51,13 @@ This preview is **not** ready for public publication. Items below need MFS confi
 - [ ] All package photographs show identifiable people. Several include children. They are on this local preview for review and marked pending approval. Do not publish them until MFS confirms permission.
 - [ ] Aerial photograph cropped from the e-book cover remains on the gallery page. Publication approval pending.
 - [ ] Illustrated campus map from e-book printed page 13. Not used as a GPS pin. Approval pending.
-- [ ] MFS Channel still uses a labelled placeholder because no approved video or channel link exists.
+- [x] The empty channel placeholder image was replaced by the verified Facebook reel embed. Facebook photos were not copied or hotlinked.
+- [x] The user supplied the public reel `https://www.facebook.com/reel/1618033533447084` for Channel. Channel shows that embed or link, plus the public title and caption from the video page. This is not a separate confirmed article.
+- [ ] The Facebook JSON review-queue item `school-anthem` is still not published as its own article.
+- [ ] Facebook import (`MFS_Facebook_Content.json`) is draft preview content. Chinese and Japanese translations still need native review.
+- [ ] Book of Abstracts link `https://claude.ai/artifact/8uEdh7bjxUNr3JPAB9oJvp#p8` could not be confirmed as a public document (Cloudflare challenge / unreadable artifact shell). It remains a labelled reference, not an active CTA.
+- [ ] Facebook photo and album URLs redirected to login or could not be confirmed as public resources. They remain labelled source references only.
+- [ ] Internal reviewQueue items not published as separate articles: december-15-image-album; miyawaki-book-launch; school-anthem; seed-bank; image-rights-and-translations. The supplied Channel reel is shown only in Channel.
 - [ ] Public download of the e-book PDF, poster PDF, and asset zip is not approved. Source files stay in `source/` and are not in the public build.
 
 ## Operations

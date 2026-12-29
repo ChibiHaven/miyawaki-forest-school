@@ -138,7 +138,7 @@ export const en: Messages = {
   seedLink: 'Go to the seed bank page',
   channelTitle: 'MFS Channel',
   channelBody:
-    'No approved video or channel link is available yet. This reserved panel has no fake play controls.',
+    'Official channels from the supplied school materials. Videos stay on their original sites and are not hosted, downloaded, or autoplayed here.',
   upcomingTitle: 'Upcoming activities',
   upcomingLead:
     'No confirmed upcoming dates are available. The list below shows proposed dates from the site map.',
@@ -162,8 +162,8 @@ export const en: Messages = {
   ],
   newsTitle: 'News and knowledge',
   newsLead:
-    'No published articles with verified dates are available yet. Site-map topics will be written when sources are complete.',
-  newsEmpty: 'No published news yet',
+    'Draft preview notes from the school Facebook page and the existing symposium archive. Past activities are shown only as archive items.',
+  newsEmpty: 'No current published news',
   newsArchiveLabel: 'Past event archive',
   symposiumTitle: 'International Symposium on Miyawaki Forests',
   symposiumBody:
@@ -245,4 +245,36 @@ export const en: Messages = {
   contactMapPlaceholder: 'A map will appear when the address and pin are confirmed.',
   contactAddressPending: 'Location is shown at district and province level until the subdistrict and postal address are confirmed.',
   galleryPendingApproval: 'These images need school approval before public publication.',
+  postDateLabel: 'Post date',
+  eventDateLabel: 'Event date',
+  eventDateUnknown: 'Event date not stated in the source post',
+  sourceReferenceLabel: 'Facebook source reference',
+  photoReferenceNote:
+    'Facebook photos are references only. No Facebook image is shown here. This is a generic placeholder, not an MFS photograph.',
+  genericPlaceholder: 'Generic placeholder, not an MFS photograph',
+  draftPreviewNote: 'Imported notes are draft preview content pending school review.',
+  knowledgeHeading: 'Knowledge',
+  timelineHeading: 'School timeline',
+  pastActivitiesHeading: 'Past activities',
+  pastCoursesHeading: 'Past course archive',
+  learningSitesHeading: 'Learning sites reported by the school',
+  resourcesHeading: 'Related resources',
+  foundingCorroboration:
+    'A later school post corroborates the founding date, founder, and Rai Cherntawan setting already recorded here. It is not a second founding article.',
+  openVerifiedVideo: 'Watch the verified video on YouTube',
+  unconfirmedResource: 'Unconfirmed external reference, not an active download or view link',
+  channelVerifiedNote:
+    'The destination was checked and opens a public YouTube video. Playback stays on YouTube.',
+  channelFacebookLabel: 'Official Facebook page',
+  channelFacebookNote:
+    'This is the Facebook page named in the school materials. The page address is listed here as the school channel.',
+  channelVideoLabel: 'Related video shared by the school',
+  channelReelHeading: 'School video',
+  channelReelCaptionLabel: 'Public caption',
+  channelOpenReel: 'Open this video on Facebook',
+  channelEmbedNote: 'The video plays on Facebook. It is not downloaded or autoplayed on this site.',
+  galleryFacebookNote:
+    'Facebook albums named in school posts are listed as source references. They are not used as image files.',
+  ebookAbstractsNote:
+    'The Book of Abstracts is a separate resource from the internal Rai Cherntawan e-book. Its advertised link could not be confirmed as a public document, so it is kept as a labelled reference.',
 };

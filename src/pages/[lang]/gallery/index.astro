@@ -1,9 +1,11 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
+import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { galleryPageIds, getAsset } from '../../../data/assets';
 import { galleryCopy } from '../../../data/gallery-copy';
+import { recordsForSection } from '../../../data/imported-records';
 
 export function getStaticPaths() {
   return localePaths();
@@ -11,6 +13,7 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
+const galleryRecords = recordsForSection('gallery');
 ---
 
 <InnerPage
@@ -34,5 +37,14 @@ const copy = t(locale);
         );
       })
     }
+  </div>
+  <div class="prose" style="margin-top: 2rem;">
+    <h2>{copy.pastActivitiesHeading}</h2>
+    <p class="note">{copy.galleryFacebookNote}</p>
+    <div class="imported-list">
+      {galleryRecords.map((record) => (
+        <ImportedRecord record={record} locale={locale} compact={true} />
+      ))}
+    </div>
   </div>
 </InnerPage>

@@ -1,8 +1,10 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
+import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { withBase } from '../../../data/site';
+import { getImportedRecord } from '../../../data/imported-records';
 
 export function getStaticPaths() {
   return localePaths();
@@ -10,6 +12,8 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
+const symposium = getImportedRecord('international-miyawaki-symposium-2026');
+const knowledge = getImportedRecord('miyawaki-method-native-plants');
 ---
 
 <InnerPage
@@ -27,5 +31,10 @@ const copy = t(locale);
       <li><a href={withBase('/programs/online/', locale)}>{copy.programsOnlineTitle}</a></li>
       <li><a href={withBase('/programs/ebooks/', locale)}>{copy.programsEbookTitle}</a></li>
     </ul>
+    <h2>{copy.knowledgeHeading}</h2>
+    <ImportedRecord record={knowledge} locale={locale} compact={true} />
+    <h2>{copy.newsArchiveLabel}</h2>
+    <p>{copy.symposiumBody}</p>
+    <ImportedRecord record={symposium} locale={locale} compact={true} />
   </div>
 </InnerPage>

@@ -35,7 +35,7 @@ Static output is written to `dist/`. Source PDFs in `source/` are not copied int
 - `src/layouts/` and `src/components/` — public layout and UI only.
 - `src/styles/tokens.css` — shared design tokens.
 - `src/platform/` — future application boundary. Types, IDs, and feature flags only.
-- `public/media/` — web-optimized logo, icons, photographs, the remaining channel placeholder, and subset fonts.
+- `public/media/` — web-optimized logo, icons, photographs, remaining placeholders, and subset fonts. The Channel section uses the verified Facebook reel embed instead of the channel placeholder image.
 - Registration and seed requests are modelled as `closed` in `src/data/site.ts`.
 
 The master spec recommended Astro + TypeScript + static output. That stack is used here.
@@ -82,7 +82,7 @@ Feature flags live in `src/platform/features.ts`. Reserved prefixes live in `src
 2. Put web-optimized copies in `public/media/brand/`, `public/media/icons/`, and `public/media/photos/`.
 3. The header and footer use `brand/mfs-logo-tree.png` from the package. Do not redraw, recolour, or crop that tree symbol. Render the school name as separate text.
 4. Update width, height, alt text, and approval status in `src/data/assets.ts`.
-5. Do not label placeholders as MFS photographs. The channel panel stays a placeholder until an approved video or link exists.
+5. Do not label placeholders as MFS photographs. The channel panel embeds the verified Facebook reel without autoplay, and also lists the official Facebook page and the checked YouTube video link.
 6. Poster colour samples in the asset README are approximate. Keep the current design-system tokens unless MFS supplies official guidelines.
 7. Do not publish photographs of identifiable people, including children, until MFS confirms permission.
 

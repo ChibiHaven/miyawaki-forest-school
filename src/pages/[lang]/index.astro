@@ -6,9 +6,11 @@ import { galleryCopy } from '../../data/gallery-copy';
 import { upcomingEvents } from '../../data/events';
 import { impact } from '../../data/impact';
 import { archivedNews } from '../../data/news';
-import { assetUrl, isLocale, locales, withBase, type Locale } from '../../data/site';
+import { getImportedRecord, homepageArchiveIds } from '../../data/imported-records';
+import ImportedRecord from '../../components/content/ImportedRecord.astro';
+import { assetUrl, isLocale, locales, site, withBase, type Locale } from '../../data/site';
 import { t } from '../../i18n';
-import { formatEventLabel } from '../../lib/format';
+import { formatEventLabel, formatIsoDate } from '../../lib/format';
 import { publicCourses } from '../../data/courses';
 
 export function getStaticPaths() {
@@ -27,6 +29,9 @@ const aboutCopy = galleryCopy(copy, aboutPhoto.id);
 const dhammaIcon = getAsset('icon-planting-dhamma');
 const forestIcon = getAsset('icon-planting-forests');
 const peaceIcon = getAsset('icon-cultivating-peace');
+const channelVideo = getImportedRecord('sx-2026-forest-dhamma-peace-video');
+const channelText = channelVideo.locales[locale];
+const homepageArchive = homepageArchiveIds.map((id) => getImportedRecord(id));
 
 const dimensions = [
   { id: 'environmental', title: copy.dimEnvTitle, body: copy.dimEnvBody },
@@ -307,8 +312,48 @@ const dimensions = [
     <div class="wrap">
       <div class="channel-panel reveal">
         <h2 id="channel-title">{copy.channelTitle}</h2>
-        <img src={assetUrl('/media/placeholders/placeholder-channel.svg')} alt={copy.placeholderCaption} width="1200" height="800" />
+        <div class="channel-embed">
+          <iframe
+            src={site.channelVideo.embedSrc}
+            title={`${copy.channelReelHeading}: ${site.channelVideo.publicTitle}`}
+            width="560"
+            height="315"
+            style="border:none;overflow:hidden"
+            allow="encrypted-media; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+        <h3>{copy.channelReelHeading}</h3>
+        <p>{site.channelVideo.publicTitle}</p>
+        <p class="note">{copy.channelReelCaptionLabel}</p>
+        <p>{site.channelVideo.publicCaption}</p>
+        <p class="note">{copy.channelEmbedNote}</p>
+        <p>
+          <a class="btn" href={site.channelVideo.reelUrl} rel="noopener noreferrer">{copy.channelOpenReel}</a>
+        </p>
         <p>{copy.channelBody}</p>
+        <h3>{copy.channelFacebookLabel}</h3>
+        <p class="note">{copy.channelFacebookNote}</p>
+        <p>
+          <a class="btn btn-secondary" href={site.contact.facebookUrl} rel="noopener noreferrer">{site.contact.facebookLabel}</a>
+        </p>
+        <h3>{copy.channelVideoLabel}</h3>
+        <p>{channelText.title}</p>
+        <p>{channelText.summary}</p>
+        <p class="note">{copy.postDateLabel}: {formatIsoDate(channelVideo.publishedOn, locale)}</p>
+        {
+          channelVideo.resource?.destinationVerified ? (
+            <>
+              <p class="note">{copy.channelVerifiedNote}</p>
+              <p>
+                <a class="btn" href={channelVideo.resource.url} rel="noopener noreferrer">{copy.openVerifiedVideo}</a>
+              </p>
+            </>
+          ) : (
+            <p class="note">{copy.unconfirmedResource}</p>
+          )
+        }
       </div>
     </div>
   </section>
@@ -345,9 +390,7 @@ const dimensions = [
         <h2 id="news-title">{copy.newsTitle}</h2>
         <p class="lead">{copy.newsLead}</p>
       </div>
-      <div class="empty-state reveal">
-        <p>{copy.newsEmpty}</p>
-      </div>
+      <p class="note">{copy.draftPreviewNote}</p>
       {
         archivedNews.length > 0 && (
           <div class="news-list" style="margin-top: 1.5rem;">
@@ -357,6 +400,9 @@ const dimensions = [
               <h3>{copy.symposiumTitle}</h3>
               <p>{copy.symposiumBody}</p>
             </article>
+            {homepageArchive.map((record) => (
+              <ImportedRecord record={record} locale={locale} compact={true} />
+            ))}
           </div>
         )
       }

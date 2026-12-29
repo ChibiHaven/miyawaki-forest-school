@@ -1,7 +1,9 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
+import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
+import { getImportedRecord, importedRecords } from '../../../data/imported-records';
 
 export function getStaticPaths() {
   return localePaths();
@@ -9,6 +11,15 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
+const symposium = getImportedRecord('international-miyawaki-symposium-2026');
+const knowledge = getImportedRecord('miyawaki-method-native-plants');
+const newsRecords = importedRecords.filter(
+  (record) =>
+    record.sections.includes('news') &&
+    record.id !== 'international-miyawaki-symposium-2026' &&
+    record.id !== 'miyawaki-method-native-plants' &&
+    record.id !== 'mfs-foundation-2026',
+);
 ---
 
 <InnerPage
@@ -20,11 +31,24 @@ const copy = t(locale);
 >
   <div class="prose">
     <p>{copy.newsLead}</p>
+    <p class="note">{copy.draftPreviewNote}</p>
     <p>{copy.newsEmpty}</p>
+
+    <h2>{copy.knowledgeHeading}</h2>
+    <ImportedRecord record={knowledge} locale={locale} headingLevel="h3" />
+
+    <h2>{copy.pastActivitiesHeading}</h2>
+    <div class="imported-list">
+      {newsRecords.map((record) => (
+        <ImportedRecord record={record} locale={locale} />
+      ))}
+    </div>
+
     <h2>{copy.newsArchiveLabel}</h2>
-    <article>
+    <article id="existing-international-symposium-2026">
       <h3>{copy.symposiumTitle}</h3>
       <p>{copy.symposiumBody}</p>
     </article>
+    <ImportedRecord record={symposium} locale={locale} />
   </div>
 </InnerPage>

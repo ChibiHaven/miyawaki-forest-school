@@ -1,10 +1,12 @@
 ---
 import InnerPage from '../../../../components/layout/InnerPage.astro';
+import ImportedRecord from '../../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../../lib/locale';
 import { t } from '../../../../i18n';
 import { programs } from '../../../../data/programs';
 import { formatEventLabel } from '../../../../lib/format';
 import { getPublicCourse } from '../../../../data/courses';
+import { getImportedRecord } from '../../../../data/imported-records';
 
 export function getStaticPaths() {
   return localePaths();
@@ -13,6 +15,7 @@ export function getStaticPaths() {
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
 const course = getPublicCourse('online');
+const pastOnline = getImportedRecord('online-introduction-miyawaki-2026-08-23');
 ---
 
 <InnerPage
@@ -48,5 +51,8 @@ const course = getPublicCourse('online');
         ))
       }
     </ul>
+    <h2>{copy.pastCoursesHeading}</h2>
+    <p class="note">{copy.draftPreviewNote}</p>
+    <ImportedRecord record={pastOnline} locale={locale} />
   </div>
 </InnerPage>
