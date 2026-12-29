@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { newsArticles, newsPageCount } from '../data/news-articles';
 import { locales } from '../data/site';
 
 const pagePaths = [
@@ -21,8 +22,12 @@ const pagePaths = [
 
 export const GET: APIRoute = ({ site }) => {
   const origin = (site?.href ?? 'https://miyawakiforestschool.com/').replace(/\/$/, '');
+  const extraNewsPaths = [
+    ...Array.from({ length: Math.max(0, newsPageCount() - 1) }, (_, index) => `news/page/${index + 2}/`),
+    ...newsArticles.map((article) => `news/${article.slug}/`),
+  ];
   const urls = locales.flatMap((locale) =>
-    pagePaths.map((path) => `${origin}/${locale}/${path}`),
+    [...pagePaths, ...extraNewsPaths].map((path) => `${origin}/${locale}/${path}`),
   );
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

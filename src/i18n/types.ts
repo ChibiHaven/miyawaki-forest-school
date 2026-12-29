@@ -132,6 +132,13 @@ export type Messages = {
   symposiumTitle: string;
   symposiumBody: string;
   newsLink: string;
+  viewAllNews: string;
+  readMore: string;
+  publicationDateLabel: string;
+  paginationLabel: string;
+  paginationPrev: string;
+  paginationNext: string;
+  backToNews: string;
   galleryTitle: string;
   galleryLead: string;
   galleryLink: string;

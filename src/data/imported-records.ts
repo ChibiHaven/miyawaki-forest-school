@@ -35,7 +35,7 @@ export type ImportedRecord = {
   id: string;
   category: string;
   sections: string[];
-  publishedOn: string;
+  publishedOn: string | null;
   eventStart: string | null;
   eventEnd: string | null;
   eventStatus: string;

@@ -226,7 +226,7 @@
   position: relative;
   width: 100%;
   max-width: 560px;
-  margin: 0 0 var(--space-4);
+  margin: 0 auto var(--space-4);
   background: var(--color-ivory);
   border-radius: var(--radius-md);
   overflow: hidden;

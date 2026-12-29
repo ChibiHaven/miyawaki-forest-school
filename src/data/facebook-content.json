@@ -26,23 +26,23 @@
       "locales": {
         "th": {
           "title": "จุดเริ่มต้นของโรงเรียนสอนปลูกป่ามิยาวากิ",
-          "summary": "MFS ก่อตั้งเมื่อวันที่ 29 กรกฎาคม 2569 ณ วัดไร่เชิญตะวัน จังหวัดเชียงราย โดยพระเมธีวชิโรดม (ว.วชิรเมธี)",
-          "body": "โรงเรียนมุ่งเชื่อมโยงการเรียนรู้ธรรมะ การฟื้นฟูป่าด้วยวิธีมิยาวากิ และการสร้างสันติภาพ โดยตั้งขึ้นเพื่อระลึกถึงการแสดงปฐมเทศนาของพระพุทธเจ้า เป็นพื้นที่สาธิตให้ผู้สนใจฝึกปลูกป่า และพัฒนาสภาพแวดล้อมที่เกื้อกูลต่อความสงบภายในใจ"
+          "summary": "โรงเรียนสอนปลูกป่ามิยาวากิ หรือ Miyawaki Forest School (MFS) เปิดการเรียนการสอนเมื่อวันที่ 29 กรกฎาคม 2569 ณ ไร่เชิญตะวัน จังหวัดเชียงราย โดยมีพระเมธีวชิโรดม (ว.วชิรเมธี) เป็นผู้ก่อตั้ง",
+          "body": "โรงเรียนสอนปลูกป่ามิยาวากิ (Miyawaki Forest School: MFS) ก่อตั้งขึ้น ณ ไร่เชิญตะวัน จังหวัดเชียงราย โดยพระเมธีวชิโรดม (ว.วชิรเมธี) และเปิดการเรียนการสอนเมื่อวันที่ 29 กรกฎาคม 2569\n\nโรงเรียนเป็นพื้นที่เรียนรู้การปลูกป่าที่เชื่อมโยงการฟื้นฟูธรรมชาติเข้ากับแนวคิดการปลูกธรรมและการสร้างสันติภาพ"
         },
         "en": {
           "title": "The founding of Miyawaki Forest School",
-          "summary": "MFS was founded by Venerable Phra Medhivajirodom (V. Vajiramedhi) at Rai Cherntawan Temple in Chiang Rai on 29 July 2026.",
-          "body": "The school connects Buddhist learning, ecological restoration through the Miyawaki Method, and peacebuilding. Its founding objectives are to commemorate the Buddha’s first sermon, provide a demonstration site for learners, and create an environment supportive of inner peace."
+          "summary": "Miyawaki Forest School (MFS), founded by V. Vajiramedhi, began teaching at Rai Cherntawan, Chiang Rai, on 29 July 2026.",
+          "body": "Miyawaki Forest School (MFS) was founded by V. Vajiramedhi at Rai Cherntawan in Chiang Rai and began teaching on 29 July 2026.\n\nThe school connects practical forest restoration with Buddhist learning and the cultivation of peace."
         },
         "zh": {
           "title": "宫胁森林学校的创立",
-          "summary": "宫胁森林学校（MFS）于2026年7月29日由泰国僧侣V. Vajiramedhi在清莱Rai Cherntawan寺创立。",
-          "body": "学校将佛法学习、宫胁式森林恢复与和平建设相结合。其宗旨包括纪念佛陀首次说法、为学习者提供植林示范场地，以及营造有助于培养内心平静的环境。"
+          "summary": "宫胁森林学校（MFS）由V. Vajiramedhi法师创办，于2026年7月29日在清莱Rai Cherntawan正式开课。",
+          "body": "宫胁森林学校位于泰国清莱Rai Cherntawan，由V. Vajiramedhi法师创立，并于2026年7月29日开始教学。\n\n学校将森林恢复实践、佛法学习与和平理念相结合。"
         },
         "ja": {
           "title": "宮脇フォレストスクールの創立",
-          "summary": "MFSは2026年7月29日、チェンライのライ・チェンタワン寺院でV. Vajiramedhi師によって創立されました。",
-          "body": "仏教の学び、宮脇方式による森林再生、平和の育成を結び付ける学校です。仏陀の初転法輪を記念し、植林を学ぶ実践の場を提供するとともに、心の平穏を育む環境づくりを目指します。"
+          "summary": "V. Vajiramedhi師が創立した宮脇フォレストスクール（MFS）は、2026年7月29日にチェンライのライ・チェンタワンで開講しました。",
+          "body": "宮脇フォレストスクールは、V. Vajiramedhi師によってチェンライのライ・チェンタワンに創立され、2026年7月29日に授業を開始しました。\n\n森林再生の実践と仏教の学び、平和の育成を結び付ける学びの場です。"
         }
       },
       "mergeKey": "existing-about-school-foundation",
@@ -149,23 +149,23 @@
       "locales": {
         "th": {
           "title": "กิจกรรมแปลงปลูกป่าสาธิตที่ 1",
-          "summary": "ผู้เข้าร่วมลงมือปลูกป่าร่วมกันตามแนวทางของศาสตราจารย์อากิระ มิยาวากิ",
-          "body": "แปลงสาธิตที่ 1 แสดงให้เห็นการเรียนรู้ผ่านประสบการณ์จริง โดยใช้พื้นที่ปลูกป่าเป็นจุดเริ่มต้นของการฟื้นฟูธรรมชาติ"
+          "summary": "ผู้เข้าร่วมได้เรียนรู้และลงมือปลูกป่าตามหลักวิชาการของศาสตราจารย์อากิระ มิยาวากิ เปลี่ยนพื้นที่ว่างให้เป็นจุดเริ่มต้นของผืนป่าแห่งอนาคตและความยั่งยืน",
+          "body": "กิจกรรมแปลงปลูกป่าสาธิตที่ 1 เปิดโอกาสให้ผู้เข้าร่วมได้ร่วมกันลงมือปลูกป่าตามแนวทางของศาสตราจารย์อากิระ มิยาวากิ เปลี่ยนความรู้ให้เป็นการปฏิบัติจริง และเปลี่ยนพื้นที่ว่างให้เป็นจุดเริ่มต้นของผืนป่าแห่งอนาคต\n\nทุกก้าวของการเรียนรู้นำไปสู่การลงมือทำ และทุกต้นไม้ที่ปลูกคือการส่งต่อชีวิตให้แก่โลก ภายใต้แนวคิดของ MFS “ปลูกป่า = ปลูกสันติภาพ”"
         },
         "en": {
           "title": "Demonstration planting plot 1",
-          "summary": "Participants planted trees together using the approach of Professor Akira Miyawaki.",
-          "body": "The first demonstration plot illustrates hands-on learning through forest restoration practice."
+          "summary": "Participants put Professor Akira Miyawaki’s approach into practice, turning an open space into the beginning of a future forest.",
+          "body": "The first demonstration plot gave participants practical experience in planting a forest using Professor Akira Miyawaki’s approach. It connected learning with action and created a starting point for a future forest.\n\nEvery step of learning leads to action; every tree planted contributes to the future of life on Earth. MFS expresses this through its motto: Planting Forests = Cultivating Peace."
         },
         "zh": {
-          "title": "第一个植林示范地块",
-          "summary": "参与者按照宫胁昭教授的植林理念共同开展植树活动。",
-          "body": "第一个示范地块展示了通过实际植林来学习生态恢复的方式。"
+          "title": "植林示范地块一",
+          "summary": "参与者实践宫胁昭教授的植林理念，将空地变成未来森林的起点，共同探索可持续发展。",
+          "body": "第一个示范地块为参与者提供了按照宫胁昭教授的方法进行植林的机会，将学习转化为实际行动。\n\n每一步学习都通向实践，每一棵树都为地球的未来贡献力量。MFS倡导“植林即培育和平”。"
         },
         "ja": {
           "title": "植林実習区画1",
-          "summary": "参加者は宮脇昭教授の考え方に沿って協力しながら植樹しました。",
-          "body": "第1実習区画では、森林再生の実践を通じた体験型学習が行われました。"
+          "summary": "参加者が宮脇昭教授の方法に基づく植林を実践し、空き地を未来の森の出発点へと変えました。",
+          "body": "第1実習区画では、宮脇昭教授の考え方に基づく植林を体験し、学びを実際の行動につなげました。\n\n学びの一歩一歩が実践へとつながり、植える一本一本の木が未来の生命を支えます。MFSは「森を育てることは、平和を育てること」という理念を掲げています。"
         }
       },
       "reviewNotes": [
@@ -210,23 +210,23 @@
       "locales": {
         "th": {
           "title": "กิจกรรมแปลงปลูกป่าสาธิตที่ 2",
-          "summary": "MFS นำการเรียนรู้เรื่องป่ามิยาวากิสู่การปลูกต้นไม้ร่วมกันในแปลงสาธิตที่ 2",
-          "body": "กิจกรรมเน้นการลงมือทำตามแนวทางของศาสตราจารย์อากิระ มิยาวากิ เพื่อเริ่มต้นเปลี่ยนพื้นที่ว่างให้เป็นพื้นที่ป่าในอนาคต"
+          "summary": "จากการเรียนรู้สู่การลงมือปลูกป่าตามแนวทางมิยาวากิ ผู้เข้าร่วมร่วมกันสร้างจุดเริ่มต้นของผืนป่าแห่งอนาคตในแปลงสาธิตที่ 2",
+          "body": "กิจกรรมแปลงปลูกป่าสาธิตที่ 2 ต่อยอดการเรียนรู้สู่การลงมือปลูกป่าตามแนวทางของศาสตราจารย์อากิระ มิยาวากิ โดยให้ผู้เข้าร่วมได้ร่วมกันเปลี่ยนพื้นที่ว่างเป็นจุดเริ่มต้นของผืนป่าแห่งอนาคต\n\nทุกต้นไม้ที่ปลูกคือการส่งต่อชีวิตและความยั่งยืนให้แก่โลก ตามแนวคิดของ MFS “ปลูกป่า = ปลูกสันติภาพ”"
         },
         "en": {
           "title": "Demonstration planting plot 2",
-          "summary": "MFS put Miyawaki forest learning into practice at its second demonstration plot.",
-          "body": "Participants applied the principles of Akira Miyawaki through planting, beginning the long-term transformation of open ground into forest."
+          "summary": "Participants moved from learning to action at the second demonstration plot, creating a starting point for a future forest.",
+          "body": "At the second demonstration plot, participants continued their practical learning through Professor Akira Miyawaki’s approach, working together to establish a future forest.\n\nEach tree planted represents a contribution to life and sustainability, in keeping with MFS’s motto: Planting Forests = Cultivating Peace."
         },
         "zh": {
-          "title": "第二个植林示范地块",
-          "summary": "MFS在第二个示范地块将宫胁式植林知识转化为实际种植。",
-          "body": "参与者通过植树实践宫胁昭的植林理念，为将空地逐步恢复为森林奠定基础。"
+          "title": "植林示范地块二",
+          "summary": "参与者在第二个示范地块将学习转化为植林行动，共同创造未来森林的起点。",
+          "body": "第二个示范地块延续了实践学习，参与者按照宫胁昭教授的植林理念，共同开展植林活动。\n\n每一棵树都代表着对生命与可持续发展的贡献，体现了MFS“植林即培育和平”的理念。"
         },
         "ja": {
           "title": "植林実習区画2",
-          "summary": "MFSは第2実習区画で宮脇方式の学びを植樹の実践へとつなげました。",
-          "body": "参加者は宮脇昭教授の方法に沿って植樹し、空き地を将来の森林へと再生する第一歩を踏み出しました。"
+          "summary": "第2実習区画では、参加者が学びを植林の実践へとつなげ、未来の森づくりに取り組みました。",
+          "body": "第2実習区画では、宮脇昭教授の方法に基づく体験型学習を継続し、参加者が協力して未来の森づくりに取り組みました。\n\n植える一本一本の木は、生命と持続可能性への貢献です。MFSの理念は「森を育てることは、平和を育てること」です。"
         }
       },
       "reviewNotes": [
@@ -376,24 +376,24 @@
       ],
       "locales": {
         "th": {
-          "title": "แอ๊ด คาราบาว เยี่ยมชมป่ามิยาวากิ ณ วัดไร่เชิญตะวัน",
-          "summary": "วันที่ 19 ตุลาคม 2569 แอ๊ด คาราบาว ศิลปินแห่งชาติ เดินทางมาสนทนาธรรมกับพระเมธีวชิโรดมและเยี่ยมชมโครงการป่ามิยาวากิ",
-          "body": "การเดินชมพื้นที่เป็นโอกาสแลกเปลี่ยนแนวคิดเกี่ยวกับการฟื้นฟูป่า ความสำคัญของธรรมชาติ และคุณค่าของป่าในฐานะมรดกสำหรับคนรุ่นหลัง"
+          "title": "แอ๊ด คาราบาว มาเดินอาบป่า ณ วัดไร่เชิญตะวัน",
+          "summary": "แอ๊ด คาราบาว ศิลปินแห่งชาติ เดินทางมาสนทนาธรรมกับพระเมธีวชิโรดม (ว.วชิรเมธี) และเยี่ยมชมโครงการปลูกป่ามิยาวากิ ณ วัดไร่เชิญตะวัน",
+          "body": "วันที่ 19 ตุลาคม 2569 คุณแอ๊ด คาราบาว ศิลปินแห่งชาติ เดินทางมาสนทนาธรรมกับพระเมธีวชิโรดม (ว.วชิรเมธี) ก่อนร่วมเดินชมโครงการปลูกป่ามิยาวากิ ณ วัดไร่เชิญตะวัน\n\nการเยี่ยมชมครั้งนี้เป็นโอกาสเรียนรู้แนวทางปลูกป่าเลียนแบบธรรมชาติที่พัฒนาโดยศาสตราจารย์อากิระ มิยาวากิ ซึ่งให้ความสำคัญกับพรรณไม้พื้นถิ่นและการปลูกร่วมกันอย่างหนาแน่น\n\nพระเมธีวชิโรดมกล่าวถึงบทบาทของป่าในฐานะ “ธรรมนิเวศ” ที่เอื้อต่อการปฏิบัติธรรม และชวนคุณแอ๊ดมาร่วมกันปลูกป่า โดยเน้นว่าผืนป่าที่เราปลูกไว้สามารถเป็นมรดกให้อนุชนรุ่นหลัง"
         },
         "en": {
-          "title": "Aed Carabao visits Rai Cherntawan’s Miyawaki forest",
-          "summary": "On 19 October 2026, Thai national artist Aed Carabao visited V. Vajiramedhi for a Dhamma conversation and toured the Miyawaki forest project.",
-          "body": "The visit offered an opportunity to discuss forest restoration, the importance of nature, and forests as a legacy for future generations."
+          "title": "Aed Carabao visits the Miyawaki forest at Rai Cherntawan",
+          "summary": "National Artist Aed Carabao met V. Vajiramedhi for a Dhamma conversation and visited the Miyawaki planting project at Rai Cherntawan.",
+          "body": "On 19 October 2026, National Artist Aed Carabao visited V. Vajiramedhi for a Dhamma conversation, followed by a walk through the Miyawaki planting project at Rai Cherntawan.\n\nThe visit offered an opportunity to learn about Professor Akira Miyawaki’s nature-inspired planting approach, which emphasizes native species and dense planting.\n\nV. Vajiramedhi described forests as environments that support spiritual practice and invited Aed Carabao to take part in forest planting, emphasizing the value of forests as a legacy for future generations."
         },
         "zh": {
-          "title": "Aed Carabao参访Rai Cherntawan的宫胁森林",
-          "summary": "2026年10月19日，泰国国家艺术家Aed Carabao与V. Vajiramedhi法师交流佛法，并参观宫胁森林项目。",
-          "body": "参访期间交流了森林恢复、自然环境的重要性以及为后代留下森林遗产的理念。"
+          "title": "Aed Carabao到访Rai Cherntawan宫胁森林",
+          "summary": "泰国国家艺术家Aed Carabao与V. Vajiramedhi法师交流佛法，并参观了Rai Cherntawan的宫胁式植林项目。",
+          "body": "2026年10月19日，Aed Carabao到访Rai Cherntawan，与V. Vajiramedhi法师交流佛法，随后参观宫胁式植林项目。\n\n参观为了解宫胁昭教授模仿自然、重视乡土树种和密集植林的方法提供了机会。\n\n法师强调森林对修习佛法的意义，并邀请Aed Carabao参与植林，指出森林可以成为留给后代的宝贵遗产。"
         },
         "ja": {
-          "title": "エート・カラバオ氏が宮脇方式の森林を訪問",
-          "summary": "2026年10月19日、タイの国家芸術家エート・カラバオ氏はV. Vajiramedhi師と仏法について対話し、ライ・チェンタワンの森林再生事業を見学しました。",
-          "body": "森林再生の重要性、自然の価値、次世代に残す森林について考える機会となりました。"
+          "title": "エート・カラバオ氏が宮脇の森を訪問",
+          "summary": "タイの国家芸術家エート・カラバオ氏がライ・チェンタワンを訪れ、V. Vajiramedhi師との対話と宮脇方式の植林地の見学を行いました。",
+          "body": "2026年10月19日、エート・カラバオ氏はV. Vajiramedhi師と仏法について語り合い、その後ライ・チェンタワンの植林プロジェクトを見学しました。\n\n宮脇昭教授による、自然を手本とし在来樹種を密植する方法について学ぶ機会となりました。\n\nV. Vajiramedhi師は森が心の修習を支える環境であることを語り、植林への参加を呼びかけ、森を次世代への遺産として残す大切さを伝えました。"
         }
       },
       "reviewNotes": [
@@ -411,7 +411,7 @@
       ],
       "publishedOn": "2026-11-12",
       "eventStart": "2026-11-07",
-      "eventEnd": "2026-11-10",
+      "eventEnd": "2026-11-07",
       "eventStatus": "completed",
       "editorialStatus": "draft_for_review",
       "sources": [
@@ -451,23 +451,23 @@
       "locales": {
         "th": {
           "title": "การประชุมวิชาการนานาชาติด้านป่ามิยาวากิ 2026",
-          "summary": "International Symposium on Miyawaki Forests 2026 จัดขึ้นระหว่างวันที่ 7–10 พฤศจิกายน 2569 ภายใต้หัวข้อการใช้ธรรมชาติเป็นทางออกเพื่อความยั่งยืน",
-          "body": "การประชุมระยะกรุงเทพฯ จัดที่ศูนย์การประชุมแห่งชาติสิริกิติ์ และระยะเชียงรายจัดที่ไร่เชิญตะวัน วิทยากรแลกเปลี่ยนองค์ความรู้ด้านการปลูกป่าเลียนแบบธรรมชาติ พรรณไม้พื้นถิ่น และการฟื้นฟูระบบนิเวศ กิจกรรมนี้อยู่ในหมวดประวัติงานที่ผ่านมา"
+          "summary": "เปิดมุมมองใหม่ของการฟื้นฟูธรรมชาติผ่านศาสตร์การปลูกป่ามิยาวากิ ในงานสัมมนานานาชาติครั้งที่ 1 ในประเทศไทย ภายใต้เวที SX2026 โดยมีผู้เชี่ยวชาญจากไทยและต่างประเทศร่วมแลกเปลี่ยนองค์ความรู้",
+          "body": "วันที่ 7 พฤศจิกายน 2569 เวที The 1st International Symposium on Miyawaki Forests 2026 in Thailand ในงาน Sustainability Expo 2026 (SX2026) เปิดพื้นที่แลกเปลี่ยนองค์ความรู้ด้านการฟื้นฟูผืนป่าธรรมชาติด้วยพรรณไม้ท้องถิ่น และการพัฒนาที่ยั่งยืน\n\nผู้ร่วมขับเคลื่อนเวทีประกอบด้วยพระเมธีวชิโรดม (ว.วชิรเมธี) ผู้ก่อตั้ง MFS และคุณฐาปน สิริวัฒนภักดี ผู้บริหารไทยเบฟ พร้อมผู้เชี่ยวชาญทั้งไทยและต่างประเทศ\n\nการประชุมเปิดโอกาสให้ผู้สนใจแลกเปลี่ยนองค์ความรู้ ประสบการณ์ และแนวคิดการฟื้นฟูธรรมชาติ เพื่อนำไปสู่การพัฒนาที่ยั่งยืน"
         },
         "en": {
-          "title": "International Symposium on Miyawaki Forests 2026",
-          "summary": "The International Symposium on Miyawaki Forests, held from 7 to 10 November 2026, focused on nature-based solutions for sustainability.",
-          "body": "The Bangkok sessions took place at the Queen Sirikit National Convention Center, followed by a Chiang Rai programme at Rai Cherntawan. Contributors exchanged knowledge about nature-inspired forest formation, native plants and ecological restoration. This is a past-event entry."
+          "title": "The 1st International Symposium on Miyawaki Forests 2026 in Thailand",
+          "summary": "At Sustainability Expo 2026, Thai and international experts exchanged knowledge on restoring native forests through the Miyawaki approach.",
+          "body": "On 7 November 2026, the first International Symposium on Miyawaki Forests 2026 in Thailand provided a forum for nature-based forest restoration using native species at Sustainability Expo (SX2026).\n\nThe programme brought together MFS founder V. Vajiramedhi, ThaiBev executive Thapana Sirivadhanabhakdi, and specialists from Thailand and abroad.\n\nParticipants exchanged knowledge, experience and ideas on ecological restoration and sustainable development."
         },
         "zh": {
-          "title": "2026年宫胁森林国际研讨会",
-          "summary": "宫胁森林国际研讨会于2026年11月7日至10日举行，主题为以自然为基础的可持续发展解决方案。",
-          "body": "会议先在曼谷诗丽吉王后国家会议中心举行，后在清莱Rai Cherntawan开展相关活动。与会者交流仿自然植林、本地植物物种与生态恢复知识。此条目为历史活动记录。"
+          "title": "泰国首届宫胁森林国际学术会议（2026）",
+          "summary": "在2026年可持续发展博览会上，泰国与国际专家交流了通过宫胁式方法恢复乡土森林的知识与经验。",
+          "body": "2026年11月7日，泰国首届宫胁森林国际学术会议在SX2026可持续发展博览会上，为利用乡土树种开展生态恢复提供了交流平台。\n\nMFS创始人V. Vajiramedhi法师、泰国饮料公司高管Thapana Sirivadhanabhakdi及泰国与国际专家共同参与。\n\n与会者交流了森林恢复的知识、实践经验以及可持续发展的思路。"
         },
         "ja": {
-          "title": "宮脇の森国際シンポジウム2026",
-          "summary": "2026年11月7日から10日にかけて開催された国際シンポジウムでは、自然を活用した持続可能性のための解決策がテーマとなりました。",
-          "body": "バンコクのクイーン・シリキット国立会議場とチェンライのライ・チェンタワンで、自然に学んだ植林、在来植物、生態系の再生について知見を共有しました。過去のイベントとして掲載します。"
+          "title": "第1回宮脇フォレスト国際シンポジウム2026（タイ）",
+          "summary": "SX2026で、タイ国内外の専門家が宮脇方式による在来林の再生について知識と経験を共有しました。",
+          "body": "2026年11月7日、SX2026で開催されたタイ初の宮脇フォレスト国際シンポジウムは、在来樹種を用いた自然再生について交流する場となりました。\n\nMFS創立者のV. Vajiramedhi師、ThaiBevのThapana Sirivadhanabhakdi氏、タイ国内外の専門家が参加しました。\n\n森林再生の知識、実践経験、持続可能な開発への考え方を共有する機会となりました。"
         }
       },
       "mergeKey": "existing-international-symposium-2026",
@@ -598,6 +598,7 @@
       "id": "miyawaki-2026-book-of-abstracts",
       "category": "ebook_resource",
       "sections": [
+        "news",
         "programs/ebooks",
         "knowledge"
       ],
@@ -624,24 +625,24 @@
       ],
       "locales": {
         "th": {
-          "title": "Book of Abstracts — Miyawaki Forests 2026",
-          "summary": "เพจ MFS ประกาศเผยแพร่หนังสือรวมบทคัดย่อการประชุมด้านป่ามิยาวากิครั้งที่ 1 ในประเทศไทย",
-          "body": "เอกสารดังกล่าวรวบรวมความรู้และผลงานทางวิชาการด้านป่าไม้และความยั่งยืน เหมาะสำหรับจัดไว้ในหมวด E-book เป็นลิงก์ไปยังแหล่งเผยแพร่เมื่อผ่านการตรวจสอบ"
+          "title": "หนังสือรวมบทคัดย่อ Miyawaki Forests 2026",
+          "summary": "หนังสือรวมบทคัดย่อจากการประชุมวิชาการนานาชาติด้านป่ามิยาวากิครั้งที่ 1 ในประเทศไทย รวบรวมองค์ความรู้และผลงานวิชาการด้านป่าไม้และความยั่งยืน",
+          "body": "MFS ประกาศเผยแพร่ E-book “Book of Abstracts” จากการประชุมวิชาการนานาชาติด้านป่ามิยาวากิครั้งที่ 1 ในประเทศไทย (Miyawaki Forests 2026 in Thailand)\n\nหนังสือรวบรวมบทคัดย่อและองค์ความรู้ด้านป่าไม้และความยั่งยืน เพื่อเป็นแหล่งเรียนรู้เพิ่มเติมสำหรับผู้สนใจศาสตร์การฟื้นฟูป่าและสิ่งแวดล้อม"
         },
         "en": {
           "title": "Book of Abstracts — Miyawaki Forests 2026",
-          "summary": "MFS announced a collection of abstracts from the first international Miyawaki forests conference in Thailand.",
-          "body": "The announced resource brings together academic work concerning forests and sustainability. List it in E-books with the original external link after checking that it is accessible."
+          "summary": "MFS announced a collection of research abstracts on forests and sustainability from the first international Miyawaki Forests symposium in Thailand.",
+          "body": "MFS announced the Book of Abstracts from the first International Symposium on Miyawaki Forests 2026 in Thailand.\n\nThe publication brings together abstracts and knowledge on forests and sustainability as a learning resource for those interested in ecological restoration."
         },
         "zh": {
-          "title": "2026年宫胁森林研讨会摘要集",
-          "summary": "MFS宣布发布泰国首届宫胁森林国际会议的论文摘要集。",
-          "body": "该资料汇集有关森林与可持续发展的学术成果。确认原始发布链接可访问后，可将其列入电子书资源。"
+          "title": "Miyawaki Forests 2026论文摘要集",
+          "summary": "泰国首届宫胁森林国际学术会议发布论文摘要集，汇集森林与可持续发展相关研究成果。",
+          "body": "MFS宣布发布泰国首届宫胁森林国际学术会议的电子版论文摘要集。\n\n该书汇集森林与可持续发展方面的研究摘要，为关注生态恢复的读者提供学习资源。"
         },
         "ja": {
-          "title": "宮脇の森2026 — 講演要旨集",
-          "summary": "MFSはタイでの第1回宮脇の森国際会議の講演要旨集を案内しました。",
-          "body": "森林や持続可能性に関する学術成果をまとめた資料として、公開元リンクを確認のうえ電子書籍一覧に掲載できます。"
+          "title": "Miyawaki Forests 2026 講演要旨集",
+          "summary": "タイで開催された第1回宮脇フォレスト国際シンポジウムの研究要旨集です。森林と持続可能性に関する知見を収録しています。",
+          "body": "MFSは第1回宮脇フォレスト国際シンポジウム（Miyawaki Forests 2026 in Thailand）の電子版講演要旨集の公開を案内しました。\n\n森林と持続可能性に関する研究要旨をまとめ、森林再生に関心を持つ人々の学習資料となることを目指しています。"
         }
       },
       "resource": {
@@ -654,6 +655,59 @@
       "reviewNotes": [
         "This is the Book of Abstracts advertised on Facebook, not the client-supplied E-Book Rai Cherntawan.pdf. Do not label it as that PDF or mirror it."
       ]
+    },
+    {
+      "id": "peace-walk-2026",
+      "category": "activity",
+      "sections": [
+        "news",
+        "gallery",
+        "peace",
+        "timeline"
+      ],
+      "publishedOn": "2026-12-13",
+      "eventStart": "2026-11-29",
+      "eventEnd": "2026-11-29",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "timeLocal": "17:00",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122157138645071369&set=pcb.122157140259071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-12-13",
+          "note": "Mindful peace walk before the Peace Garden opening."
+        },
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122157136767071369&set=pcb.122157137271071369",
+          "kind": "photo_album_reference",
+          "postedOn": "2026-12-13",
+          "note": "Mindful peace walk before the Peace Garden opening."
+        }
+      ],
+      "mediaReferences": [],
+      "locales": {
+        "th": {
+          "title": "เดินอย่างมีสติเพื่อสันติภาพ ณ วัดไร่เชิญตะวัน",
+          "summary": "พระปัญญากรภิกขุ แห่งโครงการ Walk for Peace ร่วมกับท่าน ว.วชิรเมธี ดร.สุเมธ ตันติเวชกุล คณะสงฆ์ และพุทธศาสนิกชน เดินอย่างมีสติเพื่อสันติภาพก่อนพิธีเปิดสวนสันติภาพ",
+          "body": "วันที่ 29 พฤศจิกายน 2569 เวลา 17.00 น. พระปัญญากรภิกขุ แห่งโครงการ Walk for Peace ร่วมกับพระเมธีวชิโรดม (ว.วชิรเมธี) ดร.สุเมธ ตันติเวชกุล คณะสงฆ์ และพุทธศาสนิกชน เดินอย่างมีสติเพื่อสันติภาพ ณ วัดไร่เชิญตะวัน จังหวัดเชียงราย\n\nพระปัญญากรภิกขุส่งเสริมแนวคิดการสร้างสันติภาพผ่านการเดินอย่างมีสติ ส่วนสวนสันติภาพของวัดไร่เชิญตะวันได้รับการพัฒนามาตั้งแต่ปี 2552 ตามข้อมูลที่โรงเรียนเผยแพร่ เพื่อเป็นธรรมนิเวศที่เกื้อกูลต่อการฝึกวิปัสสนากรรมฐาน\n\nกิจกรรมสะท้อนแนวคิดของท่าน ว.วชิรเมธี ว่า “สันติในเรือนใจ แผ่ออกไปเป็นสันติภาพโลก” (Peace in our Minds, Peace in the World)"
+        },
+        "en": {
+          "title": "Mindful Walk for Peace at Rai Cherntawan",
+          "summary": "Venerable Panyagorn Bhikkhu, V. Vajiramedhi, Sumet Tantivejkul, monastics and lay participants joined a mindful walk before the Peace Garden opening.",
+          "body": "On 29 November 2026 at 17:00, Venerable Panyagorn Bhikkhu of Walk for Peace joined V. Vajiramedhi, Sumet Tantivejkul, monastics and lay participants for a mindful peace walk at Rai Cherntawan in Chiang Rai.\n\nThe Peace Garden has been developed since 2009 according to the supplied school account, as an environment supportive of insight meditation and inner peace.\n\nThe walk reflected V. Vajiramedhi’s message: Peace in our Minds, Peace in the World."
+        },
+        "zh": {
+          "title": "在Rai Cherntawan正念行走，共创和平",
+          "summary": "Walk for Peace项目的Panyagorn法师与V. Vajiramedhi法师、Sumet Tantivejkul、僧众及信众，在和平花园揭幕前共同进行正念行走。",
+          "body": "2026年11月29日17时，Walk for Peace项目的Panyagorn法师与V. Vajiramedhi法师、Sumet Tantivejkul、僧众和信众在清莱Rai Cherntawan共同进行正念和平行走。\n\n据学校报道，和平花园自2009年起持续建设，为内观禅修和培养内心和平提供适宜的环境。\n\n活动体现了V. Vajiramedhi法师所倡导的理念：内心和平，世界和平（Peace in our Minds, Peace in the World）。"
+        },
+        "ja": {
+          "title": "ライ・チェンタワンで平和のためのマインドフル・ウォーク",
+          "summary": "Walk for PeaceのPanyagorn師、V. Vajiramedhi師、Sumet Tantivejkul氏、僧侶や市民が平和の庭の開園に先立ち、歩く瞑想を行いました。",
+          "body": "2026年11月29日17時、チェンライのライ・チェンタワンで、Walk for PeaceのPanyagorn師、V. Vajiramedhi師、Sumet Tantivejkul氏、僧侶や市民が平和を願って歩く瞑想に参加しました。\n\n学校の報告によると、平和の庭は2009年から整備され、ヴィパッサナー瞑想と心の平穏を育む環境を目指しています。\n\nこの活動はV. Vajiramedhi師の「心の平和から世界の平和へ」という理念を表しています。"
+        }
+      }
     },
     {
       "id": "peace-garden-opening-2026",
@@ -674,13 +728,13 @@
           "url": "https://www.facebook.com/photo/?fbid=122157138645071369&set=pcb.122157140259071369",
           "kind": "photo_album_reference",
           "postedOn": "2026-12-13",
-          "note": "Opening ceremony post."
+          "note": "Peace Garden opening ceremony."
         },
         {
           "url": "https://www.facebook.com/photo/?fbid=122157136767071369&set=pcb.122157137271071369",
           "kind": "photo_album_reference",
           "postedOn": "2026-12-13",
-          "note": "Mindful walk and opening post; same event merged."
+          "note": "Peace Garden opening ceremony."
         }
       ],
       "mediaReferences": [
@@ -699,29 +753,30 @@
       ],
       "locales": {
         "th": {
-          "title": "เดินเพื่อสันติภาพและเปิดสวนสันติภาพ ณ วัดไร่เชิญตะวัน",
-          "summary": "เมื่อวันที่ 29 พฤศจิกายน 2569 มีการเดินอย่างมีสติและพิธีเปิดสวนสันติภาพที่วัดไร่เชิญตะวัน จังหวัดเชียงราย",
-          "body": "พระปัญญากรภิกขุจากโครงการ Walk for Peace พระเมธีวชิโรดม ดร.สุเมธ ตันติเวชกุล และผู้ร่วมกิจกรรม พบกันเพื่อส่งเสริมแนวคิดสันติภาพ สวนสันติภาพเป็นพื้นที่ที่ออกแบบให้เกื้อกูลต่อการฝึกสติและความสงบภายใน"
+          "title": "พิธีเปิดสวนสันติภาพ ณ วัดไร่เชิญตะวัน",
+          "summary": "พระปัญญากรภิกขุ พระเมธีวชิโรดม (ว.วชิรเมธี) ดร.สุเมธ ตันติเวชกุล และพระเมธีวัชรบัณฑิต ร่วมเป็นประธานในพิธีเปิดสวนสันติภาพ แหล่งบ่มเพาะความสงบภายในใจ",
+          "body": "วันที่ 29 พฤศจิกายน 2569 เวลา 18.00 น. พระปัญญากรภิกขุ พระเมธีวชิโรดม (ว.วชิรเมธี) ดร.สุเมธ ตันติเวชกุล และพระเมธีวัชรบัณฑิต ร่วมเป็นประธานในพิธีเปิด “สวนสันติภาพ” ณ วัดไร่เชิญตะวัน ตำบลห้วยสัก อำเภอเมืองเชียงราย จังหวัดเชียงราย\n\nสวนสันติภาพเป็นสวนแห่งแรงบันดาลใจที่สนับสนุนการฝึกหัดพัฒนาตนเอง เพื่อให้ความสงบและสันติประจำอยู่ในเรือนใจ และเป็นรากฐานของการอยู่ร่วมกันอย่างเกื้อกูล"
         },
         "en": {
-          "title": "Mindful walk and Peace Garden opening at Rai Cherntawan",
-          "summary": "On 29 November 2026, Rai Cherntawan Temple in Chiang Rai hosted a mindful walk and the opening of its Peace Garden.",
-          "body": "Participants included a monk from the Walk for Peace initiative, V. Vajiramedhi, Dr Sumet Tantivejkul and others. The garden is intended to support mindfulness, personal development and inner peace."
+          "title": "Opening ceremony of the Peace Garden at Rai Cherntawan",
+          "summary": "Venerable Panyagorn Bhikkhu, V. Vajiramedhi, Sumet Tantivejkul and Venerable Phra Methiwatcharabandit presided over the opening of a garden dedicated to inner peace.",
+          "body": "On 29 November 2026 at 18:00, Venerable Panyagorn Bhikkhu, V. Vajiramedhi, Sumet Tantivejkul and Venerable Phra Methiwatcharabandit presided over the Peace Garden opening at Rai Cherntawan, Huai Sak, Mueang Chiang Rai, Chiang Rai.\n\nThe Peace Garden is intended as an inspirational space for personal development, cultivating inner peace as a foundation for living harmoniously with others."
         },
         "zh": {
-          "title": "Rai Cherntawan寺和平步行与和平花园开幕",
-          "summary": "2026年11月29日，清莱Rai Cherntawan寺举行正念步行及和平花园开幕活动。",
-          "body": "来自Walk for Peace项目的僧侣、V. Vajiramedhi法师、Sumet Tantivejkul博士等参加。和平花园旨在为正念练习、个人成长与内心安宁提供环境。"
+          "title": "Rai Cherntawan和平花园揭幕仪式",
+          "summary": "Panyagorn法师、V. Vajiramedhi法师、Sumet Tantivejkul及Phra Methiwatcharabandit法师共同主持以培养内心和平为宗旨的花园揭幕仪式。",
+          "body": "2026年11月29日18时，Panyagorn法师、V. Vajiramedhi法师、Sumet Tantivejkul及Phra Methiwatcharabandit法师在清莱府Mueang Chiang Rai县Huai Sak的Rai Cherntawan共同主持和平花园揭幕仪式。\n\n和平花园旨在激发个人修习与成长，培养内心安宁，并以此作为人与人和谐相处的基础。"
         },
         "ja": {
-          "title": "ライ・チェンタワンの平和の庭開園と歩行瞑想",
-          "summary": "2026年11月29日、チェンライのライ・チェンタワン寺院で歩行瞑想と「平和の庭」の開園が行われました。",
-          "body": "Walk for Peaceの僧侶、V. Vajiramedhi師、Sumet Tantivejkul博士らが参加。庭園はマインドフルネス、自己の成長、内面の平和を育む環境として設けられています。"
+          "title": "ライ・チェンタワン平和の庭の開園式",
+          "summary": "Panyagorn師、V. Vajiramedhi師、Sumet Tantivejkul氏、Phra Methiwatcharabandit師が、心の平和を育む庭の開園式を執り行いました。",
+          "body": "2026年11月29日18時、チェンライ県ムアンチェンライ郡フアイサックのライ・チェンタワンで、Panyagorn師、V. Vajiramedhi師、Sumet Tantivejkul氏、Phra Methiwatcharabandit師が平和の庭の開園式を執り行いました。\n\n平和の庭は自己修養の励みとなり、心の平穏を育むことを通して他者と調和して暮らすための土台を築く場所を目指しています。"
         }
       },
       "reviewNotes": [
         "Two December posts refer to the same November event; publish one combined record. Do not imply partnerships or UN endorsements. Use the Thai names as authoritative pending confirmation of international romanization."
-      ]
+      ],
+      "timeLocal": "18:00"
     },
     {
       "id": "watershed-forest-ordination-phayao-2026",
@@ -762,28 +817,144 @@
       "locales": {
         "th": {
           "title": "วนยาตรา: บวชป่าต้นน้ำ จังหวัดพะเยา",
-          "summary": "วันที่ 2 ธันวาคม 2569 พระเมธีวชิโรดม พร้อมผู้เชี่ยวชาญด้านพฤกษศาสตร์ ผู้นำชุมชน และเจ้าหน้าที่ป่าไม้ ร่วมสำรวจป่าชุมชนตำบลบ้านถ้ำ อำเภอดอกคำใต้ จังหวัดพะเยา",
-          "body": "การเดินสำรวจและพิธีบวชป่ามุ่งสนับสนุนความร่วมมือในการดูแลป่าต้นน้ำและย้ำความสัมพันธ์ระหว่างชุมชนกับธรรมชาติ ตามที่เพจรายงาน ชุมชนได้ฟื้นฟูพื้นที่ที่เคยเสื่อมโทรมต่อเนื่องมาเป็นเวลาหลายทศวรรษ"
+          "summary": "พระเมธีวชิโรดม (ว.วชิรเมธี) พร้อมผู้เชี่ยวชาญด้านพฤกษศาสตร์ ผู้นำชุมชน และเจ้าหน้าที่กรมป่าไม้ ร่วมสำรวจและประกอบพิธีบวชป่าต้นน้ำ ณ ป่าชุมชนตำบลบ้านถ้ำ จังหวัดพะเยา เพื่อส่งเสริมการอนุรักษ์อย่างยั่งยืน",
+          "body": "วันที่ 2 ธันวาคม 2569 พระเมธีวชิโรดม (ว.วชิรเมธี) ศ.สิรินทร์ แก้วละเอียด และดร.อนงค์ ชานะมูล ผู้เชี่ยวชาญด้านพฤกษศาสตร์และการปลูกป่ามิยาวากิ พร้อมด้วยผู้นำชุมชนและเจ้าหน้าที่กรมป่าไม้ ร่วมสำรวจป่าชุมชนตำบลบ้านถ้ำ อำเภอดอกคำใต้ จังหวัดพะเยา\n\nตามข้อมูลที่โรงเรียนเผยแพร่ ป่าชุมชนมีพื้นที่กว่า 6,000 ไร่ และเคยเป็นพื้นที่ปลูกข้าวโพดเชิงพาณิชย์ ก่อนที่ชุมชนจะร่วมกันฟื้นฟูต่อเนื่องเป็นเวลาราว 40 ปี จนกลายเป็นป่าต้นน้ำที่มีความอุดมสมบูรณ์มากขึ้น\n\nการเดินทางครั้งนี้เป็นการกลับมาติดตามการอนุรักษ์ภายหลังการสำรวจและบวชป่าเมื่อหลายปีก่อน พร้อมประกอบพิธีบวชป่าอีกครั้งเพื่อเสริมสร้างความเข้มแข็งของชุมชน\n\nพระเมธีวชิโรดมกล่าวว่า “ป่าอยู่ คนก็ยัง ป่าพัง คนก็ม้วย” สื่อถึงความสัมพันธ์ที่มนุษย์และธรรมชาติต่างพึ่งพาอาศัยกัน และความสำคัญของการอยู่ร่วมกับป่าอย่างกัลยาณมิตร"
         },
         "en": {
           "title": "Forest pilgrimage and watershed forest ordination in Phayao",
-          "summary": "On 2 December 2026, V. Vajiramedhi, plant specialists, community leaders and forestry officers visited Ban Tham’s community forest in Dok Khamtai district, Phayao.",
-          "body": "The visit and Buddhist forest ordination ceremony aimed to encourage community-led watershed conservation. According to the MFS account, the community has worked over several decades to restore formerly degraded land."
+          "summary": "V. Vajiramedhi, botanical specialists, community leaders and forestry officials visited Ban Tham’s community forest in Phayao and held a forest ordination to support conservation.",
+          "body": "On 2 December 2026, V. Vajiramedhi joined botanical specialists, community leaders and Royal Forest Department officials to survey the community forest in Ban Tham, Dok Khamtai District, Phayao.\n\nAccording to the school’s account, the community forest covers more than 6,000 rai and was once used for commercial maize cultivation. The community has worked to restore it over roughly forty years.\n\nThe visit followed an earlier survey and forest ordination several years before. A new ordination ceremony was held to reinforce community conservation efforts.\n\nV. Vajiramedhi emphasized the interdependence of people and forests and the importance of living in harmony with nature."
         },
         "zh": {
-          "title": "帕尧府森林朝行与水源林护林仪式",
-          "summary": "2026年12月2日，V. Vajiramedhi法师、植物专家、社区代表和林业工作人员走访帕尧府Dok Khamtai县Ban Tham社区森林。",
-          "body": "走访和佛教护林仪式旨在加强社区主导的水源林保护。根据MFS发布的记录，当地社区已持续数十年开展退化土地恢复工作。"
+          "title": "帕尧府森林行脚与水源林护林仪式",
+          "summary": "V. Vajiramedhi法师与植物学专家、社区领袖和林业部门人员到访帕尧府Ban Tham社区森林，并举行护林仪式以支持生态保护。",
+          "body": "2026年12月2日，V. Vajiramedhi法师与植物学专家、社区领袖及林业部门人员共同考察帕尧府Dok Khamtai县Ban Tham社区森林。\n\n据学校报道，该社区森林占地超过6000莱，曾用于商业玉米种植；社区在约四十年间持续努力恢复森林。\n\n此次活动是对数年前考察及护林仪式的后续行动，并再次举行仪式，以进一步支持社区森林保护。\n\n法师强调人类与森林相互依存，以及与自然和谐共处的重要性。"
         },
         "ja": {
-          "title": "パヤオ県での森林巡礼・水源林保全の儀式",
-          "summary": "2026年12月2日、V. Vajiramedhi師、植物の専門家、地域指導者、森林担当者らがパヤオ県ドークカムタイ郡バーンタムの地域林を訪れました。",
-          "body": "森林の巡礼と仏教の儀式を通じ、地域主体の水源林保全を促進しました。MFSの報告によると、地域では数十年にわたり劣化した土地の再生に取り組んできました。"
+          "title": "パヤオ県での森林巡礼と水源林保全の儀式",
+          "summary": "V. Vajiramedhi師、植物学の専門家、地域の代表者、森林行政関係者がパヤオ県バーンタムの共有林を訪れ、保全を願う儀式を行いました。",
+          "body": "2026年12月2日、V. Vajiramedhi師は植物学の専門家、地域の代表者、森林行政関係者とともに、パヤオ県ドークカムタイ郡バーンタムの共有林を調査しました。\n\n学校の報告によると、共有林は6,000ライを超え、以前は商業的なトウモロコシ栽培に利用されていました。地域住民は約40年かけて森林の再生に取り組んできました。\n\n数年前の調査と保全の儀式に続く訪問として、地域の保全活動をさらに支えるための森林保全の儀式が行われました。\n\nV. Vajiramedhi師は人と森の相互依存、自然と調和して暮らすことの重要性を語りました。"
         }
       },
       "reviewNotes": [
         "This is a community-conservation visit, not necessarily a Miyawaki restoration plot. No independently validated area, water-flow or forest recovery statistics are asserted."
       ]
+    },
+    {
+      "id": "world-peace-day-keynote-2026",
+      "category": "peace",
+      "sections": [
+        "news",
+        "peace"
+      ],
+      "publishedOn": null,
+      "eventStart": "2026-09-20",
+      "eventEnd": "2026-09-20",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "sources": [],
+      "mediaReferences": [],
+      "locales": {
+        "th": {
+          "title": "สันติในเรือนใจ แผ่ออกไปเป็นสันติภาพโลก",
+          "summary": "พระเมธีวชิโรดม (ว.วชิรเมธี) แสดงปาฐกถาเนื่องในวันสันติภาพโลก ณ ทรู ดิจิทัล พาร์ค เสนอแนวทางสร้างสันติภาพจากภายในใจสู่ครอบครัว ชุมชน และประชาคมโลก",
+          "body": "วันอาทิตย์ที่ 20 กันยายน 2569 พระเมธีวชิโรดม (ว.วชิรเมธี) ผู้อุปถัมภ์ด้านสันติภาพและเมตตาธรรมของ UNHCR รับอาราธนาเป็นองค์ปาฐกในหัวข้อ “สันติในเรือนใจ แผ่ออกไปเป็นสันติภาพโลก” ในงานสัมมนาเนื่องในวันสันติภาพโลก ภายใต้แนวคิด Innovative Mindfulness: From Inner Peace to Global Peace ณ Auditorium ชั้น 6 True Digital Park ฝั่ง East ก่อนวันสันติภาพโลกสากล 21 กันยายน\n\nงานจัดโดยหลักสูตรสันติศึกษา สตินวัตกรรมเพื่อสันติภาพโลก มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย โดยมีพระเมธีวัชรบัณฑิตเป็นผู้อำนวยการหลักสูตรและประธานคณะกรรมการจัดงาน\n\nองค์ปาฐกเสนอแนวทางสามประการ ได้แก่ สัมมาทัศนะที่เห็นว่าโลกทั้งผองเป็นพี่น้องกัน การฝึกเจริญสติเพื่อสร้างสันติในเรือนใจ และการสร้างเครือข่ายผู้ทำงานเพื่อสันติภาพ เพื่อขยายพลังแห่งสันติจากบุคคลสู่สังคมและโลก"
+        },
+        "en": {
+          "title": "Peace in our minds, peace in the world",
+          "summary": "At True Digital Park, V. Vajiramedhi delivered a peace-themed keynote on cultivating peace within oneself and extending it to families, communities and the world.",
+          "body": "On Sunday, 20 September 2026, V. Vajiramedhi, described in the supplied report as UNHCR Patron for Peace and Compassion, delivered a keynote at the seminar “Innovative Mindfulness: From Inner Peace to Global Peace” at the Auditorium, 6th floor, True Digital Park East, ahead of the International Day of Peace on 21 September.\n\nThe event was organized by the Peace Studies programme at Mahachulalongkornrajavidyalaya University, with its programme director chairing the organizing committee.\n\nThe keynote presented three steps: regarding humanity as one family, practising mindfulness to cultivate inner peace, and building networks of peace practitioners to extend peace into society and the wider world."
+        },
+        "zh": {
+          "title": "内心和平，世界和平",
+          "summary": "V. Vajiramedhi法师在True Digital Park发表和平主题演讲，探讨如何将内心的和平延伸至家庭、社区与世界。",
+          "body": "2026年9月20日（星期日），据所提供的报道，联合国难民署和平与慈悲赞助人V. Vajiramedhi法师在True Digital Park东区六楼Auditorium举行的“Innovative Mindfulness: From Inner Peace to Global Peace”研讨会上发表主题演讲，迎接9月21日国际和平日。\n\n活动由泰国摩诃朱拉隆功佛教大学和平研究课程组织，由课程负责人担任筹委会主席。\n\n演讲提出三个方向：认识到全人类如同一家人，通过正念培养内心和平，以及建立和平实践者网络，将和平力量扩展至社会与世界。"
+        },
+        "ja": {
+          "title": "心の平和から世界の平和へ",
+          "summary": "V. Vajiramedhi師はTrue Digital Parkで平和に関する基調講演を行い、心の平和を家庭、地域社会、世界へと広げる考え方を伝えました。",
+          "body": "2026年9月20日（日）、提供された報告によると、UNHCRの平和と慈悲のパトロンを務めるV. Vajiramedhi師は、True Digital Park Eastの6階Auditoriumで開催された「Innovative Mindfulness: From Inner Peace to Global Peace」セミナーで、9月21日の国際平和デーに先立ち基調講演を行いました。\n\nイベントはマハーチュラロンコーンラージャヴィドゥヤラヤ大学の平和学課程が主催し、課程の責任者が実行委員長を務めました。\n\n講演では、人類を一つの家族と考えること、マインドフルネスによって心の平和を育むこと、平和の実践者のネットワークを築くことの三つが示されました。"
+        }
+      }
+    },
+    {
+      "id": "shinrin-yoku-wellness-2026",
+      "category": "activity",
+      "sections": [
+        "news"
+      ],
+      "publishedOn": null,
+      "eventStart": "2026-10-02",
+      "eventEnd": "2026-10-02",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "sources": [],
+      "mediaReferences": [],
+      "locales": {
+        "th": {
+          "title": "เดินอาบป่ามิยาวากิ ณ วัดไร่เชิญตะวัน",
+          "summary": "ผู้เข้าร่วมหลักสูตร Wellness & Healthcare Business Opportunity Program for Executives รุ่นที่ 6 จำนวน 30 คน มาร่วมเรียนรู้การดูแลกายและใจตามวิถีพุทธ ผ่านการเจริญสติและการเดินอาบป่า",
+          "body": "วันที่ 2 ตุลาคม 2569 เวลา 16.00–18.00 น. นักศึกษาและผู้ประกอบการจากหลักสูตร Wellness & Healthcare Business Opportunity Program for Executives รุ่นที่ 6 จำนวน 30 คน เดินทางจากกรุงเทพมหานครมาแลกเปลี่ยนเรียนรู้ ณ วัดไร่เชิญตะวัน จังหวัดเชียงราย\n\nพระเมธีวชิโรดม (ว.วชิรเมธี) นำคณะฝึกเจริญสติและเดินอาบป่า (Shinrin-yoku) ในสวนป่ามิยาวากิ ซึ่งเป็นพื้นที่สาธิตการปลูกป่าเลียนแบบธรรมชาติ\n\nกิจกรรมเชื่อมโยงการใช้เวลาอย่างมีสติท่ามกลางธรรมชาติ ความผ่อนคลาย และการเรียนรู้ทางพุทธศาสนา โดยมองป่าเป็นสภาพแวดล้อมที่เกื้อกูลต่อการฝึกจิตใจและการดูแลสุขภาวะ"
+        },
+        "en": {
+          "title": "Miyawaki forest bathing at Rai Cherntawan",
+          "summary": "Thirty participants from the sixth Wellness & Healthcare Business Opportunity Program for Executives explored mindfulness and forest bathing at Rai Cherntawan.",
+          "body": "On 2 October 2026, from 16:00 to 18:00, thirty participants from Bangkok visited Rai Cherntawan in Chiang Rai to learn about Buddhist approaches to wellbeing.\n\nV. Vajiramedhi led mindfulness practice and forest bathing (Shinrin-yoku) in the Miyawaki demonstration forest.\n\nThe activity brought together mindful time in nature, relaxation and Buddhist learning, highlighting the forest as an environment supportive of contemplative practice and wellbeing."
+        },
+        "zh": {
+          "title": "在Rai Cherntawan体验宫胁森林浴",
+          "summary": "来自第六届高管健康与医疗商业机会课程的30名参与者，在Rai Cherntawan体验正念练习和森林浴。",
+          "body": "2026年10月2日16时至18时，来自曼谷的30名学员和企业人士来到清莱Rai Cherntawan，交流佛教生活方式与身心健康理念。\n\nV. Vajiramedhi法师带领众人在宫胁式示范林中练习正念并体验森林浴（Shinrin-yoku）。\n\n活动结合亲近自然、放松与佛法学习，强调森林可以成为支持心灵修习和身心福祉的环境。"
+        },
+        "ja": {
+          "title": "ライ・チェンタワンでの宮脇の森の森林浴",
+          "summary": "第6期Wellness & Healthcare Business Opportunity Program for Executivesの参加者30名がマインドフルネスと森林浴を体験しました。",
+          "body": "2026年10月2日16時から18時、バンコクから訪れた30名の参加者がチェンライのライ・チェンタワンで仏教的なウェルビーイングについて学びました。\n\nV. Vajiramedhi師の案内のもと、宮脇方式の実習林でマインドフルネスと森林浴（Shinrin-yoku）を体験しました。\n\n自然の中で心を落ち着ける時間と仏教の学びを結び付け、森が心の修習やウェルビーイングを支える環境となることを考える機会でした。"
+        }
+      }
+    },
+    {
+      "id": "miyawaki-book-launch-2026",
+      "category": "event",
+      "sections": [
+        "news"
+      ],
+      "publishedOn": null,
+      "eventStart": "2026-10-05",
+      "eventEnd": "2026-10-05",
+      "eventStatus": "completed",
+      "editorialStatus": "draft_for_review",
+      "sources": [
+        {
+          "url": "https://www.facebook.com/photo/?fbid=122150146899071369&set=pcb.122150151489071369",
+          "kind": "facebook_reference",
+          "postedOn": null,
+          "note": null
+        }
+      ],
+      "mediaReferences": [],
+      "locales": {
+        "th": {
+          "title": "งานเปิดตัวหนังสือ “ปลูกป่าโดยวิธีมิยาวากิ”",
+          "summary": "พระเมธีวชิโรดม (ว.วชิรเมธี) ร่วมแสดงปาฐกถาในงานเปิดตัวหนังสือฉบับแปลภาษาไทย ณ โครงการฟอเรสเทียร์ พร้อมนำผู้ร่วมงานเรียนรู้ผ่านการเดินอาบป่า",
+          "body": "วันที่ 5 ตุลาคม 2569 เวลา 13.00 น. พระเมธีวชิโรดม (ว.วชิรเมธี) รับอาราธนาจากสมาคมนักเรียนเก่าญี่ปุ่น ในพระบรมราชูปถัมภ์ ให้แสดงปาฐกถาเรื่องการปลูกป่าโดยวิธีมิยาวากิ ณ วัดไร่เชิญตะวัน ในงานเปิดตัวหนังสือ “ปลูกป่าโดยวิธีมิยาวากิ” ฉบับแปลภาษาไทย\n\nโครงการฟอเรสเทียร์ โดยการนำของคุณทิพพาภรณ์ เจียรวนนท์ และทีมผู้บริหาร สนับสนุนสถานที่และกิจกรรมเยี่ยมชมป่ามิยาวากิ ซึ่งตามรายงานของผู้จัดมีอายุ 7 ปี\n\nภายในงานยังมีการแลกเปลี่ยนองค์ความรู้ด้านการปลูกป่าเลียนแบบธรรมชาติและการใช้พรรณไม้ท้องถิ่น พร้อมกิจกรรมเดินอาบป่าร่วมกับผู้เชี่ยวชาญ ศ.ดร.สิรินทร์ แก้วละเอียด ดร.อนงค์ ชานะมูล สื่อมวลชน และผู้ร่วมงานกว่า 70 คน ตามข้อมูลที่เผยแพร่"
+        },
+        "en": {
+          "title": "Launch of the Thai edition of a Miyawaki planting book",
+          "summary": "V. Vajiramedhi spoke at the launch of the Thai-language book on Miyawaki planting and joined participants in a forest-bathing activity at The Forestias.",
+          "body": "On 5 October 2026 at 13:00, V. Vajiramedhi was invited by the Japan Alumni Association of Thailand under Royal Patronage to speak about Miyawaki planting at Rai Cherntawan during the launch of a Thai translation of a book on the method.\n\nThe Forestias, led by Tipaporn Chearavanont and its management team, supported the venue and a visit to its Miyawaki forest, described by the organizers as seven years old.\n\nThe report describes an exchange of knowledge on nature-inspired forest restoration and native species, followed by forest bathing with botanical experts, media and more than seventy participants."
+        },
+        "zh": {
+          "title": "《宫胁式植林》泰文版新书发布会",
+          "summary": "V. Vajiramedhi法师在宫胁式植林相关书籍泰文版发布会上发表演讲，并与参与者在The Forestias体验森林浴。",
+          "body": "2026年10月5日13时，V. Vajiramedhi法师应泰国留日校友协会的邀请，在泰文翻译版新书发布会上介绍Rai Cherntawan的宫胁式植林实践。\n\nThe Forestias团队为活动提供场地和参观机会。据主办方介绍，该项目的宫胁森林已有七年树龄。\n\n活动交流了模仿自然的植林方式及乡土树种知识。报道指出，植物学专家、媒体和七十余名参与者还一起体验了森林浴。"
+        },
+        "ja": {
+          "title": "宮脇方式による植林のタイ語版書籍発表会",
+          "summary": "V. Vajiramedhi師は宮脇方式の植林に関するタイ語訳書の発表会で講演し、The Forestiasで参加者と森林浴を体験しました。",
+          "body": "2026年10月5日13時、V. Vajiramedhi師はタイ日本留学経験者の同窓会の招きで、書籍の発表会にてライ・チェンタワンでの宮脇方式の植林について講演しました。\n\nThe Forestiasの運営チームは会場と森林見学を支援しました。主催者の報告によると、この森は7年を経た宮脇方式の森です。\n\n自然を手本にした森林再生や在来樹種について知識を共有し、植物学の専門家、報道関係者、70名を超える参加者が森林浴を体験したと報告されています。"
+        }
+      }
     }
   ]
 }

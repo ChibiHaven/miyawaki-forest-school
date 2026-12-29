@@ -1,11 +1,13 @@
 ---
 import '../../styles/home.css';
+import '../../styles/news.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/news/NewsCard.astro';
 import { getAsset, homepageGalleryIds } from '../../data/assets';
 import { galleryCopy } from '../../data/gallery-copy';
 import { upcomingEvents } from '../../data/events';
 import { impact } from '../../data/impact';
-import { archivedNews } from '../../data/news';
+import { homepageFeaturedArticles } from '../../data/news-articles';
 import { getImportedRecord } from '../../data/imported-records';
 import { assetUrl, isLocale, locales, site, withBase, type Locale } from '../../data/site';
 import { t } from '../../i18n';
@@ -34,6 +36,7 @@ const onlineCourse = getPublicCourse('online');
 const onsiteCourse = getPublicCourse('onsite');
 const onlinePhoto = getAsset('course-online');
 const onsitePhoto = getAsset('course-onsite');
+const featuredNews = homepageFeaturedArticles();
 
 const dimensions = [
   { id: 'environmental', title: copy.dimEnvTitle, body: copy.dimEnvBody },
@@ -349,7 +352,11 @@ const dimensions = [
         <h3>{copy.channelVideoLabel}</h3>
         <p>{channelText.title}</p>
         <p>{channelText.summary}</p>
-        <p class="note">{copy.postDateLabel}: {formatIsoDate(channelVideo.publishedOn, locale)}</p>
+        {
+          channelVideo.publishedOn && (
+            <p class="note">{copy.postDateLabel}: {formatIsoDate(channelVideo.publishedOn, locale)}</p>
+          )
+        }
         {
           channelVideo.resource?.destinationVerified ? (
             <>
@@ -396,22 +403,14 @@ const dimensions = [
         <h2 id="news-title">{copy.newsTitle}</h2>
         <p class="lead">{copy.newsLead}</p>
       </div>
-      <div class="empty-state reveal">
-        <p>{copy.newsEmpty}</p>
+      <div class="news-grid news-grid-home">
+        {featuredNews.map((article) => (
+          <NewsCard article={article} locale={locale} />
+        ))}
       </div>
-      {
-        archivedNews.length > 0 && (
-          <div class="news-list" style="margin-top: 1.5rem;">
-            <p class="eyebrow">{copy.newsArchiveLabel}</p>
-            <article class="news-item reveal">
-              <span class="badge">{copy.archived}</span>
-              <h3>{copy.symposiumTitle}</h3>
-              <p>{copy.symposiumBody}</p>
-            </article>
-          </div>
-        )
-      }
-      <p style="margin-top: 1.5rem;"><a href={withBase('/news/', locale)}>{copy.newsLink}</a></p>
+      <p class="news-home-actions">
+        <a class="btn" href={withBase('/news/', locale)}>{copy.viewAllNews}</a>
+      </p>
     </div>
   </section>
 

@@ -1,0 +1,63 @@
+---
+import type { Locale } from '../../data/site';
+import { withBase } from '../../data/site';
+import {
+  localizedNews,
+  newsCoverSrc,
+  newsDateKind,
+  newsDisplayDate,
+  type NewsArticle,
+} from '../../data/news-articles';
+import { t } from '../../i18n';
+import { formatIsoDate, formatIsoDateRange } from '../../lib/format';
+
+interface Props {
+  article: NewsArticle;
+  locale: Locale;
+}
+
+const { article, locale } = Astro.props;
+const copy = t(locale);
+const text = localizedNews(article, locale);
+const href = withBase(`/news/${article.slug}/`, locale);
+const dateKind = newsDateKind(article);
+const displayDate = newsDisplayDate(article);
+---
+
+<article class="card news-card reveal" data-news-id={article.id}>
+  <a class="news-card-media" href={href} tabindex="-1" aria-hidden="true">
+    {
+      article.cover ? (
+        <img
+          src={newsCoverSrc(article.cover)}
+          alt=""
+          width={article.cover.width}
+          height={article.cover.height}
+          loading="lazy"
+          style={`object-position: ${article.cover.objectPosition};`}
+        />
+      ) : (
+        <span class="news-card-fallback"></span>
+      )
+    }
+  </a>
+  <div class="news-card-body">
+    {
+      dateKind && displayDate && (
+        <p class="note news-card-date">
+          {dateKind === 'event' ? copy.eventDateLabel : copy.publicationDateLabel}:{' '}
+          {dateKind === 'event'
+            ? formatIsoDateRange(article.eventStart!, article.eventEnd, locale)
+            : formatIsoDate(displayDate, locale)}
+        </p>
+      )
+    }
+    <h3>
+      <a href={href}>{text.title}</a>
+    </h3>
+    <p class="news-card-summary">{text.summary}</p>
+    <p class="news-card-more">
+      <a href={href}>{copy.readMore}</a>
+    </p>
+  </div>
+</article>

@@ -167,13 +167,20 @@ export const en: Messages = {
   ],
   newsTitle: 'News and knowledge',
   newsLead:
-    'Draft preview notes from the school Facebook page and the existing symposium archive. Past activities are shown only as archive items.',
+    'News and activities from Miyawaki Forest School, listed from newest to oldest.',
   newsEmpty: 'No current published news',
   newsArchiveLabel: 'Past event archive',
   symposiumTitle: 'International Symposium on Miyawaki Forests',
   symposiumBody:
     'Held on 7–8 November 2026 at QSNCC, Bangkok, and 9–10 November 2026 at Rai Cherntawan, Chiang Rai. The event is past, so it appears in the archive rather than as an upcoming activity.',
   newsLink: 'Go to news and knowledge',
+  viewAllNews: 'View all news',
+  readMore: 'Read more',
+  publicationDateLabel: 'Publication date',
+  paginationLabel: 'News pages',
+  paginationPrev: 'Previous',
+  paginationNext: 'Next',
+  backToNews: 'Back to news',
   galleryTitle: 'Gallery',
   galleryLead:
     'Photographs from the school poster, plus campus images from the e-book. All still need publication approval.',

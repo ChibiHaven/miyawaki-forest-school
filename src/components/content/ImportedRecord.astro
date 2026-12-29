@@ -33,9 +33,13 @@ const resourceIsActive = Boolean(resource?.destinationVerified);
 <article class="imported-record news-item" id={record.id} data-record-id={record.id} data-event-status={record.eventStatus}>
   <span class="badge">{copy.archived}</span>
   <Heading>{text.title}</Heading>
-  <p class="note">
-    {copy.postDateLabel}: {formatIsoDate(record.publishedOn, locale)}
-  </p>
+  {
+    record.publishedOn && (
+      <p class="note">
+        {copy.postDateLabel}: {formatIsoDate(record.publishedOn, locale)}
+      </p>
+    )
+  }
   {
     showEventDate && record.eventStart && (
       <p class="note">
