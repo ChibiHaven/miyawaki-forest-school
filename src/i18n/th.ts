@@ -7,6 +7,7 @@ export const th: Messages = {
   language: 'ภาษา',
   languageSwitcher: 'เลือกภาษา',
   primaryNav: 'เมนูหลัก',
+  coursesMenu: 'เมนูหลักสูตร',
   home: 'หน้าแรก',
   brandShort: 'MFS',
   brandName: 'Miyawaki Forest School',
@@ -268,4 +269,15 @@ export const th: Messages = {
   programsPastNote: 'หลักสูตรและกิจกรรมที่ผ่านมาอยู่ในคลัง ไม่ใช่กิจกรรมที่กำลังจะมาถึง',
   learningResourcesHeading: 'สื่อการเรียนรู้',
   ebookLearningResourceNote: 'อีบุ๊กเป็นสื่อการเรียนรู้แยกต่างหาก ไม่ใช่รูปแบบการจัดหลักสูตร',
+  instructorsTitle: 'วิทยากร',
+  instructorsLead: 'หน้านี้สำหรับข้อมูลวิทยากรของโรงเรียนสอนปลูกป่ามิยาวากิ',
+  instructorsPlaceholder:
+    'ข้อมูลวิทยากรยังไม่ได้เผยแพร่ ยังไม่มีรายชื่อ ประวัติ หรือภาพวิทยากรที่โรงเรียนยืนยัน',
+  scheduleTitle: 'กำหนดการอบรม',
+  scheduleLead: 'กำหนดการที่แสดงด้านล่างเป็นข้อมูลที่มีอยู่บนเว็บไซต์นี้แล้ว และยังรอยืนยัน',
+  scheduleUnconfirmedNote: 'รายการทั้งหมดยังไม่ยืนยัน และยังไม่เปิดรับสมัคร',
+  metaInstructorsTitle: 'วิทยากร | โรงเรียนสอนปลูกป่ามิยาวากิ',
+  metaInstructorsDescription: 'ข้อมูลวิทยากรยังไม่ได้เผยแพร่',
+  metaScheduleTitle: 'กำหนดการอบรม | โรงเรียนสอนปลูกป่ามิยาวากิ',
+  metaScheduleDescription: 'กำหนดการอบรมปี 2570 ที่ยังรอยืนยัน และยังไม่เปิดรับสมัคร',
 };

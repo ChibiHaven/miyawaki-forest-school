@@ -5,7 +5,36 @@ export type NavItem = {
   id: string;
   path: string;
   labels: Record<Locale, string>;
+  children?: NavItem[];
 };
+
+export const coursesNav: NavItem[] = [
+  {
+    id: 'training-courses',
+    path: '/programs/',
+    labels: {
+      th: 'หลักสูตรอบรม',
+      en: 'Training Courses',
+      zh: '培训课程',
+      ja: '研修講座',
+    },
+  },
+  {
+    id: 'instructors',
+    path: '/programs/instructors/',
+    labels: { th: 'วิทยากร', en: 'Instructors', zh: '讲师', ja: '講師' },
+  },
+  {
+    id: 'schedule',
+    path: '/programs/schedule/',
+    labels: {
+      th: 'กำหนดการอบรม',
+      en: 'Training Schedule',
+      zh: '培训日程',
+      ja: '研修日程',
+    },
+  },
+];
 
 export const primaryNav: NavItem[] = [
   {
@@ -27,6 +56,7 @@ export const primaryNav: NavItem[] = [
       zh: '课程与活动',
       ja: '講座と活動',
     },
+    children: coursesNav,
   },
   {
     id: 'peace',
@@ -66,7 +96,9 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const footerLinks: NavItem[] = [
-  ...primaryNav,
+  ...primaryNav.flatMap((item) =>
+    item.children ? [item, ...item.children.filter((child) => child.path !== item.path)] : [item],
+  ),
   {
     id: 'gallery',
     path: '/gallery/',

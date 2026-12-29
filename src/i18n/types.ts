@@ -5,6 +5,7 @@ export type Messages = {
   language: string;
   languageSwitcher: string;
   primaryNav: string;
+  coursesMenu: string;
   home: string;
   brandShort: string;
   brandName: string;
@@ -230,4 +231,14 @@ export type Messages = {
   programsPastNote: string;
   learningResourcesHeading: string;
   ebookLearningResourceNote: string;
+  instructorsTitle: string;
+  instructorsLead: string;
+  instructorsPlaceholder: string;
+  scheduleTitle: string;
+  scheduleLead: string;
+  scheduleUnconfirmedNote: string;
+  metaInstructorsTitle: string;
+  metaInstructorsDescription: string;
+  metaScheduleTitle: string;
+  metaScheduleDescription: string;
 };

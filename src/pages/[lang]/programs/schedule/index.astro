@@ -1,0 +1,107 @@
+---
+import InnerPage from '../../../../components/layout/InnerPage.astro';
+import { localePaths, requireLocale } from '../../../../lib/locale';
+import { t } from '../../../../i18n';
+import { withBase } from '../../../../data/site';
+import { programs } from '../../../../data/programs';
+import { formatEventLabel } from '../../../../lib/format';
+import { recordsForSection } from '../../../../data/imported-records';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+const pastOnsite = recordsForSection('programs/onsite');
+const pastOnline = recordsForSection('programs/online');
+---
+
+<InnerPage
+  locale={locale}
+  title={copy.metaScheduleTitle}
+  description={copy.metaScheduleDescription}
+  canonicalPath={`/${locale}/programs/schedule/`}
+  heading={copy.scheduleTitle}
+>
+  <div class="prose">
+    <p>{copy.scheduleLead}</p>
+    <p class="badge">{copy.registrationClosed}</p>
+    <p class="note">{copy.scheduleUnconfirmedNote}</p>
+
+    <h2>{copy.onsiteCategoryLabel}</h2>
+    <h3>{copy.tentativeScheduleHeading}</h3>
+    <p class="note">{copy.proposedMonthsNote}</p>
+    <ul>
+      {
+        programs.onsite.proposedMonths.map((item) => (
+          <li>
+            {formatEventLabel(
+              {
+                id: item.id,
+                kind: 'onsite',
+                status: 'tentative',
+                startDate: null,
+                endDate: null,
+                month: item.month,
+                yearCe: 2027,
+                yearBe: 2570,
+                showAsUpcoming: true,
+              },
+              locale,
+            )}
+            — {copy.tentative}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>{copy.onlineCategoryLabel}</h2>
+    <h3>{copy.tentativeScheduleHeading}</h3>
+    <p class="note">{copy.proposedDatesNote}</p>
+    <ul>
+      {
+        programs.online.proposedDates.map((date) => (
+          <li>
+            {formatEventLabel(
+              {
+                id: date,
+                kind: 'online',
+                status: 'tentative',
+                startDate: date,
+                endDate: date,
+                month: Number(date.slice(5, 7)),
+                yearCe: 2027,
+                yearBe: 2570,
+                showAsUpcoming: true,
+              },
+              locale,
+            )}
+            — {copy.tentative}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>{copy.pastActivitiesHeading}</h2>
+    <p class="note">{copy.programsPastNote}</p>
+    <ul class="program-archive-list">
+      {
+        pastOnsite.map((record) => (
+          <li>
+            <span class="badge">{copy.archived}</span>
+            <a href={withBase('/programs/onsite/', locale)}>{record.locales[locale].title}</a>
+          </li>
+        ))
+      }
+      {
+        pastOnline.map((record) => (
+          <li>
+            <span class="badge">{copy.archived}</span>
+            <a href={withBase('/programs/online/', locale)}>{record.locales[locale].title}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</InnerPage>

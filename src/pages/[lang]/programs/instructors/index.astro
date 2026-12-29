@@ -1,0 +1,25 @@
+---
+import InnerPage from '../../../../components/layout/InnerPage.astro';
+import { localePaths, requireLocale } from '../../../../lib/locale';
+import { t } from '../../../../i18n';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+---
+
+<InnerPage
+  locale={locale}
+  title={copy.metaInstructorsTitle}
+  description={copy.metaInstructorsDescription}
+  canonicalPath={`/${locale}/programs/instructors/`}
+  heading={copy.instructorsTitle}
+>
+  <div class="prose">
+    <p>{copy.instructorsLead}</p>
+    <p class="note">{copy.instructorsPlaceholder}</p>
+  </div>
+</InnerPage>

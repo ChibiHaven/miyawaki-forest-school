@@ -7,6 +7,7 @@ export const en: Messages = {
   language: 'Language',
   languageSwitcher: 'Choose language',
   primaryNav: 'Primary',
+  coursesMenu: 'Courses menu',
   home: 'Home',
   brandShort: 'MFS',
   brandName: 'Miyawaki Forest School',
@@ -283,4 +284,15 @@ export const en: Messages = {
   programsPastNote: 'Past courses and activities stay in the archive. They are not upcoming events.',
   learningResourcesHeading: 'Learning resources',
   ebookLearningResourceNote: 'E-books are a separate learning resource, not a course delivery type.',
+  instructorsTitle: 'Instructors',
+  instructorsLead: 'This page is for instructor information from Miyawaki Forest School.',
+  instructorsPlaceholder:
+    'Instructor information has not been published. No confirmed names, biographies, or photographs are available yet.',
+  scheduleTitle: 'Training Schedule',
+  scheduleLead: 'The dates below reuse schedule information already on this site. They remain unconfirmed.',
+  scheduleUnconfirmedNote: 'Every listed date is tentative, and registration is not open.',
+  metaInstructorsTitle: 'Instructors | Miyawaki Forest School',
+  metaInstructorsDescription: 'Instructor information has not been published.',
+  metaScheduleTitle: 'Training Schedule | Miyawaki Forest School',
+  metaScheduleDescription: 'Tentative 2027 training dates. Registration is not open.',
 };
