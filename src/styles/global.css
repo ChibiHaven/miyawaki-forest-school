@@ -569,6 +569,10 @@ p {
   border-top: 1px solid var(--color-line);
 }
 
+#instructors {
+  scroll-margin-top: calc(var(--header-h) + var(--space-8));
+}
+
 .imported-list {
   display: grid;
   gap: var(--space-4);

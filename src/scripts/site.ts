@@ -149,6 +149,75 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+function closeMobileMenu() {
+  if (toggle?.getAttribute('aria-expanded') === 'true') {
+    toggle.click();
+  }
+}
+
+function instructorsSection(): HTMLElement | null {
+  return document.getElementById('instructors');
+}
+
+function scrollToInstructors(smooth: boolean) {
+  const section = instructorsSection();
+  if (!section) return;
+  const headerOffset = header?.getBoundingClientRect().height ?? 0;
+  const top = Math.max(0, section.getBoundingClientRect().top + window.scrollY - headerOffset - 16);
+  window.scrollTo({
+    top,
+    behavior: smooth && !reduceMotion ? 'smooth' : 'auto',
+  });
+}
+
+function instructorsHref(href: string): boolean {
+  try {
+    return new URL(href, window.location.href).hash === '#instructors';
+  } catch {
+    return false;
+  }
+}
+
+document.querySelectorAll<HTMLAnchorElement>('a[href*="#instructors"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (!instructorsHref(link.href) || !instructorsSection()) return;
+    const next = new URL(link.href, window.location.href);
+    if (next.pathname !== window.location.pathname) return;
+    event.preventDefault();
+    closeMobileMenu();
+    dropdowns.forEach((root) => closeDropdown(root));
+    if (window.location.hash !== '#instructors') {
+      history.pushState(null, '', '#instructors');
+    }
+    scrollToInstructors(true);
+  });
+});
+
+if (window.location.hash === '#instructors') {
+  requestAnimationFrame(() => scrollToInstructors(true));
+}
+
+function syncLocaleSwitchHash() {
+  document.querySelectorAll<HTMLAnchorElement>('.lang-switch a').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (!href) return;
+    const url = new URL(href, window.location.href);
+    url.hash = window.location.hash;
+    link.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
+  });
+}
+
+syncLocaleSwitchHash();
+document.querySelectorAll<HTMLAnchorElement>('.lang-switch a').forEach((link) => {
+  link.addEventListener('focus', syncLocaleSwitchHash);
+  link.addEventListener('pointerdown', syncLocaleSwitchHash);
+});
+
+window.addEventListener('hashchange', () => {
+  if (window.location.hash === '#instructors') scrollToInstructors(true);
+  syncLocaleSwitchHash();
+});
+
 if (!reduceMotion && !saveData) {
   document.documentElement.classList.add('js-motion');
   const reveals = document.querySelectorAll<HTMLElement>('.reveal');

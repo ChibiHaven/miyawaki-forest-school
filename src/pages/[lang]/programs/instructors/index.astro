@@ -1,7 +1,7 @@
 ---
-import InnerPage from '../../../../components/layout/InnerPage.astro';
 import { localePaths, requireLocale } from '../../../../lib/locale';
 import { t } from '../../../../i18n';
+import { localeMeta, withBase } from '../../../../data/site';
 
 export function getStaticPaths() {
   return localePaths();
@@ -9,17 +9,24 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
+const target = `${withBase('/programs/', locale)}#instructors`;
 ---
 
-<InnerPage
-  locale={locale}
-  title={copy.metaInstructorsTitle}
-  description={copy.metaInstructorsDescription}
-  canonicalPath={`/${locale}/programs/instructors/`}
-  heading={copy.instructorsTitle}
->
-  <div class="prose">
-    <p>{copy.instructorsLead}</p>
-    <p class="note">{copy.instructorsPlaceholder}</p>
-  </div>
-</InnerPage>
+<!doctype html>
+<html lang={localeMeta[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{copy.metaInstructorsTitle}</title>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p>
+      <a href={target}>{copy.instructorsTitle}</a>
+    </p>
+  </body>
+</html>

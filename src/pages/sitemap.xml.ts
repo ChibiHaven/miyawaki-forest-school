@@ -12,7 +12,6 @@ const pagePaths = [
   'privacy/',
   'programs/',
   'programs/ebooks/',
-  'programs/instructors/',
   'programs/online/',
   'programs/onsite/',
   'programs/schedule/',
