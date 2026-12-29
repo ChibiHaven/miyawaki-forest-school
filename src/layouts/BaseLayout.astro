@@ -31,6 +31,7 @@ const fontBase = assetUrl('/media/fonts');
     <title>{title}</title>
     <meta name="description" content={description} />
     {site.previewNoIndex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={pageUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

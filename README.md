@@ -100,7 +100,7 @@ Do not hard-code the unconfirmed site-map domain. Remove `noindex` only after MF
 
 Build a static site and deploy `dist/` to a static host after MFS approval. Cloudflare Pages is a reasonable candidate. Do not publish or attach a domain without client approval.
 
-GitHub Pages for this project repository is built with `GITHUB_PAGES=true`. That sets `site` to `https://chibihaven.github.io` and `base` to `/miyawaki-forest-school`, so pages and media resolve under `/miyawaki-forest-school/`. Local preview stays at the site root. The workflow is `.github/workflows/deploy-github-pages.yml`. Source PDFs, the asset zip, and the QR image stay out of the repository.
+GitHub Pages for this project repository is built with `GITHUB_PAGES=true`. That sets `site` to `https://miyawakiforestschool.com` and serves the site from the domain root, so pages and media resolve under `/th/`, `/en/`, and the other locale paths. Local preview stays at the site root. The workflow is `.github/workflows/deploy-github-pages.yml`. Source PDFs, the asset zip, and the QR image stay out of the repository.
 
 ## Source audit
 

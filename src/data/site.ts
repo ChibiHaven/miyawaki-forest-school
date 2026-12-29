@@ -62,7 +62,7 @@ export function isLocale(value: string | undefined): value is Locale {
   return !!value && (locales as readonly string[]).includes(value);
 }
 
-/** Deployment prefix. `/` locally, `/miyawaki-forest-school/` on GitHub Pages. */
+/** Deployment prefix. `/` locally and on the custom-domain GitHub Pages build. */
 export function deployBase(): string {
   const base = import.meta.env.BASE_URL || '/';
   return base.endsWith('/') ? base : `${base}/`;
