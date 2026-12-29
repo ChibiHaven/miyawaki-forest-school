@@ -1,0 +1,38 @@
+---
+import InnerPage from '../../../components/layout/InnerPage.astro';
+import { localePaths, requireLocale } from '../../../lib/locale';
+import { t } from '../../../i18n';
+import { galleryPageIds, getAsset } from '../../../data/assets';
+import { galleryCopy } from '../../../data/gallery-copy';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+---
+
+<InnerPage
+  locale={locale}
+  title={copy.metaGalleryTitle}
+  description={copy.metaGalleryDescription}
+  canonicalPath={`/${locale}/gallery/`}
+  heading={copy.galleryTitle}
+>
+  <p class="note">{copy.galleryPendingApproval}</p>
+  <div class="gallery-grid" style="display:grid; gap:1.25rem;">
+    {
+      galleryPageIds.map((id) => {
+        const asset = getAsset(id);
+        const text = galleryCopy(copy, id);
+        return (
+          <figure>
+            <img src={asset.srcWebp ?? asset.src} alt={text.alt} width={asset.width} height={asset.height} loading="lazy" />
+            <figcaption class="note">{text.caption}</figcaption>
+          </figure>
+        );
+      })
+    }
+  </div>
+</InnerPage>

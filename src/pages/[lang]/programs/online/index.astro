@@ -1,0 +1,52 @@
+---
+import InnerPage from '../../../../components/layout/InnerPage.astro';
+import { localePaths, requireLocale } from '../../../../lib/locale';
+import { t } from '../../../../i18n';
+import { programs } from '../../../../data/programs';
+import { formatEventLabel } from '../../../../lib/format';
+import { getPublicCourse } from '../../../../data/courses';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+const course = getPublicCourse('online');
+---
+
+<InnerPage
+  locale={locale}
+  title={`${copy.programsOnlineTitle} | ${copy.brandName}`}
+  description={copy.onlineBody}
+  canonicalPath={`/${locale}/programs/online/`}
+  heading={copy.programsOnlineTitle}
+>
+  <div class="prose" data-course-id={course.id} data-enrollment={course.enrollment}>
+    <p class="badge">{copy.registrationClosed}</p>
+    <p>{copy.proposedDatesNote}</p>
+    <ul>
+      {
+        programs.online.proposedDates.map((date) => (
+          <li>
+            {formatEventLabel(
+              {
+                id: date,
+                kind: 'online',
+                status: 'tentative',
+                startDate: date,
+                endDate: date,
+                month: Number(date.slice(5, 7)),
+                yearCe: 2027,
+                yearBe: 2570,
+                showAsUpcoming: true,
+              },
+              locale,
+            )}
+            — {copy.tentative}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</InnerPage>

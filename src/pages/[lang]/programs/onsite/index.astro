@@ -1,0 +1,52 @@
+---
+import InnerPage from '../../../../components/layout/InnerPage.astro';
+import { localePaths, requireLocale } from '../../../../lib/locale';
+import { t } from '../../../../i18n';
+import { programs } from '../../../../data/programs';
+import { formatEventLabel } from '../../../../lib/format';
+import { getPublicCourse } from '../../../../data/courses';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+const course = getPublicCourse('onsite');
+---
+
+<InnerPage
+  locale={locale}
+  title={`${copy.programsOnsiteTitle} | ${copy.brandName}`}
+  description={copy.onsiteBody}
+  canonicalPath={`/${locale}/programs/onsite/`}
+  heading={copy.programsOnsiteTitle}
+>
+  <div class="prose" data-course-id={course.id} data-enrollment={course.enrollment}>
+    <p class="badge">{copy.registrationClosed}</p>
+    <p>{copy.proposedMonthsNote}</p>
+    <ul>
+      {
+        programs.onsite.proposedMonths.map((item) => (
+          <li>
+            {formatEventLabel(
+              {
+                id: item.id,
+                kind: 'onsite',
+                status: 'tentative',
+                startDate: null,
+                endDate: null,
+                month: item.month,
+                yearCe: 2027,
+                yearBe: 2570,
+                showAsUpcoming: true,
+              },
+              locale,
+            )}
+            — {copy.tentative}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</InnerPage>

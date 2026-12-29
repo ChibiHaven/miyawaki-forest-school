@@ -1,0 +1,68 @@
+---
+import { footerLinks, navHref } from '../../data/navigation';
+import { localeMeta, locales, site, type Locale } from '../../data/site';
+import { t } from '../../i18n';
+import BrandLockup from './BrandLockup.astro';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const copy = t(locale);
+
+function localeHref(next: Locale): string {
+  return currentPath.replace(`/${locale}/`, `/${next}/`);
+}
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <BrandLockup locale={locale} variant="footer" />
+      <p>{copy.mottoEn}</p>
+      <p>{copy.footerTagline}</p>
+    </div>
+    <div>
+      <h2>{copy.footerLinks}</h2>
+      <ul class="footer-list">
+        {
+          footerLinks.map((item) => (
+            <li>
+              <a href={navHref(item, locale)}>{item.labels[locale]}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>{copy.footerContact}</h2>
+      <p>
+        {copy.phone}: <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
+      </p>
+      <p>
+        {copy.facebook}:
+        <a href={site.contact.facebookUrl} rel="noopener noreferrer">{site.contact.facebookLabel}</a>
+      </p>
+      <p>
+        {copy.locationLabel}: {copy.locationValue}
+      </p>
+      <p class="note" style="color: inherit; opacity: 0.8;">{copy.contactAddressPending}</p>
+      <h2>{copy.footerLanguages}</h2>
+      <p>
+        {
+          locales.map((code, index) => (
+            <>
+              {index > 0 && ' · '}
+              <a href={localeHref(code)} hreflang={localeMeta[code].hreflang}>
+                {localeMeta[code].nativeName}
+              </a>
+            </>
+          ))
+        }
+      </p>
+      <p>© {copy.copyright}</p>
+    </div>
+  </div>
+</footer>

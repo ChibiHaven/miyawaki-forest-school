@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase, type Locale } from '../../data/site';
+import { t } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  heading: string;
+}
+
+const { locale, title, description, canonicalPath, heading } = Astro.props;
+const copy = t(locale);
+---
+
+<BaseLayout locale={locale} title={title} description={description} canonicalPath={canonicalPath}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">{copy.brandName}</p>
+    <h1>{heading}</h1>
+    <p class="lead">{copy.pageInPreparation}</p>
+    <p class="prose">{copy.pageInPreparationBody}</p>
+    <slot />
+    <p style="margin-top: 2rem;">
+      <a class="btn" href={withBase('/', locale)}>{copy.backHome}</a>
+    </p>
+  </section>
+</BaseLayout>

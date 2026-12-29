@@ -1,0 +1,54 @@
+---
+import { t } from '../../i18n';
+import { assetSrcset, assetUrl, type Locale } from '../../data/site';
+
+interface Props {
+  locale: Locale;
+  href?: string;
+  variant?: 'header' | 'footer';
+}
+
+const { locale, href, variant = 'header' } = Astro.props;
+const copy = t(locale);
+const logoSizes = variant === 'footer' ? '96px' : '(max-width: 719px) 60px, 72px';
+const logoSrc = assetUrl('/media/brand/mfs-logo-tree-128.png');
+const logoSrcset = assetSrcset(
+  '/media/brand/mfs-logo-tree-64.png 64w, /media/brand/mfs-logo-tree-128.png 128w, /media/brand/mfs-logo-tree-256.png 256w, /media/brand/mfs-logo-tree.png 1024w',
+);
+---
+
+{
+  href ? (
+    <a class:list={['brand', `brand-${variant}`]} href={href} aria-label={`${copy.brandName} — ${copy.home}`}>
+      <img
+        class="brand-logo"
+        src={logoSrc}
+        srcset={logoSrcset}
+        sizes={logoSizes}
+        width="1024"
+        height="1024"
+        alt=""
+      />
+      <span class="brand-text">
+        <strong>{copy.brandName}</strong>
+        <span>{copy.brandNameLocal}</span>
+      </span>
+    </a>
+  ) : (
+    <div class:list={['brand', `brand-${variant}`]}>
+      <img
+        class="brand-logo"
+        src={logoSrc}
+        srcset={logoSrcset}
+        sizes={logoSizes}
+        width="1024"
+        height="1024"
+        alt={copy.logoAlt}
+      />
+      <span class="brand-text">
+        <strong>{copy.brandName}</strong>
+        <span>{copy.brandNameLocal}</span>
+      </span>
+    </div>
+  )
+}

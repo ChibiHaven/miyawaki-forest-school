@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../data/site';
+import { t } from '../i18n';
+
+const copy = t('th');
+---
+
+<BaseLayout
+  locale="th"
+  title={copy.notFoundTitle}
+  description={copy.notFoundBody}
+  canonicalPath="/404/"
+>
+  <section class="page-hero wrap prose">
+    <h1>{copy.notFoundTitle}</h1>
+    <p>{copy.notFoundBody}</p>
+    <p><a class="btn" href={withBase('/', 'th')}>{copy.backHome}</a></p>
+    <p>
+      <a href={withBase('/', 'en')}>English</a> · <a href={withBase('/', 'zh')}>中文</a> · <a href={withBase('/', 'ja')}>日本語</a>
+    </p>
+  </section>
+</BaseLayout>

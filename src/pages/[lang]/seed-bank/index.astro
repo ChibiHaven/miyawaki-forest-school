@@ -1,0 +1,32 @@
+---
+import InnerPage from '../../../components/layout/InnerPage.astro';
+import { localePaths, requireLocale } from '../../../lib/locale';
+import { t } from '../../../i18n';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+---
+
+<InnerPage
+  locale={locale}
+  title={copy.metaSeedTitle}
+  description={copy.metaSeedDescription}
+  canonicalPath={`/${locale}/seed-bank/`}
+  heading={copy.seedTitle}
+>
+  <div class="prose">
+    <p class="badge">{copy.seedRequestsClosed}</p>
+    <p>{copy.seedLead}</p>
+    <h2>{copy.seedSeedsTitle}</h2>
+    <p>{copy.seedSeedsBody}</p>
+    <h2>{copy.seedPropTitle}</h2>
+    <p>{copy.seedPropBody}</p>
+    <h2>{copy.seedStatusTitle}</h2>
+    <p>{copy.seedStatusBody}</p>
+    <p class="note">{copy.seedSpeciesNote}</p>
+  </div>
+</InnerPage>

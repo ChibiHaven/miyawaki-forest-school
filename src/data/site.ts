@@ -1,0 +1,102 @@
+export const locales = ['th', 'en', 'zh', 'ja'] as const;
+export type Locale = (typeof locales)[number];
+
+export const defaultLocale: Locale = 'th';
+
+export const localeMeta: Record<
+  Locale,
+  { htmlLang: string; hreflang: string; nativeName: string; ogLocale: string }
+> = {
+  th: { htmlLang: 'th', hreflang: 'th', nativeName: 'ไทย', ogLocale: 'th_TH' },
+  en: { htmlLang: 'en', hreflang: 'en', nativeName: 'EN', ogLocale: 'en_US' },
+  zh: { htmlLang: 'zh-Hans', hreflang: 'zh-Hans', nativeName: '中文', ogLocale: 'zh_CN' },
+  ja: { htmlLang: 'ja', hreflang: 'ja', nativeName: '日本語', ogLocale: 'ja_JP' },
+};
+
+export const site = {
+  name: {
+    en: 'Miyawaki Forest School',
+    th: 'โรงเรียนสอนปลูกป่ามิยาวากิ',
+    short: 'MFS',
+  },
+  motto: {
+    th: 'ปลูกป่า = ปลูกสันติภาพ',
+    en: 'PLANTING FORESTS = CULTIVATING PEACE',
+  },
+  foundedOn: '2026-07-29',
+  raiCherntawanFoundedOn: '2009-01-29',
+  founder: {
+    en: 'Venerable Phra Medhivajirodom (V. Vajiramedhi)',
+    th: 'พระเมธีวชิโรดม (ว.วชิรเมธี)',
+  },
+  location: {
+    cityDistrict: {
+      en: 'Mueang Chiang Rai District, Chiang Rai, Thailand',
+      th: 'อำเภอเมืองเชียงราย จังหวัดเชียงราย ประเทศไทย',
+      zh: '泰国清莱府孟清莱县',
+      ja: 'タイ王国チェンライ県ムアンチェンライ郡',
+    },
+  },
+  contact: {
+    phoneDisplay: '+66 65 662 4199',
+    phoneHref: 'tel:+66656624199',
+    facebookUrl: 'https://www.facebook.com/MiyawakiForestSchool',
+    facebookLabel: 'facebook.com/MiyawakiForestSchool',
+  },
+  registration: 'closed' as const,
+  seedRequests: 'closed' as const,
+  previewNoIndex: true,
+};
+
+export function isLocale(value: string | undefined): value is Locale {
+  return !!value && (locales as readonly string[]).includes(value);
+}
+
+/** Deployment prefix. `/` locally, `/miyawaki-forest-school/` on GitHub Pages. */
+export function deployBase(): string {
+  const base = import.meta.env.BASE_URL || '/';
+  return base.endsWith('/') ? base : `${base}/`;
+}
+
+/** Prefix a root-absolute site path with the deployment base. */
+export function withDeployBase(path: string): string {
+  const base = deployBase();
+  if (!path.startsWith('/')) return `${base}${path}`;
+  if (base === '/') return path;
+  return `${base.slice(0, -1)}${path}`;
+}
+
+/** Public file from `public/`, including the deployment base. */
+export function assetUrl(path: string): string {
+  return withDeployBase(path.startsWith('/') ? path : `/${path}`);
+}
+
+/** Prefix every URL in a srcset, keeping width descriptors. */
+export function assetSrcset(srcset: string | undefined): string | undefined {
+  if (!srcset) return undefined;
+  return srcset
+    .split(',')
+    .map((part) => {
+      const trimmed = part.trim();
+      const space = trimmed.search(/\s/);
+      if (space === -1) return assetUrl(trimmed);
+      return `${assetUrl(trimmed.slice(0, space))}${trimmed.slice(space)}`;
+    })
+    .join(', ');
+}
+
+export function withBase(path: string, locale: Locale): string {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  const local = clean === '/' ? `/${locale}/` : `/${locale}${clean.endsWith('/') ? clean : `${clean}/`}`;
+  return withDeployBase(local);
+}
+
+export function switchLocalePath(pathname: string, next: Locale): string {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length === 0) return `/${next}/`;
+  if (isLocale(parts[0])) {
+    parts[0] = next;
+    return `/${parts.join('/')}/`;
+  }
+  return `/${next}/`;
+}

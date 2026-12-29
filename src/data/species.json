@@ -1,0 +1,1479 @@
+[
+  {
+    "no": 1,
+    "thaiName": "กระเจียว",
+    "scientificName": "Curcuma sp.",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 2,
+    "thaiName": "กระชายขาว",
+    "scientificName": "Boesenbergia rotunda",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 3,
+    "thaiName": "กระชายดำ",
+    "scientificName": "Kaempferia parviflora",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 4,
+    "thaiName": "กระดังงาไทย",
+    "scientificName": "Cananga odorata",
+    "habit": "Tree",
+    "family": "Annonaceae"
+  },
+  {
+    "no": 5,
+    "thaiName": "กระดังงาสงขลา",
+    "scientificName": "Cananga odorata var. fruticosa",
+    "habit": "Shrub",
+    "family": "Annonaceae"
+  },
+  {
+    "no": 6,
+    "thaiName": "กระดิ่งนางฟ้า",
+    "scientificName": "Elaeocarpus grandiflorus",
+    "habit": "Tree",
+    "family": "Elaeocarpaceae"
+  },
+  {
+    "no": 7,
+    "thaiName": "กระท้อน",
+    "scientificName": "Sandoricum koetjape",
+    "habit": "Tree",
+    "family": "Meliaceae"
+  },
+  {
+    "no": 8,
+    "thaiName": "กระทิง",
+    "scientificName": "Calophyllum inophyllum",
+    "habit": "Tree",
+    "family": "Calophyllaceae"
+  },
+  {
+    "no": 9,
+    "thaiName": "กระทือ",
+    "scientificName": "Zingiber zerumbet",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 10,
+    "thaiName": "กระบก",
+    "scientificName": "Irvingia malayana",
+    "habit": "Tree",
+    "family": "Irvingiaceae"
+  },
+  {
+    "no": 11,
+    "thaiName": "กระพี้จั่น",
+    "scientificName": "Millettia brandisiana",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 12,
+    "thaiName": "กฤษณา",
+    "scientificName": "Aquilaria crassna",
+    "habit": "Tree",
+    "family": "Thymelaeaceae"
+  },
+  {
+    "no": 13,
+    "thaiName": "กันเกรา",
+    "scientificName": "Fagraea fragrans",
+    "habit": "Tree",
+    "family": "Gentianaceae"
+  },
+  {
+    "no": 14,
+    "thaiName": "กัลปพฤกษ์",
+    "scientificName": "Cassia bakeriana",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 15,
+    "thaiName": "กาแฟโรบัสต้า",
+    "scientificName": "Coffea canephora",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 16,
+    "thaiName": "กาแฟอะราบิกา",
+    "scientificName": "Coffea arabica",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 17,
+    "thaiName": "กาหลง",
+    "scientificName": "Bauhinia acuminata",
+    "habit": "Shrub",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 18,
+    "thaiName": "แก้ว",
+    "scientificName": "Murraya paniculata",
+    "habit": "Shrub",
+    "family": "Rutaceae"
+  },
+  {
+    "no": 19,
+    "thaiName": "แก้วเจ้าจอม",
+    "scientificName": "Guaiacum officinale",
+    "habit": "Shrub",
+    "family": "Zygophyllaceae"
+  },
+  {
+    "no": 20,
+    "thaiName": "แก้วมุกดา",
+    "scientificName": "Fagraea ceilanica",
+    "habit": "Shrub",
+    "family": "Gentianaceae"
+  },
+  {
+    "no": 21,
+    "thaiName": "แก้วหิมาลัย",
+    "scientificName": "Murraya paniculata",
+    "habit": "Shrub",
+    "family": "Rutaceae"
+  },
+  {
+    "no": 22,
+    "thaiName": "โกโก้",
+    "scientificName": "Theobroma cacao",
+    "habit": "Shrub",
+    "family": "Malvaceae"
+  },
+  {
+    "no": 23,
+    "thaiName": "ขมิ้นขาว",
+    "scientificName": "Curcuma mangga",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 24,
+    "thaiName": "ขมิ้นชัน",
+    "scientificName": "Curcuma longa",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 25,
+    "thaiName": "ขมิ้นดำ",
+    "scientificName": "Curcuma caesia",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 26,
+    "thaiName": "ข่า",
+    "scientificName": "Alpinia galanga",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 27,
+    "thaiName": "ขาไก่ดำ",
+    "scientificName": "Justicia fragilis",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 28,
+    "thaiName": "ขิง",
+    "scientificName": "Zingiber officinale",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 29,
+    "thaiName": "ขี้เหล็ก",
+    "scientificName": "Senna siamea",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 30,
+    "thaiName": "เข็ม",
+    "scientificName": "Ixora sp.",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 31,
+    "thaiName": "เข็มขาว",
+    "scientificName": "Ixora finlaysoniana",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 32,
+    "thaiName": "เข็มชมพูนุช",
+    "scientificName": "Pseuderanthemum reticulatum",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 33,
+    "thaiName": "เข็มปัตตาเวีย",
+    "scientificName": "Jatropha integerrima",
+    "habit": "Shrub",
+    "family": "Euphorbiaceae"
+  },
+  {
+    "no": 34,
+    "thaiName": "คอแลน",
+    "scientificName": "Nephelium hypoleucum",
+    "habit": "Tree",
+    "family": "Sapindaceae"
+  },
+  {
+    "no": 35,
+    "thaiName": "คำมอกหลวง",
+    "scientificName": "Gardenia sootepensis",
+    "habit": "Tree",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 36,
+    "thaiName": "คูน",
+    "scientificName": "Cassia fistula",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 37,
+    "thaiName": "แคนา",
+    "scientificName": "Dolichandrone serrulata",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 38,
+    "thaiName": "แคแสด",
+    "scientificName": "Spathodea campanulata",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 39,
+    "thaiName": "ไคร้หอม",
+    "scientificName": "Sauropus thorelii",
+    "habit": "Tree",
+    "family": "Euphorbiaceae"
+  },
+  {
+    "no": 40,
+    "thaiName": "งิ้วแดง",
+    "scientificName": "Bombax ceiba",
+    "habit": "Tree",
+    "family": "Malvaceae"
+  },
+  {
+    "no": 41,
+    "thaiName": "จันทน์กระพ้อ",
+    "scientificName": "Vatica diospyroides",
+    "habit": "Tree",
+    "family": "Dipterocarpaceae"
+  },
+  {
+    "no": 42,
+    "thaiName": "จำปา",
+    "scientificName": "Magnolia champaca",
+    "habit": "Tree",
+    "family": "Magnoliaceae"
+  },
+  {
+    "no": 43,
+    "thaiName": "จำปี",
+    "scientificName": "Magnolia alba",
+    "habit": "Tree",
+    "family": "Magnoliaceae"
+  },
+  {
+    "no": 44,
+    "thaiName": "จิกสวน",
+    "scientificName": "Barringtonia racemosa",
+    "habit": "Tree",
+    "family": "Lecythidaceae"
+  },
+  {
+    "no": 45,
+    "thaiName": "จิกน้ำ",
+    "scientificName": "Barringtonia acutangula",
+    "habit": "Tree",
+    "family": "Lecythidaceae"
+  },
+  {
+    "no": 46,
+    "thaiName": "ชงโค",
+    "scientificName": "Bauhinia purpurea",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 47,
+    "thaiName": "ชบา",
+    "scientificName": "Hibiscus rosa-sinensis",
+    "habit": "Shrub",
+    "family": "Malvaceae"
+  },
+  {
+    "no": 48,
+    "thaiName": "ชมพูพันธุ์ทิพย์",
+    "scientificName": "Tabebuia rosea",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 49,
+    "thaiName": "ชมพูพันธุ์ทิพย์เตี้ย",
+    "scientificName": "Tabebuia pallida",
+    "habit": "Shrub",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 50,
+    "thaiName": "ชมพูม่ะเหมี่ยว",
+    "scientificName": "Syzygium malaccense",
+    "habit": "Shrub",
+    "family": "Myrtaceae"
+  },
+  {
+    "no": 51,
+    "thaiName": "ช้องนาง",
+    "scientificName": "Thunbergia erecta",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 52,
+    "thaiName": "ช้อนเงินช้อนทอง",
+    "scientificName": "Ficus annulata",
+    "habit": "Shrub",
+    "family": "Moraceae"
+  },
+  {
+    "no": 53,
+    "thaiName": "ชะมวง",
+    "scientificName": "Garcinia cowa",
+    "habit": "Tree",
+    "family": "Clusiaceae"
+  },
+  {
+    "no": 54,
+    "thaiName": "ชัยพฤกษ์",
+    "scientificName": "Cassia javanica",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 55,
+    "thaiName": "ชาอัสสัม",
+    "scientificName": "Camellia sinensis var. assamica",
+    "habit": "Shrub",
+    "family": "Theaceae"
+  },
+  {
+    "no": 56,
+    "thaiName": "ชาอู่หลง",
+    "scientificName": "Camellia sinensis",
+    "habit": "Shrub",
+    "family": "Theaceae"
+  },
+  {
+    "no": 57,
+    "thaiName": "ชิงชัน",
+    "scientificName": "Dalbergia oliveri",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 58,
+    "thaiName": "ซากุระญี่ปุ่น",
+    "scientificName": "Prunus serrulata",
+    "habit": "Tree",
+    "family": "Rosaceae"
+  },
+  {
+    "no": 59,
+    "thaiName": "ดอนญ่า",
+    "scientificName": "Mussaenda sp.",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 60,
+    "thaiName": "ดอนญ่าสีขาว",
+    "scientificName": "Mussaenda sp.",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 61,
+    "thaiName": "ดีปลากั้ง",
+    "scientificName": "Clinacanthus nutans",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 62,
+    "thaiName": "แดง",
+    "scientificName": "Xylia xylocarpa",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 63,
+    "thaiName": "แดงซีลอน",
+    "scientificName": "Ruellia elegans",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 64,
+    "thaiName": "แดงพันธุ์ทิพย์",
+    "scientificName": "Megaskepasma erythrochlamys",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 65,
+    "thaiName": "ต้นเงิน",
+    "scientificName": "Graptophyllum pictum",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 66,
+    "thaiName": "ตรีชวา",
+    "scientificName": "Clerodendrum indicum",
+    "habit": "Shrub",
+    "family": "Lamiaceae"
+  },
+  {
+    "no": 67,
+    "thaiName": "ตองตึง(พลวง)",
+    "scientificName": "Dipterocarpus tuberculatus",
+    "habit": "Tree",
+    "family": "Dipterocarpaceae"
+  },
+  {
+    "no": 68,
+    "thaiName": "ตะเคียนทอง",
+    "scientificName": "Hopea odorata",
+    "habit": "Tree",
+    "family": "Dipterocarpaceae"
+  },
+  {
+    "no": 69,
+    "thaiName": "ตะแบกนา",
+    "scientificName": "Lagerstroemia floribunda",
+    "habit": "Tree",
+    "family": "Lythraceae"
+  },
+  {
+    "no": 70,
+    "thaiName": "ตะลิงปลิง",
+    "scientificName": "Averrhoa bilimbi",
+    "habit": "Tree",
+    "family": "Oxalidaceae"
+  },
+  {
+    "no": 71,
+    "thaiName": "เต็ง",
+    "scientificName": "Shorea obtusa",
+    "habit": "Tree",
+    "family": "Dipterocarpaceae"
+  },
+  {
+    "no": 72,
+    "thaiName": "ทองกวาว",
+    "scientificName": "Butea monosperma",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 73,
+    "thaiName": "ทองอุไร",
+    "scientificName": "Tecoma stans",
+    "habit": "Shrub",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 74,
+    "thaiName": "ทุเรียนเทศ",
+    "scientificName": "Annona muricata",
+    "habit": "Tree",
+    "family": "Annonaceae"
+  },
+  {
+    "no": 75,
+    "thaiName": "เทียนนิวกินี",
+    "scientificName": "Impatiens hawkeri",
+    "habit": "Herb",
+    "family": "Balsaminaceae"
+  },
+  {
+    "no": 76,
+    "thaiName": "ไทรเลียบ",
+    "scientificName": "Ficus superba",
+    "habit": "Tree",
+    "family": "Moraceae"
+  },
+  {
+    "no": 77,
+    "thaiName": "ธัมมัง",
+    "scientificName": "Litsea petiolata",
+    "habit": "Tree",
+    "family": "Lauraceae"
+  },
+  {
+    "no": 78,
+    "thaiName": "นมแมว",
+    "scientificName": "Melodorum fruticosum",
+    "habit": "Shrub",
+    "family": "Annonaceae"
+  },
+  {
+    "no": 79,
+    "thaiName": "เนียมหอม",
+    "scientificName": "Strobilanthes nivea",
+    "habit": "Herb",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 80,
+    "thaiName": "บัวสวรรค์",
+    "scientificName": "Gustavia gracillima",
+    "habit": "Shrub",
+    "family": "Lecythidaceae"
+  },
+  {
+    "no": 81,
+    "thaiName": "บานบุรีม่วง",
+    "scientificName": "Allamanda blanchetii",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 82,
+    "thaiName": "บานบุรีเหลือง",
+    "scientificName": "Allamanda cathartica",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 83,
+    "thaiName": "บุนนาค",
+    "scientificName": "Mesua ferrea",
+    "habit": "Tree",
+    "family": "Calophyllaceae"
+  },
+  {
+    "no": 84,
+    "thaiName": "บุหงาส่าหรี",
+    "scientificName": "Citharexylum spinosum",
+    "habit": "Tree",
+    "family": "Verbenaceae"
+  },
+  {
+    "no": 85,
+    "thaiName": "ประดู่",
+    "scientificName": "Pterocarpus indicus",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 86,
+    "thaiName": "ประดู่แดง",
+    "scientificName": "Phyllocarpus septentrionalis",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 87,
+    "thaiName": "ประดู่ป่า",
+    "scientificName": "Pterocarpus macrocarpus",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 88,
+    "thaiName": "ประยงค์",
+    "scientificName": "Aglaia odorata",
+    "habit": "Shrub",
+    "family": "Meliaceae"
+  },
+  {
+    "no": 89,
+    "thaiName": "ปอทะเล",
+    "scientificName": "Hibiscus tiliaceus",
+    "habit": "Shrub",
+    "family": "Malvaceae"
+  },
+  {
+    "no": 90,
+    "thaiName": "ปีบทอง",
+    "scientificName": "Radermachera ignea",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 91,
+    "thaiName": "ปีบเงิน",
+    "scientificName": "Millingtonia hortensis",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 92,
+    "thaiName": "แป๊ะตำปึง",
+    "scientificName": "Gynura procumbens",
+    "habit": "Herb",
+    "family": "Asteraceae"
+  },
+  {
+    "no": 93,
+    "thaiName": "โปร่งฟ้า",
+    "scientificName": "Clausena harmandiana",
+    "habit": "Tree",
+    "family": "Rutaceae"
+  },
+  {
+    "no": 94,
+    "thaiName": "ผีเสื้อแสนสวย",
+    "scientificName": "Rotheca myricoides",
+    "habit": "Shrub",
+    "family": "Lamiaceae"
+  },
+  {
+    "no": 95,
+    "thaiName": "ฝนแสนห่า",
+    "scientificName": "Osmanthus sp.",
+    "habit": "Tree",
+    "family": "Oleaceae"
+  },
+  {
+    "no": 96,
+    "thaiName": "ฝาง",
+    "scientificName": "Caesalpinia sappan",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 97,
+    "thaiName": "ฝ้ายคำ",
+    "scientificName": "Cochlospermum religiosum",
+    "habit": "Tree",
+    "family": "Bixaceae"
+  },
+  {
+    "no": 98,
+    "thaiName": "พญาดง",
+    "scientificName": "Persicaria chinensis",
+    "habit": "Shrub",
+    "family": "Polygonaceae"
+  },
+  {
+    "no": 99,
+    "thaiName": "พญาเสือโคร่ง",
+    "scientificName": "Prunus cerasoides",
+    "habit": "Tree",
+    "family": "Rosaceae"
+  },
+  {
+    "no": 100,
+    "thaiName": "พนมสวรรค์",
+    "scientificName": "Clerodendrum paniculatum",
+    "habit": "Shrub",
+    "family": "Lamiaceae"
+  },
+  {
+    "no": 101,
+    "thaiName": "พยับหมอก",
+    "scientificName": "Plumbago auriculata",
+    "habit": "Herb",
+    "family": "Plumbaginaceae"
+  },
+  {
+    "no": 102,
+    "thaiName": "พฤกษ์",
+    "scientificName": "Albizia lebbeck",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 103,
+    "thaiName": "พวงทองต้น",
+    "scientificName": "Galphimia gracilis",
+    "habit": "Shrub",
+    "family": "Malpighiaceae"
+  },
+  {
+    "no": 104,
+    "thaiName": "พะยอม",
+    "scientificName": "Shorea roxburghii",
+    "habit": "Tree",
+    "family": "Dipterocarpaceae"
+  },
+  {
+    "no": 105,
+    "thaiName": "พะยูง",
+    "scientificName": "Dalbergia cochinchinensis",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 106,
+    "thaiName": "พันงูเขียว",
+    "scientificName": "Achyranthes aspera",
+    "habit": "Herb",
+    "family": "Amaranthaceae"
+  },
+  {
+    "no": 107,
+    "thaiName": "พิกุล",
+    "scientificName": "Mimusops elengi",
+    "habit": "Tree",
+    "family": "Sapotaceae"
+  },
+  {
+    "no": 108,
+    "thaiName": "พุดกังหัน",
+    "scientificName": "Tabernaemontana divaricata",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 109,
+    "thaiName": "พุดชมพู",
+    "scientificName": "Kopsia fruticosa",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 110,
+    "thaiName": "พุดซ้อน",
+    "scientificName": "Gardenia jasminoides",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 111,
+    "thaiName": "พุดดาราราย",
+    "scientificName": "Tabernaemontana cerifera",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 112,
+    "thaiName": "พุดทูอินวัน",
+    "scientificName": "Gardenia taitensis",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 113,
+    "thaiName": "พุดน้ำบุษย์",
+    "scientificName": "Gardenia carinata",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 114,
+    "thaiName": "พุดพิชญา",
+    "scientificName": "Wrightia antidysenterica",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 115,
+    "thaiName": "พุดร้อยมาลัย",
+    "scientificName": "Tabernaemontana pandacaqui",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 116,
+    "thaiName": "พุดศุภโชค",
+    "scientificName": "Gardenia jasminoides",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 117,
+    "thaiName": "พุดเศรษฐีบางใหญ่",
+    "scientificName": "Gardenia jasminoides",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 118,
+    "thaiName": "พุดสามสี",
+    "scientificName": "Brunfelsia pauciflora",
+    "habit": "Shrub",
+    "family": "Solanaceae"
+  },
+  {
+    "no": 119,
+    "thaiName": "เพกา",
+    "scientificName": "Oroxylum indicum",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 120,
+    "thaiName": "แพงพวย",
+    "scientificName": "Catharanthus roseus",
+    "habit": "Herb",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 121,
+    "thaiName": "โพธิ์",
+    "scientificName": "Ficus religiosa",
+    "habit": "Tree",
+    "family": "Moraceae"
+  },
+  {
+    "no": 122,
+    "thaiName": "ไพล",
+    "scientificName": "Zingiber montanum",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 123,
+    "thaiName": "ไพลดำ",
+    "scientificName": "Zingiber ottensii",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 124,
+    "thaiName": "ฟ้าประดิษฐ์",
+    "scientificName": "Convolvulus sabatius",
+    "habit": "Herb",
+    "family": "Convolvulaceae"
+  },
+  {
+    "no": 125,
+    "thaiName": "ม่วงมงคล",
+    "scientificName": "Tibouchina urvilleana",
+    "habit": "Herb",
+    "family": "Melastomataceae"
+  },
+  {
+    "no": 126,
+    "thaiName": "ม่วงส่าหรี",
+    "scientificName": "Lagerstroemia hybrid",
+    "habit": "Tree",
+    "family": "Lythraceae"
+  },
+  {
+    "no": 127,
+    "thaiName": "มหาโชค",
+    "scientificName": "Aglaonema sp.",
+    "habit": "Herb",
+    "family": "Araceae"
+  },
+  {
+    "no": 128,
+    "thaiName": "มหาเสน่ห์",
+    "scientificName": "Elettariopsis wandokthong",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 129,
+    "thaiName": "มหาหงส์",
+    "scientificName": "Hedychium coronarium",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 130,
+    "thaiName": "มะกอกน้ำ",
+    "scientificName": "Elaeocarpus hygrophilus",
+    "habit": "Tree",
+    "family": "Elaeocarpaceae"
+  },
+  {
+    "no": 131,
+    "thaiName": "มะกอกป่า",
+    "scientificName": "Spondias pinnata",
+    "habit": "Tree",
+    "family": "Anacardiaceae"
+  },
+  {
+    "no": 132,
+    "thaiName": "มะเกลือ",
+    "scientificName": "Diospyros mollis",
+    "habit": "Tree",
+    "family": "Ebenaceae"
+  },
+  {
+    "no": 133,
+    "thaiName": "มะเกี๋ยง",
+    "scientificName": "Cleistocalyx nervosum",
+    "habit": "Tree",
+    "family": "Myrtaceae"
+  },
+  {
+    "no": 134,
+    "thaiName": "มะขาม",
+    "scientificName": "Tamarindus indica",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 135,
+    "thaiName": "มะขามป้อม",
+    "scientificName": "Phyllanthus emblica",
+    "habit": "Tree",
+    "family": "Phyllanthaceae"
+  },
+  {
+    "no": 136,
+    "thaiName": "มะค่าโมง",
+    "scientificName": "Afzelia xylocarpa",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 137,
+    "thaiName": "มะคำดีควาย",
+    "scientificName": "Sapindus rarak",
+    "habit": "Tree",
+    "family": "Sapindaceae"
+  },
+  {
+    "no": 138,
+    "thaiName": "มะเฟือง",
+    "scientificName": "Averrhoa carambola",
+    "habit": "Shrub",
+    "family": "Oxalidaceae"
+  },
+  {
+    "no": 139,
+    "thaiName": "มะไฟ",
+    "scientificName": "Baccaurea ramiflora",
+    "habit": "Tree",
+    "family": "Phyllanthaceae"
+  },
+  {
+    "no": 140,
+    "thaiName": "มะไฟข้าวเหนียวดำ",
+    "scientificName": "Baccaurea ramiflora",
+    "habit": "Tree",
+    "family": "Phyllanthaceae"
+  },
+  {
+    "no": 141,
+    "thaiName": "มะไฟเหรียญทอง",
+    "scientificName": "Baccaurea ramiflora",
+    "habit": "Tree",
+    "family": "Phyllanthaceae"
+  },
+  {
+    "no": 142,
+    "thaiName": "มะม่วง",
+    "scientificName": "Mangifera indica",
+    "habit": "Tree",
+    "family": "Anacardiaceae"
+  },
+  {
+    "no": 143,
+    "thaiName": "มะม่วงป่า",
+    "scientificName": "Mangifera sp.",
+    "habit": "Tree",
+    "family": "Anacardiaceae"
+  },
+  {
+    "no": 144,
+    "thaiName": "มะเม่า",
+    "scientificName": "Antidesma sp.",
+    "habit": "Shrub",
+    "family": "Phyllanthaceae"
+  },
+  {
+    "no": 145,
+    "thaiName": "มะเม่าไข่ปลาใส่แกง",
+    "scientificName": "Antidesma sp.",
+    "habit": "Shrub",
+    "family": "Phyllanthaceae"
+  },
+  {
+    "no": 146,
+    "thaiName": "มะเม่าหลวง",
+    "scientificName": "Antidesma thwaitesianum",
+    "habit": "Shrub",
+    "family": "Phyllanthaceae"
+  },
+  {
+    "no": 147,
+    "thaiName": "มะยงชิด",
+    "scientificName": "Bouea macrophylla",
+    "habit": "Shrub",
+    "family": "Anacardiaceae"
+  },
+  {
+    "no": 148,
+    "thaiName": "มะริด",
+    "scientificName": "Diospyros philippensis",
+    "habit": "Tree",
+    "family": "Ebenaceae"
+  },
+  {
+    "no": 149,
+    "thaiName": "มะลิ",
+    "scientificName": "Jasminum sambac",
+    "habit": "Shrub",
+    "family": "Oleaceae"
+  },
+  {
+    "no": 150,
+    "thaiName": "มะลิลา",
+    "scientificName": "Jasminum sambac",
+    "habit": "Shrub",
+    "family": "Oleaceae"
+  },
+  {
+    "no": 151,
+    "thaiName": "มะลิวัลย์",
+    "scientificName": "Jasminum adenophyllum",
+    "habit": "Shrub",
+    "family": "Oleaceae"
+  },
+  {
+    "no": 152,
+    "thaiName": "มะลุลี",
+    "scientificName": "Jasminum multiflorum",
+    "habit": "Shrub",
+    "family": "Oleaceae"
+  },
+  {
+    "no": 153,
+    "thaiName": "มะหลอด",
+    "scientificName": "Elaeagnus latifolia",
+    "habit": "Tree",
+    "family": "Elaeagnaceae"
+  },
+  {
+    "no": 154,
+    "thaiName": "มะห้า",
+    "scientificName": "Syzygium cumini",
+    "habit": "Tree",
+    "family": "Myrtaceae"
+  },
+  {
+    "no": 155,
+    "thaiName": "มะหาด",
+    "scientificName": "Artocarpus lacucha",
+    "habit": "Tree",
+    "family": "Moraceae"
+  },
+  {
+    "no": 156,
+    "thaiName": "มะฮอกกานี",
+    "scientificName": "Swietenia macrophylla",
+    "habit": "Tree",
+    "family": "Meliaceae"
+  },
+  {
+    "no": 157,
+    "thaiName": "มะแฮะ",
+    "scientificName": "Cajanus cajan",
+    "habit": "Shrub",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 158,
+    "thaiName": "มังคุด",
+    "scientificName": "Garcinia mangostana",
+    "habit": "Tree",
+    "family": "Clusiaceae"
+  },
+  {
+    "no": 159,
+    "thaiName": "มันปู",
+    "scientificName": "Glochidion wallichianum",
+    "habit": "Tree",
+    "family": "Phyllanthaceae"
+  },
+  {
+    "no": 160,
+    "thaiName": "มิราเคิล",
+    "scientificName": "Synsepalum dulcificum",
+    "habit": "Shrub",
+    "family": "Sapotaceae"
+  },
+  {
+    "no": 161,
+    "thaiName": "โมก",
+    "scientificName": "Wrightia religiosa",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 162,
+    "thaiName": "ยมหอม",
+    "scientificName": "Toona ciliata",
+    "habit": "Tree",
+    "family": "Meliaceae"
+  },
+  {
+    "no": 163,
+    "thaiName": "ยางนา",
+    "scientificName": "Dipterocarpus alatus",
+    "habit": "Tree",
+    "family": "Dipterocarpaceae"
+  },
+  {
+    "no": 164,
+    "thaiName": "ยี่เข่ง",
+    "scientificName": "Lagerstroemia indica",
+    "habit": "Shrub",
+    "family": "Lythraceae"
+  },
+  {
+    "no": 165,
+    "thaiName": "ยี่โถ",
+    "scientificName": "Nerium oleander",
+    "habit": "Shrub",
+    "family": "Apocynaceae"
+  },
+  {
+    "no": 166,
+    "thaiName": "ยี่หุบสวรรค์",
+    "scientificName": "Magnolia coco",
+    "habit": "Shrub",
+    "family": "Magnoliaceae"
+  },
+  {
+    "no": 167,
+    "thaiName": "รวงผึ้ง",
+    "scientificName": "Schoutenia glomerata",
+    "habit": "Tree",
+    "family": "Malvaceae"
+  },
+  {
+    "no": 168,
+    "thaiName": "รักแรกพบ",
+    "scientificName": "Xanthostemon chrysanthus",
+    "habit": "Shrub",
+    "family": "Myrtaceae"
+  },
+  {
+    "no": 169,
+    "thaiName": "ราชาวดี",
+    "scientificName": "Buddleja paniculata",
+    "habit": "Shrub",
+    "family": "Scrophulariaceae"
+  },
+  {
+    "no": 170,
+    "thaiName": "ราตรี",
+    "scientificName": "Cestrum nocturnum",
+    "habit": "Shrub",
+    "family": "Solanaceae"
+  },
+  {
+    "no": 171,
+    "thaiName": "เร่ว",
+    "scientificName": "Amomum sp.",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 172,
+    "thaiName": "ลำดวน",
+    "scientificName": "Sphaerocoryne affinis",
+    "habit": "Tree",
+    "family": "Annonaceae"
+  },
+  {
+    "no": 173,
+    "thaiName": "ลิ้นกระบือ",
+    "scientificName": "Excoecaria cochinchinensis",
+    "habit": "Shrub",
+    "family": "Euphorbiaceae"
+  },
+  {
+    "no": 174,
+    "thaiName": "เล็บมือนาง",
+    "scientificName": "Combretum indicum",
+    "habit": "Shrub",
+    "family": "Combretaceae"
+  },
+  {
+    "no": 175,
+    "thaiName": "ว่านเข้าพรรษา",
+    "scientificName": "Globba sp.",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 176,
+    "thaiName": "ว่านชักมดลูก",
+    "scientificName": "Curcuma comosa",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 177,
+    "thaiName": "ว่านสาวหลง",
+    "scientificName": "Amomum sp.",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 178,
+    "thaiName": "ศรีตรัง",
+    "scientificName": "Jacaranda mimosifolia",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 179,
+    "thaiName": "สตาร์แอ๊ปเปิ้ล",
+    "scientificName": "Chrysophyllum cainito",
+    "habit": "Tree",
+    "family": "Sapotaceae"
+  },
+  {
+    "no": 180,
+    "thaiName": "สนสามใบ",
+    "scientificName": "Pinus kesiya",
+    "habit": "Tree",
+    "family": "Pinaceae"
+  },
+  {
+    "no": 181,
+    "thaiName": "สมอไทย",
+    "scientificName": "Terminalia chebula",
+    "habit": "Tree",
+    "family": "Combretaceae"
+  },
+  {
+    "no": 182,
+    "thaiName": "สมอพิเภก",
+    "scientificName": "Terminalia bellirica",
+    "habit": "Tree",
+    "family": "Combretaceae"
+  },
+  {
+    "no": 183,
+    "thaiName": "สะเดา",
+    "scientificName": "Azadirachta indica",
+    "habit": "Tree",
+    "family": "Meliaceae"
+  },
+  {
+    "no": 184,
+    "thaiName": "สังกรณี",
+    "scientificName": "Barleria strigosa",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 185,
+    "thaiName": "สังกรณีดอกม่วง",
+    "scientificName": "Barleria cristata",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 186,
+    "thaiName": "สันพร้าหอม",
+    "scientificName": "Eupatorium fortunei",
+    "habit": "Herb",
+    "family": "Asteraceae"
+  },
+  {
+    "no": 187,
+    "thaiName": "ส้านชวา",
+    "scientificName": "Dillenia suffruticosa",
+    "habit": "Shrub",
+    "family": "Dilleniaceae"
+  },
+  {
+    "no": 188,
+    "thaiName": "สายหยุด",
+    "scientificName": "Desmos chinensis",
+    "habit": "Shrub",
+    "family": "Annonaceae"
+  },
+  {
+    "no": 189,
+    "thaiName": "สารภี",
+    "scientificName": "Mammea siamensis",
+    "habit": "Tree",
+    "family": "Calophyllaceae"
+  },
+  {
+    "no": 190,
+    "thaiName": "สาละลังกา",
+    "scientificName": "Couroupita guianensis",
+    "habit": "Tree",
+    "family": "Lecythidaceae"
+  },
+  {
+    "no": 191,
+    "thaiName": "สาวสันทราย",
+    "scientificName": "Clerodendrum quadriloculare",
+    "habit": "Shrub",
+    "family": "Lamiaceae"
+  },
+  {
+    "no": 192,
+    "thaiName": "เสลดพังพอนตัวผู้",
+    "scientificName": "Barleria lupulina",
+    "habit": "Shrub",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 193,
+    "thaiName": "เสลา",
+    "scientificName": "Lagerstroemia loudonii",
+    "habit": "Tree",
+    "family": "Lythraceae"
+  },
+  {
+    "no": 194,
+    "thaiName": "โสมไทย",
+    "scientificName": "Talinum paniculatum",
+    "habit": "Herb",
+    "family": "Talinaceae"
+  },
+  {
+    "no": 195,
+    "thaiName": "หงษ์ฟู่",
+    "scientificName": "Calliandra haematocephala",
+    "habit": "Shrub",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 196,
+    "thaiName": "หงส์เหิน",
+    "scientificName": "Globba winitii",
+    "habit": "Herb",
+    "family": "Zingiberaceae"
+  },
+  {
+    "no": 197,
+    "thaiName": "หญ้าพันงูเขียว",
+    "scientificName": "Achyranthes aspera",
+    "habit": "Herb",
+    "family": "Amaranthaceae"
+  },
+  {
+    "no": 198,
+    "thaiName": "หมุย",
+    "scientificName": "Micromelum minutum",
+    "habit": "Shrub",
+    "family": "Rutaceae"
+  },
+  {
+    "no": 199,
+    "thaiName": "หลิวม่วง",
+    "scientificName": "Cuphea hyssopifolia",
+    "habit": "Herb",
+    "family": "Lythraceae"
+  },
+  {
+    "no": 200,
+    "thaiName": "หว้า",
+    "scientificName": "Syzygium cumini",
+    "habit": "Tree",
+    "family": "Myrtaceae"
+  },
+  {
+    "no": 201,
+    "thaiName": "หอมเจ็ดชั้น",
+    "scientificName": "Tarenna fragrans",
+    "habit": "Shrub",
+    "family": "Rubiaceae"
+  },
+  {
+    "no": 202,
+    "thaiName": "หอมหมื่นลี้",
+    "scientificName": "Osmanthus fragrans",
+    "habit": "Shrub",
+    "family": "Oleaceae"
+  },
+  {
+    "no": 203,
+    "thaiName": "หางนกยูงไทย",
+    "scientificName": "Caesalpinia pulcherrima",
+    "habit": "Shrub",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 204,
+    "thaiName": "เหลืองคีรีบูน",
+    "scientificName": "Pachystachys lutea",
+    "habit": "Herb",
+    "family": "Acanthaceae"
+  },
+  {
+    "no": 205,
+    "thaiName": "เหลืองเชียงราย",
+    "scientificName": "Handroanthus chrysotrichus",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 206,
+    "thaiName": "เหลืองอินเดีย",
+    "scientificName": "Handroanthus chrysanthus",
+    "habit": "Tree",
+    "family": "Bignoniaceae"
+  },
+  {
+    "no": 207,
+    "thaiName": "อโศกขาว",
+    "scientificName": "Manitoa gemmipara",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 208,
+    "thaiName": "อโศกแดง",
+    "scientificName": "Saraca asoca",
+    "habit": "Tree",
+    "family": "Fabaceae"
+  },
+  {
+    "no": 209,
+    "thaiName": "อินทนิลน้ำ",
+    "scientificName": "Lagerstroemia speciosa",
+    "habit": "Tree",
+    "family": "Lythraceae"
+  },
+  {
+    "no": 210,
+    "thaiName": "อินทนิลบก",
+    "scientificName": "Lagerstroemia macrocarpa",
+    "habit": "Tree",
+    "family": "Lythraceae"
+  },
+  {
+    "no": 211,
+    "thaiName": "เอื้องหมายนา",
+    "scientificName": "Cheilocostus speciosus",
+    "habit": "Herb",
+    "family": "Costaceae"
+  }
+]

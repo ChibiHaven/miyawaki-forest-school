@@ -1,0 +1,75 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { assetUrl, localeMeta, locales, site, withDeployBase, type Locale } from '../data/site';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  overlayHeader?: boolean;
+  canonicalPath: string;
+}
+
+const { locale, title, description, overlayHeader = false, canonicalPath } = Astro.props;
+const copy = t(locale);
+const meta = localeMeta[locale];
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'http://localhost:4321';
+const deployedPath = withDeployBase(canonicalPath);
+const pageUrl = `${siteUrl}${deployedPath}`;
+const fontBase = assetUrl('/media/fonts');
+---
+
+<!doctype html>
+<html lang={meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site.previewNoIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={meta.ogLocale} />
+    <meta property="og:url" content={pageUrl} />
+    {
+      locales.map((code) => (
+        <link
+          rel="alternate"
+          hreflang={localeMeta[code].hreflang}
+          href={`${siteUrl}${deployedPath.replace(`/${locale}/`, `/${code}/`)}`}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${withDeployBase('/th/')}`} />
+    <link rel="icon" href={assetUrl('/media/brand/favicon-32.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={assetUrl('/media/brand/mfs-logo-tree-256.png')} />
+    <style
+      is:global
+      set:html={`@font-face{font-family:"Noto Sans";src:url("${fontBase}/NotoSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url("${fontBase}/NotoSans-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans Thai";src:url("${fontBase}/NotoSansThai-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans Thai";src:url("${fontBase}/NotoSansThai-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("${fontBase}/NotoSansSC-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+4E00-9FFF,U+3400-4DBF,U+3000-303F,U+FF00-FFEF}
+@font-face{font-family:"Noto Sans SC";src:url("${fontBase}/NotoSansSC-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+4E00-9FFF,U+3400-4DBF,U+3000-303F,U+FF00-FFEF}
+@font-face{font-family:"Noto Sans JP";src:url("${fontBase}/NotoSansJP-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3040-30FF,U+4E00-9FFF,U+3000-303F,U+FF00-FFEF}
+@font-face{font-family:"Noto Sans JP";src:url("${fontBase}/NotoSansJP-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+3040-30FF,U+4E00-9FFF,U+3000-303F,U+FF00-FFEF}`}
+    ></style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy.skipToContent}</a>
+    {copy.translationDraft && <p class="draft-banner">{copy.translationDraft}</p>}
+    <Header locale={locale} overlay={overlayHeader} currentPath={deployedPath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} currentPath={deployedPath} />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

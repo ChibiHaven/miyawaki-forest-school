@@ -1,0 +1,27 @@
+---
+import InnerPage from '../../../../components/layout/InnerPage.astro';
+import { localePaths, requireLocale } from '../../../../lib/locale';
+import { t } from '../../../../i18n';
+import { getPublicCourse } from '../../../../data/courses';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+const course = getPublicCourse('ebook');
+---
+
+<InnerPage
+  locale={locale}
+  title={`${copy.programsEbookTitle} | ${copy.brandName}`}
+  description={copy.ebookBody}
+  canonicalPath={`/${locale}/programs/ebooks/`}
+  heading={copy.programsEbookTitle}
+>
+  <div class="prose" data-course-id={course.id} data-enrollment={course.enrollment}>
+    <p>{copy.ebookBody}</p>
+    <p>{copy.ebookUnavailable}</p>
+  </div>
+</InnerPage>

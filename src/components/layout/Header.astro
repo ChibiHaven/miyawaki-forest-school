@@ -1,0 +1,84 @@
+---
+import { primaryNav, navHref } from '../../data/navigation';
+import { localeMeta, locales, withBase, type Locale } from '../../data/site';
+import { t } from '../../i18n';
+import BrandLockup from './BrandLockup.astro';
+
+interface Props {
+  locale: Locale;
+  overlay?: boolean;
+  currentPath: string;
+}
+
+const { locale, overlay = false, currentPath } = Astro.props;
+const copy = t(locale);
+const homeHref = withBase('/', locale);
+
+function localeHref(next: Locale): string {
+  return currentPath.replace(`/${locale}/`, `/${next}/`);
+}
+
+function isCurrent(path: string): boolean {
+  const href = withBase(path, locale);
+  if (path === '/') return currentPath === href;
+  return currentPath.startsWith(href);
+}
+---
+
+<header class:list={['site-header', overlay ? 'is-overlay' : 'is-solid']} data-header data-overlay={overlay ? 'true' : 'false'}>
+  <div class="wrap header-inner">
+    <BrandLockup locale={locale} href={homeHref} variant="header" />
+
+    <nav class="nav-desktop" aria-label={copy.primaryNav}>
+      {
+        primaryNav.map((item) => (
+          <a href={navHref(item, locale)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+            {item.labels[locale]}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label={copy.languageSwitcher}>
+        {
+          locales.map((code) => (
+            <a href={localeHref(code)} hreflang={localeMeta[code].hreflang} aria-current={code === locale ? 'true' : undefined}>
+              {localeMeta[code].nativeName}
+            </a>
+          ))
+        }
+      </nav>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        data-open-label={copy.menuOpen}
+        data-close-label={copy.menuClose}
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span data-menu-label>{copy.menuOpen}</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="nav-drawer wrap" data-menu aria-label={copy.primaryNav}>
+    {
+      primaryNav.map((item) => (
+        <a href={navHref(item, locale)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+          {item.labels[locale]}
+        </a>
+      ))
+    }
+    <div class="lang-switch" style="display:flex; padding-top: 0.75rem;">
+      {
+        locales.map((code) => (
+          <a href={localeHref(code)} hreflang={localeMeta[code].hreflang} aria-current={code === locale ? 'true' : undefined}>
+            {localeMeta[code].nativeName}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,72 @@
+/* Shared design tokens for the public site.
+   A later learner or admin application should import this file
+   rather than inventing a second visual system. */
+:root {
+  --color-canopy: #084d32;
+  --color-brand: #078a36;
+  --color-leaf: #92b85a;
+  --color-ivory: #f5f2e8;
+  --color-white: #ffffff;
+  --color-ink: #17362a;
+  --color-muted: #3f5a4c;
+  --color-line: #d7d1c3;
+  --color-focus: #0b5f2c;
+  --color-overlay: rgba(8, 77, 50, 0.62);
+  --color-header-solid: rgba(245, 242, 232, 0.96);
+  /* Approximate poster fill samples from the asset README. Not official brand guidelines.
+     Existing canopy, brand, leaf, ivory, and ink tokens remain the site palette. */
+  --color-poster-green: #038d33;
+  --color-poster-ivory: #f2f1eb;
+  --color-poster-leaf: #f3fadc;
+  --color-poster-mist: #e4f2d2;
+
+  --font-sans: "Noto Sans", "Noto Sans Thai", "Noto Sans SC", "Noto Sans JP", sans-serif;
+  --font-thai: "Noto Sans Thai", "Noto Sans", sans-serif;
+  --font-zh: "Noto Sans SC", "Noto Sans", sans-serif;
+  --font-ja: "Noto Sans JP", "Noto Sans", sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --shadow-soft: 0 10px 30px rgba(23, 54, 42, 0.08);
+  --shadow-header: 0 8px 24px rgba(23, 54, 42, 0.08);
+
+  --content-max: 72rem;
+  --measure: 42rem;
+  --header-h: 5.75rem;
+  --touch: 2.75rem;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.6rem, 2.4vw, 2.25rem);
+  --text-hero: clamp(2.2rem, 6vw, 4.4rem);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 620ms;
+}
+
+html[lang="th"] {
+  --font-sans: var(--font-thai);
+}
+
+html[lang="zh-Hans"] {
+  --font-sans: var(--font-zh);
+}
+
+html[lang="ja"] {
+  --font-sans: var(--font-ja);
+}

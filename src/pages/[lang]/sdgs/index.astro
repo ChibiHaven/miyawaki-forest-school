@@ -1,0 +1,29 @@
+---
+import InnerPage from '../../../components/layout/InnerPage.astro';
+import { localePaths, requireLocale } from '../../../lib/locale';
+import { t } from '../../../i18n';
+import { sdgs } from '../../../data/sdgs';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = t(locale);
+---
+
+<InnerPage
+  locale={locale}
+  title={copy.metaSdgsTitle}
+  description={copy.metaSdgsDescription}
+  canonicalPath={`/${locale}/sdgs/`}
+  heading="UN SDGs"
+>
+  <div class="prose">
+    <p>{copy.sdgDisclaimer}</p>
+    <ul>
+      {sdgs.map((goal) => <li>SDG {goal.id}</li>)}
+    </ul>
+    <p>{copy.detailsAnnounced}</p>
+  </div>
+</InnerPage>
