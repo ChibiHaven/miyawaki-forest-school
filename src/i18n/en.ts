@@ -207,10 +207,10 @@ export const en: Messages = {
   photoPlantingGroupCaption: 'Planting in an open field, from the school poster',
   interestTitle: 'Interest in taking part',
   interestBody:
-    'Applications are not currently accepted, and no personal-data form is used. Follow announcements on Facebook or call the school.',
+    'No personal-data form is used. Follow announcements on Facebook or call the school.',
   metaHomeTitle: 'Miyawaki Forest School | Home',
   metaHomeDescription:
-    'Miyawaki Forest School in Chiang Rai. Forest restoration, Dhamma, and peace. Registration is not open.',
+    'Miyawaki Forest School in Chiang Rai. Forest restoration, Dhamma, and peace.',
   metaAboutTitle: 'About | Miyawaki Forest School',
   metaAboutDescription: 'History, objectives, and founder of Miyawaki Forest School.',
   metaProgramsTitle: 'Courses and activities | Miyawaki Forest School',
