@@ -63,7 +63,6 @@ const fontBase = assetUrl('/media/fonts');
   </head>
   <body>
     <a class="skip-link" href="#main">{copy.skipToContent}</a>
-    {copy.translationDraft && <p class="draft-banner">{copy.translationDraft}</p>}
     <Header locale={locale} overlay={overlayHeader} currentPath={deployedPath} />
     <main id="main">
       <slot />

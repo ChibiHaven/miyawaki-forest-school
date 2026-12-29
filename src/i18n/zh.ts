@@ -45,7 +45,7 @@ export const zh: Messages = {
   notFoundBody: '此链接可能已移动，或不属于本次预览。',
   privacyUnavailable: '隐私说明尚未发布',
   privacyUnavailableBody: '学校尚未提供经批准的隐私文本。本网站不收集个人资料，也不使用报名表。',
-  translationDraft: '中文译文为草稿，发布前需经母语审校。',
+  translationDraft: '',
   heroEyebrow: '宫胁森林学校 · 清莱',
   heroLead: '在佛法基础上学习宫胁森林修复，同时种植森林、培育和平。',
   discoverMfs: '认识学校',
