@@ -237,4 +237,10 @@ export const ja: Messages = {
   galleryFacebookNote: '学校投稿のFacebookアルバムは出典参照として示し、画像ファイルとしては使いません。',
   ebookAbstractsNote:
     '講演要旨集は内部のライ・チャーンタワン電子書籍とは別資料です。案内されたリンクは公開文書として確認できなかったため、ラベル付き参照として残します。',
+  onsiteCategoryLabel: '現地講座',
+  onlineCategoryLabel: 'オンライン講座',
+  tentativeScheduleHeading: '予定案',
+  programsPastNote: '過去の講座と活動は記録として残し、今後の行事としては示しません。',
+  learningResourcesHeading: '学習資料',
+  ebookLearningResourceNote: '電子書籍は講座の提供形式ではなく、別の学習資料です。',
 };

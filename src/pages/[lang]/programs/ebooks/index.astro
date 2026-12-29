@@ -24,6 +24,8 @@ const resources = recordsForSection('programs/ebooks');
   heading={copy.programsEbookTitle}
 >
   <div class="prose" data-course-id={course.id} data-enrollment={course.enrollment}>
+    <p class="eyebrow">{copy.learningResourcesHeading}</p>
+    <p>{copy.ebookLearningResourceNote}</p>
     <p>{copy.ebookBody}</p>
     <p>{copy.ebookUnavailable}</p>
     <h2>{copy.resourcesHeading}</h2>

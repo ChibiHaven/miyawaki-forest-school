@@ -277,4 +277,10 @@ export const en: Messages = {
     'Facebook albums named in school posts are listed as source references. They are not used as image files.',
   ebookAbstractsNote:
     'The Book of Abstracts is a separate resource from the internal Rai Cherntawan e-book. Its advertised link could not be confirmed as a public document, so it is kept as a labelled reference.',
+  onsiteCategoryLabel: 'Onsite Courses',
+  onlineCategoryLabel: 'Online Courses',
+  tentativeScheduleHeading: 'Tentative schedule',
+  programsPastNote: 'Past courses and activities stay in the archive. They are not upcoming events.',
+  learningResourcesHeading: 'Learning resources',
+  ebookLearningResourceNote: 'E-books are a separate learning resource, not a course delivery type.',
 };

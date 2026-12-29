@@ -232,4 +232,10 @@ export const zh: Messages = {
   galleryFacebookNote: '学校帖文中的 Facebook 相册仅列为来源参考，不作为图片文件使用。',
   ebookAbstractsNote:
     '摘要集与内部的 Rai Cherntawan 电子书不是同一资料。所公布链接未能确认是公开文件，因此仅保留为带标签的参考。',
+  onsiteCategoryLabel: '实地课程',
+  onlineCategoryLabel: '线上课程',
+  tentativeScheduleHeading: '拟定安排',
+  programsPastNote: '过往课程与活动仅作存档，不是即将举行的活动。',
+  learningResourcesHeading: '学习资料',
+  ebookLearningResourceNote: '电子书是单独的学习资料，不是课程授课形式。',
 };

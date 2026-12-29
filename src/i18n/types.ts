@@ -224,4 +224,10 @@ export type Messages = {
   channelEmbedNote: string;
   galleryFacebookNote: string;
   ebookAbstractsNote: string;
+  onsiteCategoryLabel: string;
+  onlineCategoryLabel: string;
+  tentativeScheduleHeading: string;
+  programsPastNote: string;
+  learningResourcesHeading: string;
+  ebookLearningResourceNote: string;
 };

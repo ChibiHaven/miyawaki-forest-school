@@ -82,8 +82,3 @@ export function isHistoricalRecord(record: ImportedRecord): boolean {
   return record.eventStatus !== 'not_applicable' || record.category !== 'knowledge';
 }
 
-export const homepageArchiveIds = [
-  'peace-garden-opening-2026',
-  'watershed-forest-ordination-phayao-2026',
-  'international-miyawaki-symposium-2026',
-] as const;

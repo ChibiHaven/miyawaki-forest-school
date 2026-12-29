@@ -1,10 +1,12 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
-import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { withBase } from '../../../data/site';
-import { getImportedRecord } from '../../../data/imported-records';
+import { programs } from '../../../data/programs';
+import { formatEventLabel } from '../../../lib/format';
+import { getPublicCourse } from '../../../data/courses';
+import { recordsForSection } from '../../../data/imported-records';
 
 export function getStaticPaths() {
   return localePaths();
@@ -12,8 +14,10 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
-const symposium = getImportedRecord('international-miyawaki-symposium-2026');
-const knowledge = getImportedRecord('miyawaki-method-native-plants');
+const onsiteCourse = getPublicCourse('onsite');
+const onlineCourse = getPublicCourse('online');
+const pastOnsite = recordsForSection('programs/onsite');
+const pastOnline = recordsForSection('programs/online');
 ---
 
 <InnerPage
@@ -23,18 +27,120 @@ const knowledge = getImportedRecord('miyawaki-method-native-plants');
   canonicalPath={`/${locale}/programs/`}
   heading={copy.coursesTitle}
 >
-  <div class="prose">
-    <p class="badge">{copy.registrationClosed}</p>
+  <div class="programs-layout">
     <p>{copy.coursesLead}</p>
-    <ul>
-      <li><a href={withBase('/programs/onsite/', locale)}>{copy.programsOnsiteTitle}</a></li>
-      <li><a href={withBase('/programs/online/', locale)}>{copy.programsOnlineTitle}</a></li>
-      <li><a href={withBase('/programs/ebooks/', locale)}>{copy.programsEbookTitle}</a></li>
-    </ul>
-    <h2>{copy.knowledgeHeading}</h2>
-    <ImportedRecord record={knowledge} locale={locale} compact={true} />
-    <h2>{copy.newsArchiveLabel}</h2>
-    <p>{copy.symposiumBody}</p>
-    <ImportedRecord record={symposium} locale={locale} compact={true} />
+
+    <div class="programs-categories">
+      <section
+        class="card program-category reveal"
+        aria-labelledby="onsite-category-title"
+        data-course-id={onsiteCourse.id}
+        data-enrollment={onsiteCourse.enrollment}
+      >
+        <div class="body">
+          <p class="eyebrow">{copy.onsiteCategoryLabel}</p>
+          <h2 id="onsite-category-title">{copy.programsOnsiteTitle}</h2>
+          <p>{copy.onsiteBody}</p>
+          <p class="badge">{copy.registrationClosed}</p>
+          <h3>{copy.tentativeScheduleHeading}</h3>
+          <p class="note">{copy.proposedMonthsNote}</p>
+          <ul>
+            {
+              programs.onsite.proposedMonths.map((item) => (
+                <li>
+                  {formatEventLabel(
+                    {
+                      id: item.id,
+                      kind: 'onsite',
+                      status: 'tentative',
+                      startDate: null,
+                      endDate: null,
+                      month: item.month,
+                      yearCe: 2027,
+                      yearBe: 2570,
+                      showAsUpcoming: true,
+                    },
+                    locale,
+                  )}
+                  — {copy.tentative}
+                </li>
+              ))
+            }
+          </ul>
+          <h3>{copy.pastActivitiesHeading}</h3>
+          <p class="note">{copy.programsPastNote}</p>
+          <ul class="program-archive-list">
+            {
+              pastOnsite.map((record) => (
+                <li>
+                  <span class="badge">{copy.archived}</span>
+                  <a href={withBase('/programs/onsite/', locale)}>{record.locales[locale].title}</a>
+                </li>
+              ))
+            }
+          </ul>
+          <p><a class="btn" href={withBase('/programs/onsite/', locale)}>{copy.learnMore}</a></p>
+        </div>
+      </section>
+
+      <section
+        class="card program-category reveal reveal-delay-1"
+        aria-labelledby="online-category-title"
+        data-course-id={onlineCourse.id}
+        data-enrollment={onlineCourse.enrollment}
+      >
+        <div class="body">
+          <p class="eyebrow">{copy.onlineCategoryLabel}</p>
+          <h2 id="online-category-title">{copy.programsOnlineTitle}</h2>
+          <p>{copy.onlineBody}</p>
+          <p class="badge">{copy.registrationClosed}</p>
+          <h3>{copy.tentativeScheduleHeading}</h3>
+          <p class="note">{copy.proposedDatesNote}</p>
+          <ul>
+            {
+              programs.online.proposedDates.map((date) => (
+                <li>
+                  {formatEventLabel(
+                    {
+                      id: date,
+                      kind: 'online',
+                      status: 'tentative',
+                      startDate: date,
+                      endDate: date,
+                      month: Number(date.slice(5, 7)),
+                      yearCe: 2027,
+                      yearBe: 2570,
+                      showAsUpcoming: true,
+                    },
+                    locale,
+                  )}
+                  — {copy.tentative}
+                </li>
+              ))
+            }
+          </ul>
+          <h3>{copy.pastCoursesHeading}</h3>
+          <p class="note">{copy.programsPastNote}</p>
+          <ul class="program-archive-list">
+            {
+              pastOnline.map((record) => (
+                <li>
+                  <span class="badge">{copy.archived}</span>
+                  <a href={withBase('/programs/online/', locale)}>{record.locales[locale].title}</a>
+                </li>
+              ))
+            }
+          </ul>
+          <p><a class="btn" href={withBase('/programs/online/', locale)}>{copy.learnMore}</a></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="program-resource reveal" aria-labelledby="learning-resources-title">
+      <h2 id="learning-resources-title">{copy.learningResourcesHeading}</h2>
+      <p>{copy.ebookLearningResourceNote}</p>
+      <p>{copy.ebookBody}</p>
+      <p><a href={withBase('/programs/ebooks/', locale)}>{copy.programsEbookTitle}</a></p>
+    </section>
   </div>
 </InnerPage>

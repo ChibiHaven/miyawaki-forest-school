@@ -63,6 +63,8 @@ This preview is **not** ready for public publication. Items below need MFS confi
 ## Operations
 
 - [ ] Course registration remains closed. No application form is enabled.
+- [x] The homepage news section keeps the short symposium archive summary and a link to News. Detailed Facebook records stay on the relevant subpages.
+- [x] Courses and activities are grouped as Onsite Courses and Online Courses. E-books stay a separate learning resource.
 - [ ] Seed and seedling requests remain closed.
 - [ ] Privacy policy text has not been approved. The privacy page states that no personal data is collected.
 - [ ] Chinese and Japanese copy is draft and needs fluent review.

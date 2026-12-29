@@ -26,7 +26,9 @@ const pastOnline = getImportedRecord('online-introduction-miyawaki-2026-08-23');
   heading={copy.programsOnlineTitle}
 >
   <div class="prose" data-course-id={course.id} data-enrollment={course.enrollment}>
+    <p class="eyebrow">{copy.onlineCategoryLabel}</p>
     <p class="badge">{copy.registrationClosed}</p>
+    <h2>{copy.tentativeScheduleHeading}</h2>
     <p>{copy.proposedDatesNote}</p>
     <ul>
       {

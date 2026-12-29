@@ -6,8 +6,7 @@ import { galleryCopy } from '../../data/gallery-copy';
 import { upcomingEvents } from '../../data/events';
 import { impact } from '../../data/impact';
 import { archivedNews } from '../../data/news';
-import { getImportedRecord, homepageArchiveIds } from '../../data/imported-records';
-import ImportedRecord from '../../components/content/ImportedRecord.astro';
+import { getImportedRecord } from '../../data/imported-records';
 import { assetUrl, isLocale, locales, site, withBase, type Locale } from '../../data/site';
 import { t } from '../../i18n';
 import { formatEventLabel, formatIsoDate } from '../../lib/format';
@@ -31,7 +30,6 @@ const forestIcon = getAsset('icon-planting-forests');
 const peaceIcon = getAsset('icon-cultivating-peace');
 const channelVideo = getImportedRecord('sx-2026-forest-dhamma-peace-video');
 const channelText = channelVideo.locales[locale];
-const homepageArchive = homepageArchiveIds.map((id) => getImportedRecord(id));
 
 const dimensions = [
   { id: 'environmental', title: copy.dimEnvTitle, body: copy.dimEnvBody },
@@ -390,7 +388,9 @@ const dimensions = [
         <h2 id="news-title">{copy.newsTitle}</h2>
         <p class="lead">{copy.newsLead}</p>
       </div>
-      <p class="note">{copy.draftPreviewNote}</p>
+      <div class="empty-state reveal">
+        <p>{copy.newsEmpty}</p>
+      </div>
       {
         archivedNews.length > 0 && (
           <div class="news-list" style="margin-top: 1.5rem;">
@@ -400,9 +400,6 @@ const dimensions = [
               <h3>{copy.symposiumTitle}</h3>
               <p>{copy.symposiumBody}</p>
             </article>
-            {homepageArchive.map((record) => (
-              <ImportedRecord record={record} locale={locale} compact={true} />
-            ))}
           </div>
         )
       }
