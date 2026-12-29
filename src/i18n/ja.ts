@@ -47,7 +47,7 @@ export const ja: Messages = {
   privacyUnavailable: 'プライバシー方針は未公開です',
   privacyUnavailableBody:
     '承認済みのプライバシー文面はまだありません。本サイトは個人情報を収集せず、申込フォームも使いません。',
-  translationDraft: '日本語訳は草案です。公開前に母語話者の確認が必要です。',
+  translationDraft: '',
   heroEyebrow: 'ミヤワキ森林学校 · チェンライ',
   heroLead: 'ダンマを基盤にミヤワキ方式の森林再生を学び、森を植え、平和を育みます。',
   discoverMfs: '学校を知る',

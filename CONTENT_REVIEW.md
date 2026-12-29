@@ -67,7 +67,7 @@ This preview is **not** ready for public publication. Items below need MFS confi
 - [x] Courses and activities are grouped as Onsite Courses and Online Courses. E-books stay a separate learning resource.
 - [ ] Seed and seedling requests remain closed.
 - [ ] Privacy policy text has not been approved. The privacy page states that no personal data is collected.
-- [ ] Chinese and Japanese copy is draft and needs fluent review.
+- [ ] Chinese and Japanese copy is draft and needs fluent review. (No public site banner; this checklist item only.)
 - [ ] Thai and English editorial review of homepage copy.
 
 ## Design tokens

@@ -171,14 +171,6 @@ p {
   color: var(--color-muted);
 }
 
-.draft-banner {
-  background: #efe6c9;
-  color: var(--color-ink);
-  padding: var(--space-2) var(--space-4);
-  text-align: center;
-  font-size: var(--text-sm);
-}
-
 .site-header {
   position: sticky;
   top: 0;
@@ -517,7 +509,7 @@ p {
 }
 
 .page-hero {
-  padding: calc(var(--header-h) + var(--space-7)) 0 var(--space-7);
+  padding: var(--space-7) 0 var(--space-7);
 }
 
 .prose {
