@@ -10,7 +10,7 @@ import { getImportedRecord } from '../../data/imported-records';
 import { assetUrl, isLocale, locales, site, withBase, type Locale } from '../../data/site';
 import { t } from '../../i18n';
 import { formatEventLabel, formatIsoDate } from '../../lib/format';
-import { publicCourses } from '../../data/courses';
+import { getPublicCourse } from '../../data/courses';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -30,6 +30,10 @@ const forestIcon = getAsset('icon-planting-forests');
 const peaceIcon = getAsset('icon-cultivating-peace');
 const channelVideo = getImportedRecord('sx-2026-forest-dhamma-peace-video');
 const channelText = channelVideo.locales[locale];
+const onlineCourse = getPublicCourse('online');
+const onsiteCourse = getPublicCourse('onsite');
+const onlinePhoto = getAsset('course-online');
+const onsitePhoto = getAsset('course-onsite');
 
 const dimensions = [
   { id: 'environmental', title: copy.dimEnvTitle, body: copy.dimEnvBody },
@@ -195,15 +199,15 @@ const dimensions = [
         <p class="badge">{copy.registrationClosed}</p>
       </div>
       <div class="course-grid">
-        <article class="card course-card reveal" data-course-id={publicCourses[0].id} data-enrollment={publicCourses[0].enrollment}>
-          <div class="body">
-            <h3>{copy.onsiteTitle}</h3>
-            <p>{copy.onsiteBody}</p>
-            <p class="badge">{copy.tentative}</p>
-            <p><a href={withBase('/programs/onsite/', locale)}>{copy.learnMore}</a></p>
-          </div>
-        </article>
-        <article class="card course-card reveal reveal-delay-1" data-course-id={publicCourses[1].id} data-enrollment={publicCourses[1].enrollment}>
+        <article class="card course-card reveal" data-course-id={onlineCourse.id} data-enrollment={onlineCourse.enrollment}>
+          <img
+            class="course-photo course-photo-online"
+            src={onlinePhoto.srcWebp ?? onlinePhoto.src}
+            alt={copy.courseOnlineImageAlt}
+            width={onlinePhoto.width}
+            height={onlinePhoto.height}
+            loading="lazy"
+          />
           <div class="body">
             <h3>{copy.onlineTitle}</h3>
             <p>{copy.onlineBody}</p>
@@ -211,12 +215,20 @@ const dimensions = [
             <p><a href={withBase('/programs/online/', locale)}>{copy.learnMore}</a></p>
           </div>
         </article>
-        <article class="card course-card reveal reveal-delay-2" data-course-id={publicCourses[2].id} data-enrollment={publicCourses[2].enrollment}>
+        <article class="card course-card reveal reveal-delay-1" data-course-id={onsiteCourse.id} data-enrollment={onsiteCourse.enrollment}>
+          <img
+            class="course-photo course-photo-onsite"
+            src={onsitePhoto.srcWebp ?? onsitePhoto.src}
+            alt={copy.courseOnsiteImageAlt}
+            width={onsitePhoto.width}
+            height={onsitePhoto.height}
+            loading="lazy"
+          />
           <div class="body">
-            <h3>{copy.ebookTitle}</h3>
-            <p>{copy.ebookBody}</p>
-            <p class="badge">{copy.detailsAnnounced}</p>
-            <p><a href={withBase('/programs/ebooks/', locale)}>{copy.learnMore}</a></p>
+            <h3>{copy.onsiteTitle}</h3>
+            <p>{copy.onsiteBody}</p>
+            <p class="badge">{copy.tentative}</p>
+            <p><a href={withBase('/programs/onsite/', locale)}>{copy.learnMore}</a></p>
           </div>
         </article>
       </div>

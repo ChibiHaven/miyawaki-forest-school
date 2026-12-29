@@ -92,6 +92,10 @@ export const ja: Messages = {
   onsiteBody: 'サイトマップは仏暦2570年（2027年）2月、5月、8月、11月を挙げていますが、確定日はありません。',
   onlineTitle: 'オンライン講座',
   onlineBody: 'サイトマップは仏暦2570年の日曜日6回を挙げています。確定行事として示す前に確認が必要です。',
+  courseOnlineImageAlt:
+    '緑のミヤワキ森林学校の背景の前で、僧侶、子ども、大人が修了証を持っている',
+  courseOnsiteImageAlt:
+    '構内の小道で苗木を持つ僧侶と子どもたち。背後に樹木と木造の建物がある',
   ebookTitle: '電子書籍',
   ebookBody: '内部用の電子書籍はありますが、一般公開のダウンロードは承認されていません。',
   coursesLink: '講座と活動を見る',

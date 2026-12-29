@@ -66,11 +66,25 @@
   gap: var(--space-5);
 }
 
-.course-card img,
 .gallery-grid img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.course-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.course-photo-online {
+  object-position: center 52%;
+}
+
+.course-photo-onsite {
+  object-position: center 48%;
 }
 
 .pillar-card .pillar-icon {
@@ -330,10 +344,13 @@ html.js-motion .reveal-delay-3 {
 
 @media (min-width: 720px) {
   .pillars-grid,
-  .course-grid,
   .seed-grid,
   .metric-grid,
   .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -345,7 +362,6 @@ html.js-motion .reveal-delay-3 {
 
 @media (min-width: 1100px) {
   .pillars-grid,
-  .course-grid,
   .metric-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

@@ -100,6 +100,10 @@ export const en: Messages = {
   onlineTitle: 'Online courses',
   onlineBody:
     'The site map lists six Sunday dates in 2027 (B.E. 2570). These must be verified before they can be shown as confirmed events.',
+  courseOnlineImageAlt:
+    'A monk, children, and adults holding certificates in front of a green Miyawaki Forest School backdrop',
+  courseOnsiteImageAlt:
+    'A monk and children holding saplings on a campus path, with trees and wooden buildings behind them',
   ebookTitle: 'E-book',
   ebookBody:
     'An internal e-book exists, but public download has not been approved.',
