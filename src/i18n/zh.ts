@@ -90,6 +90,8 @@ export const zh: Messages = {
   onsiteBody: '网站地图列出佛历2570年（2027年）2月、5月、8月和11月，尚无确认日期。',
   onlineTitle: '线上课程',
   onlineBody: '网站地图列出佛历2570年六个星期日日期，展示为确定活动前必须核实。',
+  courseOnlineImageAlt: '一位僧人、儿童与成人在宫胁森林学校绿色背景前手持证书',
+  courseOnsiteImageAlt: '一位僧人与儿童在园区小路上手持树苗，身后有树木和木建筑',
   ebookTitle: '电子书',
   ebookBody: '内部电子书已存在，但尚未获准公开下载。',
   coursesLink: '查看课程与活动',

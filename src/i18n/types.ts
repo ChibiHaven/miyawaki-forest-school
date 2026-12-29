@@ -85,6 +85,8 @@ export type Messages = {
   onsiteBody: string;
   onlineTitle: string;
   onlineBody: string;
+  courseOnlineImageAlt: string;
+  courseOnsiteImageAlt: string;
   ebookTitle: string;
   ebookBody: string;
   coursesLink: string;

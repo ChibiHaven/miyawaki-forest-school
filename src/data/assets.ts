@@ -216,6 +216,32 @@ export const assets: MediaAsset[] = [
     intendedUse: ['gallery', 'about-campus'],
   },
   {
+    id: 'course-online',
+    src: '/media/photos/Online.webp',
+    srcWebp: '/media/photos/Online.webp',
+    width: 1600,
+    height: 1066,
+    source:
+      'User-supplied homepage photograph Online.jpg, converted to WebP. Identifiable people, including children. Publication approval pending.',
+    kind: 'photograph',
+    approval: 'pending',
+    containsIdentifiablePeople: true,
+    intendedUse: ['homepage-courses'],
+  },
+  {
+    id: 'course-onsite',
+    src: '/media/photos/Onsite.webp',
+    srcWebp: '/media/photos/Onsite.webp',
+    width: 1600,
+    height: 1000,
+    source:
+      'User-supplied homepage photograph Onsite.jpg, converted to WebP. Identifiable people, including children. Publication approval pending.',
+    kind: 'photograph',
+    approval: 'pending',
+    containsIdentifiablePeople: true,
+    intendedUse: ['homepage-courses'],
+  },
+  {
     id: 'placeholder-channel',
     src: '/media/placeholders/placeholder-channel.svg',
     width: 1200,
