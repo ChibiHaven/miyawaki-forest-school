@@ -371,7 +371,6 @@ const dimensions = [
       <div class="section-head reveal">
         <h2 id="upcoming-title">{copy.upcomingTitle}</h2>
         <p class="lead">{copy.upcomingLead}</p>
-        <p class="note">{copy.upcomingTentativeNote}</p>
       </div>
       {
         upcomingEvents.length === 0 ? (
@@ -383,7 +382,6 @@ const dimensions = [
                 <span class="badge">{copy.tentative}</span>
                 <h3>{event.kind === 'onsite' ? copy.eventOnsite : copy.eventOnline}</h3>
                 <p>{formatEventLabel(event, locale)}</p>
-                <p class="note">{copy.registrationClosed}</p>
               </article>
             ))}
           </div>
@@ -457,7 +455,6 @@ const dimensions = [
   <section class="section interest" id="interest" aria-labelledby="interest-title">
     <div class="wrap prose reveal">
       <h2 id="interest-title">{copy.interestTitle}</h2>
-      <p class="lead">{copy.notAcceptingApplications}</p>
       <p>{copy.interestBody}</p>
       <p>
         <a class="btn" href={withBase('/contact/', locale)}>{copy.contactUs}</a>

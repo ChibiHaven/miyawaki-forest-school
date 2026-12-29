@@ -174,9 +174,9 @@ export const ja: Messages = {
   photoPlantingGroupCaption: '開けた場所での植樹。学校ポスターより',
   interestTitle: '参加への関心',
   interestBody:
-    '現在申し込みは受け付けておらず、個人情報を集めるフォームもありません。Facebookの告知を確認するか、学校へお電話ください。',
+    '個人情報を集めるフォームはありません。Facebookの告知を確認するか、学校へお電話ください。',
   metaHomeTitle: 'ミヤワキ森林学校 | ホーム',
-  metaHomeDescription: 'チェンライのミヤワキ森林学校。森林再生、ダンマ、平和。申し込みは未開始です。',
+  metaHomeDescription: 'チェンライのミヤワキ森林学校。森林再生、ダンマ、平和。',
   metaAboutTitle: '当校について | ミヤワキ森林学校',
   metaAboutDescription: 'ミヤワキ森林学校の沿革、目的、創設者。',
   metaProgramsTitle: '講座と活動 | ミヤワキ森林学校',
