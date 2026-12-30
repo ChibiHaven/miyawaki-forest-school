@@ -1,0 +1,50 @@
+---
+import type { Locale } from '../../data/site';
+import { t } from '../../i18n';
+
+interface Props {
+  resource: { url: string; destinationVerified: boolean };
+  title: string;
+  locale: Locale;
+}
+
+const { resource, title, locale } = Astro.props;
+const copy = t(locale);
+let videoId: string | null = null;
+if (resource.destinationVerified) {
+  try {
+    const url = new URL(resource.url);
+    const host = url.hostname.toLowerCase();
+    if (url.protocol === 'https:') {
+      const candidate = host === 'youtu.be'
+        ? url.pathname.split('/')[1]
+        : ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(host)
+          ? (url.pathname === '/watch' ? url.searchParams.get('v') : /^\/(?:embed|shorts)\/([^/]+)$/.exec(url.pathname)?.[1])
+          : null;
+      if (candidate && /^[a-zA-Z0-9_-]{11}$/.test(candidate)) videoId = candidate;
+    }
+  } catch {
+    // An invalid URL is not embedded.
+  }
+}
+---
+
+{videoId ? (
+  <div class="video-resource">
+    <div class="video-embed">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+        title={title}
+        width="560"
+        height="315"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <p class="note video-fallback"><a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener noreferrer">{copy.openVerifiedVideo}</a></p>
+  </div>
+) : (
+  <p>{copy.ebookUnavailable}</p>
+)}

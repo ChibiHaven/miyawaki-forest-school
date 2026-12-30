@@ -25,12 +25,11 @@ const resources = recordsForSection('programs/ebooks');
 >
   <div class="prose" data-course-id={course.id} data-enrollment={course.enrollment}>
     <p class="eyebrow">{copy.learningResourcesHeading}</p>
-    <p>{copy.ebookLearningResourceNote}</p>
+
     <p>{copy.ebookBody}</p>
-    <p>{copy.ebookUnavailable}</p>
+
     <h2>{copy.resourcesHeading}</h2>
-    <p class="note">{copy.ebookAbstractsNote}</p>
-    <p class="note">{copy.draftPreviewNote}</p>
+
     <div class="imported-list">
       {resources.map((record) => (
         <ImportedRecord record={record} locale={locale} />

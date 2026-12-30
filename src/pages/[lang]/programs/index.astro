@@ -68,7 +68,7 @@ const pastOnline = recordsForSection('programs/online');
             }
           </ul>
           <h3>{copy.pastActivitiesHeading}</h3>
-          <p class="note">{copy.programsPastNote}</p>
+
           <ul class="program-archive-list">
             {
               pastOnsite.map((record) => (
@@ -120,7 +120,7 @@ const pastOnline = recordsForSection('programs/online');
             }
           </ul>
           <h3>{copy.pastCoursesHeading}</h3>
-          <p class="note">{copy.programsPastNote}</p>
+
           <ul class="program-archive-list">
             {
               pastOnline.map((record) => (
@@ -142,13 +142,13 @@ const pastOnline = recordsForSection('programs/online');
       aria-labelledby="instructors-title"
     >
       <h2 id="instructors-title">{copy.instructorsTitle}</h2>
-      <p>{copy.instructorsLead}</p>
+
       <p class="note">{copy.instructorsPlaceholder}</p>
     </section>
 
     <section class="program-resource reveal" aria-labelledby="learning-resources-title">
       <h2 id="learning-resources-title">{copy.learningResourcesHeading}</h2>
-      <p>{copy.ebookLearningResourceNote}</p>
+
       <p>{copy.ebookBody}</p>
       <p><a href={withBase('/programs/ebooks/', locale)}>{copy.programsEbookTitle}</a></p>
     </section>

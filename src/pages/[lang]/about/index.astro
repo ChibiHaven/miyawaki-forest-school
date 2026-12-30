@@ -5,7 +5,6 @@ import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { withBase } from '../../../data/site';
 import { getImportedRecord, recordsForSection } from '../../../data/imported-records';
-import { formatIsoDate } from '../../../lib/format';
 
 export function getStaticPaths() {
   return localePaths();
@@ -36,35 +35,14 @@ const aboutRecords = recordsForSection('about').filter(
       <li>{copy.objective2}</li>
       <li>{copy.objective3}</li>
     </ul>
-    <p class="note">{copy.foundingCorroboration}</p>
-    <p class="note">
-      {
-        founding.publishedOn && (
-          <>
-            {copy.postDateLabel}: {formatIsoDate(founding.publishedOn, locale)}
-          </>
-        )
-      }
-      {
-        founding.eventStart && (
-          <>
-            {founding.publishedOn ? ' · ' : ''}
-            {copy.eventDateLabel}: {formatIsoDate(founding.eventStart, locale)}
-          </>
-        )
-      }
-    </p>
-    <p class="note">
-      {copy.sourceLabel}:{' '}
-      <a href={founding.sources[0].url} rel="noopener noreferrer">{copy.sourceReferenceLabel}</a>
-    </p>
+
     <p><a href={withBase('/about/founder/', locale)}>{copy.founderPageTitle}</a></p>
 
     {
       aboutRecords.length > 0 && (
         <>
           <h2>{copy.learningSitesHeading}</h2>
-          <p class="note">{copy.draftPreviewNote}</p>
+
           <div class="imported-list">
             {aboutRecords.map((record) => (
               <ImportedRecord record={record} locale={locale} />
@@ -75,7 +53,7 @@ const aboutRecords = recordsForSection('about').filter(
     }
 
     <h2 id="timeline">{copy.timelineHeading}</h2>
-    <p class="note">{copy.draftPreviewNote}</p>
+
     <div class="imported-list">
       <ImportedRecord record={founding} locale={locale} />
       {timelineRecords.map((record) => (

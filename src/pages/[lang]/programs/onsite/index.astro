@@ -54,7 +54,7 @@ const pastOnsite = recordsForSection('programs/onsite');
       }
     </ul>
     <h2>{copy.pastActivitiesHeading}</h2>
-    <p class="note">{copy.draftPreviewNote}</p>
+
     <div class="imported-list">
       {pastOnsite.map((record) => (
         <ImportedRecord record={record} locale={locale} />

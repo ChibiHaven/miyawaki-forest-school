@@ -1,11 +1,11 @@
 ---
-import { assetUrl } from '../../data/site';
 import type { Locale } from '../../data/site';
 import {
   localizedRecord,
   type ImportedRecord,
 } from '../../data/imported-records';
 import { t } from '../../i18n';
+import VideoResource from './VideoResource.astro';
 import { formatIsoDate, formatIsoDateRange } from '../../lib/format';
 
 interface Props {
@@ -20,14 +20,7 @@ const copy = t(locale);
 const text = localizedRecord(record, locale);
 const Heading = headingLevel;
 const showEventDate = Boolean(record.eventStart);
-const showMissingEventDate =
-  !record.eventStart &&
-  record.eventStatus !== 'not_applicable' &&
-  record.category !== 'knowledge' &&
-  record.category !== 'ebook_resource' &&
-  record.category !== 'video_resource';
 const resource = record.resource;
-const resourceIsActive = Boolean(resource?.destinationVerified);
 ---
 
 <article class="imported-record news-item" id={record.id} data-record-id={record.id} data-event-status={record.eventStatus}>
@@ -47,39 +40,10 @@ const resourceIsActive = Boolean(resource?.destinationVerified);
       </p>
     )
   }
-  {showMissingEventDate && <p class="note">{copy.eventDateUnknown}</p>}
   {record.registrationStatus === 'closed' && <p class="badge">{copy.registrationClosed}</p>}
   <p>{text.summary}</p>
   {!compact && <p>{text.body}</p>}
-  {
-    record.mediaReferences.length > 0 && (
-      <figure class="imported-placeholder">
-        <img
-          src={assetUrl('/media/placeholders/placeholder-forest.svg')}
-          alt={copy.genericPlaceholder}
-          width="1200"
-          height="800"
-          loading="lazy"
-        />
-        <figcaption class="note">{copy.photoReferenceNote}</figcaption>
-      </figure>
-    )
-  }
-  {
-    resource && (
-      <p>
-        {resourceIsActive ? (
-          <a href={resource.url} rel="noopener noreferrer">
-            {copy.openVerifiedVideo}
-          </a>
-        ) : (
-          <span class="note">
-            {copy.unconfirmedResource}: {resource.url}
-          </span>
-        )}
-      </p>
-    )
-  }
+  {resource && <VideoResource resource={resource} title={text.title} locale={locale} />}
   <div class="source-list">
     <p class="note">{copy.sourceLabel}</p>
     <ul>
@@ -95,7 +59,6 @@ const resourceIsActive = Boolean(resource?.destinationVerified);
                 · {copy.postDateLabel}: {formatIsoDate(source.postedOn, locale)}
               </span>
             )}
-            {source.note && <span class="note"> · {source.note}</span>}
           </li>
         ))
       }

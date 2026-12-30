@@ -9,10 +9,9 @@ interface Props {
   description: string;
   canonicalPath: string;
   heading: string;
-  showPreparation?: boolean;
 }
 
-const { locale, title, description, canonicalPath, heading, showPreparation = true } = Astro.props;
+const { locale, title, description, canonicalPath, heading } = Astro.props;
 const copy = t(locale);
 ---
 
@@ -20,14 +19,6 @@ const copy = t(locale);
   <section class="page-hero wrap">
     <p class="eyebrow">{copy.brandName}</p>
     <h1>{heading}</h1>
-    {
-      showPreparation && (
-        <>
-          <p class="lead">{copy.pageInPreparation}</p>
-          <p class="prose">{copy.pageInPreparationBody}</p>
-        </>
-      )
-    }
     <slot />
     <p style="margin-top: 2rem;">
       <a class="btn" href={withBase('/', locale)}>{copy.backHome}</a>
