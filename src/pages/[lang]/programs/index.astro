@@ -1,4 +1,6 @@
 ---
+import ProtectedText from '../../../components/content/ProtectedText.astro';
+import { getAsset } from '../../../data/assets';
 import InnerPage from '../../../components/layout/InnerPage.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
@@ -16,6 +18,8 @@ const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
 const onsiteCourse = getPublicCourse('onsite');
 const onlineCourse = getPublicCourse('online');
+const onsitePhoto = getAsset('course-onsite');
+const onlinePhoto = getAsset('course-online');
 const pastOnsite = recordsForSection('programs/onsite');
 const pastOnline = recordsForSection('programs/online');
 ---
@@ -37,9 +41,9 @@ const pastOnline = recordsForSection('programs/online');
         data-course-id={onsiteCourse.id}
         data-enrollment={onsiteCourse.enrollment}
       >
+        <img class="program-card-photo" src={onsitePhoto.srcWebp ?? onsitePhoto.src} alt={copy.courseOnsiteImageAlt} width={onsitePhoto.width} height={onsitePhoto.height} loading="lazy" />
         <div class="body">
-          <p class="eyebrow">{copy.onsiteCategoryLabel}</p>
-          <h2 id="onsite-category-title">{copy.programsOnsiteTitle}</h2>
+          <h2 id="onsite-category-title"><ProtectedText text={copy.programsOnsiteTitle} /></h2>
           <p>{copy.onsiteBody}</p>
           <p class="badge">{copy.registrationClosed}</p>
           <h3>{copy.tentativeScheduleHeading}</h3>
@@ -89,9 +93,9 @@ const pastOnline = recordsForSection('programs/online');
         data-course-id={onlineCourse.id}
         data-enrollment={onlineCourse.enrollment}
       >
+        <img class="program-card-photo" src={onlinePhoto.srcWebp ?? onlinePhoto.src} alt={copy.courseOnlineImageAlt} width={onlinePhoto.width} height={onlinePhoto.height} loading="lazy" />
         <div class="body">
-          <p class="eyebrow">{copy.onlineCategoryLabel}</p>
-          <h2 id="online-category-title">{copy.programsOnlineTitle}</h2>
+          <h2 id="online-category-title"><ProtectedText text={copy.programsOnlineTitle} /></h2>
           <p>{copy.onlineBody}</p>
           <p class="badge">{copy.registrationClosed}</p>
           <h3>{copy.tentativeScheduleHeading}</h3>
@@ -141,7 +145,7 @@ const pastOnline = recordsForSection('programs/online');
       id="instructors"
       aria-labelledby="instructors-title"
     >
-      <h2 id="instructors-title">{copy.instructorsTitle}</h2>
+      <h2 id="instructors-title"><ProtectedText text={copy.instructorsTitle} /></h2>
 
       <p class="note">{copy.instructorsPlaceholder}</p>
     </section>
@@ -154,3 +158,13 @@ const pastOnline = recordsForSection('programs/online');
     </section>
   </div>
 </InnerPage>
+
+<style>
+  .program-category { display: flex; flex-direction: column; }
+  .program-card-photo { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+  .program-category .body { flex: 1; height: auto; align-content: start; }
+  .program-category .body > p:last-child { align-self: end; }
+  .program-category .body > p, .program-category .body > ul { margin-block: 0; }
+  .program-category .body > ul:not(.program-archive-list) { padding-inline-start: 1.3em; }
+  .program-category .body > h3 { margin-top: .5rem; }
+</style>

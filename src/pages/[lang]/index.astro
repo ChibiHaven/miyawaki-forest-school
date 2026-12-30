@@ -1,6 +1,7 @@
 ---
 import '../../styles/home.css';
 import '../../styles/news.css';
+import ProtectedText from '../../components/content/ProtectedText.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsCard from '../../components/news/NewsCard.astro';
 import VideoResource from '../../components/content/VideoResource.astro';
@@ -83,7 +84,7 @@ const dimensions = [
     <div class="wrap hero-content">
       <div class="hero-copy">
         <p class="eyebrow">{copy.heroEyebrow}</p>
-        <h1 id="hero-title">{copy.brandName}</h1>
+        <h1 id="hero-title"><ProtectedText text={copy.brandName} /></h1>
         <p class="motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
         {locale === 'th' && <p>{copy.mottoEn}</p>}
         <p class="lead">{copy.heroLead}</p>
@@ -102,13 +103,13 @@ const dimensions = [
   <section class="section" id="pillars" aria-labelledby="pillars-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="pillars-title">{copy.pillarsTitle}</h2>
+        <h2 id="pillars-title"><ProtectedText text={copy.pillarsTitle} /></h2>
       </div>
       <div class="pillars-grid">
         <article class="card pillar-card reveal">
           <img class="pillar-icon" src={assetUrl('/media/icons/planting-dhamma-256.png')} alt={copy.pillarDhammaIconAlt} width={dhammaIcon.width} height={dhammaIcon.height} />
           <div class="body">
-            <h3>{copy.pillarDhammaTitle}</h3>
+            <h3><ProtectedText text={copy.pillarDhammaTitle} /></h3>
             <p>{copy.pillarDhammaBody}</p>
             <a href={withBase('/about/', locale)}>{copy.learnMore}</a>
           </div>
@@ -116,7 +117,7 @@ const dimensions = [
         <article class="card pillar-card reveal reveal-delay-1">
           <img class="pillar-icon" src={assetUrl('/media/icons/planting-forests-256.png')} alt={copy.pillarForestIconAlt} width={forestIcon.width} height={forestIcon.height} />
           <div class="body">
-            <h3>{copy.pillarForestTitle}</h3>
+            <h3><ProtectedText text={copy.pillarForestTitle} /></h3>
             <p>{copy.pillarForestBody}</p>
             <a href={withBase('/programs/', locale)}>{copy.learnMore}</a>
           </div>
@@ -124,7 +125,7 @@ const dimensions = [
         <article class="card pillar-card reveal reveal-delay-2">
           <img class="pillar-icon" src={assetUrl('/media/icons/cultivating-peace-256.png')} alt={copy.pillarPeaceIconAlt} width={peaceIcon.width} height={peaceIcon.height} />
           <div class="body">
-            <h3>{copy.pillarPeaceTitle}</h3>
+            <h3><ProtectedText text={copy.pillarPeaceTitle} /></h3>
             <p>{copy.pillarPeaceBody}</p>
             <a href={withBase('/peace/', locale)}>{copy.learnMore}</a>
           </div>
@@ -136,7 +137,7 @@ const dimensions = [
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap about-split">
       <div class="reveal">
-        <h2 id="about-title">{copy.aboutTitle}</h2>
+        <h2 id="about-title"><ProtectedText text={copy.aboutTitle} /></h2>
         <p class="lead">{copy.aboutLead}</p>
         <p>{copy.aboutBody}</p>
         <dl class="fact-list">
@@ -164,7 +165,7 @@ const dimensions = [
   <section class="section metrics" id="impact" aria-labelledby="impact-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="impact-title">{copy.impactTitle}</h2>
+        <h2 id="impact-title"><ProtectedText text={copy.impactTitle} /></h2>
         <p class="lead">{copy.impactLead}</p>
       </div>
       <div class="metric-grid">
@@ -200,8 +201,12 @@ const dimensions = [
   <section class="section course-overview" id="courses" aria-labelledby="courses-title">
     <div class="wrap">
       <div class="section-head course-overview-heading reveal">
-        <h2 id="courses-title">{revision.coursesHeading}</h2>
-        <p class="lead">{copy.brandName} (MFS)</p>
+        <h2 id="courses-title">
+          {locale === 'th' ? (
+            <><span class="course-title-phrase">2 หลักสูตรการเรียนรู้</span>{' '}<span class="course-title-phrase">โรงเรียนสอนปลูกป่า<ProtectedText text="มิยาวากิ" /></span></>
+          ) : <ProtectedText text={revision.coursesHeading} />}
+        </h2>
+        <p class="course-school-name">{copy.brandName} (MFS)</p>
         <p class="course-motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
       </div>
       <div class="course-grid">
@@ -214,13 +219,13 @@ const dimensions = [
               <img src={photo.srcWebp ?? photo.src} alt={alt} width={photo.width} height={photo.height} loading="lazy" />
               <div class="course-card-intro">
                 <span class="course-number">{index + 1}</span>
-                <h3>{revision[kind].title}</h3>
+                <h3><ProtectedText text={revision[kind].title} /></h3>
                 <span class="course-mode">{kind.toUpperCase()}</span>
               </div>
             </div>
             <div class="body">
               <p class="course-description">{revision[kind].description}</p>
-              <h3 class="course-schedule-heading">{revision.scheduleHeading}</h3>
+              <h3 class="course-schedule-heading"><ProtectedText text={revision.scheduleHeading} /></h3>
               <ul class="course-dates">
                 {upcomingEvents.filter((event) => event.kind === kind && event.yearCe === 2027).map((event) => (
                   <li>{formatEventLabel(event, locale)}</li>
@@ -232,11 +237,11 @@ const dimensions = [
                 <p class="note">{copy.registrationClosed} · {revision.registrationNote}</p>
               </div>
               <div class="course-benefits">
-                <h3>{revision.rolesHeading}</h3>
+                <h3><ProtectedText text={revision.rolesHeading} /></h3>
                 <ul>{revision[kind].roles.map((item) => <li>{item}</li>)}</ul>
               </div>
               <div class="course-benefits">
-                <h3>{revision.outcomesHeading}</h3>
+                <h3><ProtectedText text={revision.outcomesHeading} /></h3>
                 <ul>{revision[kind].outcomes.map((item) => <li>{item}</li>)}</ul>
               </div>
               <p><a href={withBase(course.publicPath, locale)}>{copy.learnMore}</a></p>
@@ -251,7 +256,7 @@ const dimensions = [
   <section class="section peace-feature" id="peace" aria-labelledby="peace-title">
     <div class="wrap peace-feature-content">
       <img class="peace-tree" src={assetUrl('/media/brand/mfs-logo-tree-256.png')} alt="" width="112" height="112" loading="lazy" />
-      <h2 id="peace-title">{revision.peaceHeading}</h2>
+      <h2 id="peace-title"><ProtectedText text={revision.peaceHeading} /></h2>
       {locale === 'th' && <p class="peace-subtitle" lang="en">PLANTING FORESTS IS PLANTING PEACE IN SIX DIMENSIONS</p>}
       <p class="peace-intro">{revision.peaceIntro}</p>
       <nav class="peace-dimension-links" aria-label={copy.peaceTabsLabel}>
@@ -270,24 +275,24 @@ const dimensions = [
   <section class="section" id="seed-bank" aria-labelledby="seed-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="seed-title">{copy.seedTitle}</h2>
+        <h2 id="seed-title"><ProtectedText text={copy.seedTitle} /></h2>
         <p class="lead">{copy.seedLead}</p>
       </div>
       <figure class="seed-banner reveal">
         <img src={seedPhoto} alt={revision.seedImageAlt} width="1672" height="941" loading="lazy" />
       </figure>
-      <p style="margin-top: 1.5rem;"><a class="btn" href={withBase('/seed-bank/', locale)}>{copy.seedLink}</a></p>
+      <p class="section-action"><a class="btn" href={withBase('/seed-bank/', locale)}>{copy.seedLink}</a></p>
     </div>
   </section>
 
   <section class="section" id="channel" aria-labelledby="channel-title">
     <div class="wrap">
       <div class="channel-panel reveal">
-        <h2 id="channel-title">{copy.channelTitle}</h2>
+        <h2 id="channel-title"><ProtectedText text={copy.channelTitle} /></h2>
         <p class="lead">{copy.channelBody}</p>
         <div class="channel-media-grid channel-media-single">
           <article class="channel-media-item">
-            <h3>{channelText.title}</h3>
+            <h3><ProtectedText text={channelText.title} /></h3>
             {channelVideo.resource && <VideoResource resource={channelVideo.resource} title={channelText.title} locale={locale} />}
             <p>{channelText.summary}</p>
             {channelVideo.publishedOn && <p class="note">{copy.postDateLabel}: {formatIsoDate(channelVideo.publishedOn, locale)}</p>}
@@ -301,7 +306,7 @@ const dimensions = [
   <section class="section" id="news" aria-labelledby="news-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="news-title">{copy.newsTitle}</h2>
+        <h2 id="news-title"><ProtectedText text={copy.newsTitle} /></h2>
         <p class="lead">{copy.newsLead}</p>
       </div>
       <div class="news-grid news-grid-home">
@@ -318,7 +323,7 @@ const dimensions = [
   <section class="section" id="gallery" aria-labelledby="gallery-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="gallery-title">{copy.galleryTitle}</h2>
+        <h2 id="gallery-title"><ProtectedText text={copy.galleryTitle} /></h2>
         <p class="lead">{copy.galleryLead}</p>
 
       </div>
@@ -348,7 +353,7 @@ const dimensions = [
           })
         }
       </div>
-      <p style="margin-top: 1.5rem;"><a class="btn btn-secondary" href={withBase('/gallery/', locale)}>{copy.galleryLink}</a></p>
+      <p class="section-action"><a class="btn btn-secondary" href={withBase('/gallery/', locale)}>{copy.galleryLink}</a></p>
     </div>
   </section>
 

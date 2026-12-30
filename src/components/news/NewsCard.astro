@@ -1,4 +1,5 @@
 ---
+import ProtectedText from '../content/ProtectedText.astro';
 import type { Locale } from '../../data/site';
 import { withBase } from '../../data/site';
 import {
@@ -53,7 +54,7 @@ const displayDate = newsDisplayDate(article);
       )
     }
     <h3>
-      <a href={href}>{text.title}</a>
+      <a href={href}><ProtectedText text={text.title} /></a>
     </h3>
     <p class="news-card-summary">{text.summary}</p>
     <p class="news-card-more">

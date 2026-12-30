@@ -20,6 +20,7 @@ const meta = localeMeta[locale];
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'http://localhost:4321';
 const deployedPath = withDeployBase(canonicalPath);
 const pageUrl = `${siteUrl}${deployedPath}`;
+const backToTop = { th: 'กลับด้านบน', en: 'Back to top', zh: '返回顶部', ja: 'ページ上部へ' }[locale];
 const fontBase = assetUrl('/media/fonts');
 ---
 
@@ -68,6 +69,9 @@ const fontBase = assetUrl('/media/fonts');
       <slot />
     </main>
     <Footer locale={locale} currentPath={deployedPath} />
+    <button class="back-to-top" type="button" data-back-to-top aria-label={backToTop} title={backToTop} hidden>
+      <span aria-hidden="true">↑</span>
+    </button>
     <script>
       import '../scripts/site.ts';
     </script>

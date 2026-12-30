@@ -1,5 +1,6 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
+import ProtectedText from '../../../components/content/ProtectedText.astro';
 import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
@@ -20,6 +21,7 @@ const photoAlt = {
   zh: ['僧侣与学员站在竹林中的苗圃旁', '学员们在森林园地合影', '僧侣与学员手持宫胁森林学校的证书合影'],
   ja: ['竹林の苗木のそばに立つ僧侶と受講者', '森林の中で集合写真を撮る受講者', 'ミヤワキ森林学校の修了証を手にした受講者と僧侶'],
 }[locale];
+const navigationLabel = { th: 'เนื้อหาในหน้านี้', en: 'On this page', zh: '本页内容', ja: 'このページの内容' }[locale];
 const founding = getImportedRecord('mfs-foundation-2026');
 const timelineRecords = recordsForSection('timeline').filter((record) => record.id !== 'mfs-foundation-2026');
 const aboutRecords = recordsForSection('about').filter(
@@ -34,67 +36,155 @@ const aboutRecords = recordsForSection('about').filter(
   canonicalPath={`/${locale}/about/`}
   heading={story.heading}
 >
-  <div class="prose">
-    <figure class="story-photo story-photo-intro">
-      <img src={assetUrl('/media/photos/about-forest-school.jpg')} alt={photoAlt[0]} width="2048" height="1149" fetchpriority="high" />
-    </figure>
-    <p class="lead">{story.founded}</p>
-    <p class="school-motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
-    {story.intro.map((paragraph) => <p>{paragraph}</p>)}
-    <h2>{copy.aboutObjectivesTitle}</h2>
-    <ol>{story.objectives.map((objective) => <li>{objective}</li>)}</ol>
-    <figure class="story-photo">
-      <img src={assetUrl('/media/photos/about-forest-learners.jpg')} alt={photoAlt[1]} width="2048" height="1280" loading="lazy" />
-    </figure>
-    <h2>{story.mottoHeading}</h2>
-    {story.motto.map((paragraph) => <p>{paragraph}</p>)}
-    <h2>{story.peaceHeading}</h2>
-    {story.peace.map((paragraph) => <p>{paragraph}</p>)}
-    <figure class="story-photo">
+  <article class="school-story">
+    <section class="story-split story-opening">
+      <figure class="story-photo">
+        <img src={assetUrl('/media/photos/about-forest-school.jpg')} alt={photoAlt[0]} width="2048" height="1149" fetchpriority="high" />
+      </figure>
+      <div class="story-text">
+        <p class="lead">{story.founded}</p>
+        <p class="school-motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
+        {story.intro.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <nav class="story-nav" aria-label={navigationLabel}>
+      <a href="#objectives"><ProtectedText text={copy.aboutObjectivesTitle} /></a>
+      <a href="#motto"><ProtectedText text={story.mottoHeading} /></a>
+      <a href="#philosophy"><ProtectedText text={story.peaceHeading} /></a>
+      {aboutRecords.length > 0 && <a href="#learning-sites"><ProtectedText text={copy.learningSitesHeading} /></a>}
+      <a href="#timeline"><ProtectedText text={copy.timelineHeading} /></a>
+    </nav>
+
+    <section id="objectives" class="story-objectives">
+      <h2><ProtectedText text={copy.aboutObjectivesTitle} /></h2>
+      <ol class="story-objectives-list" role="list">
+        {story.objectives.map((objective) => <li class="reveal">{objective}</li>)}
+      </ol>
+    </section>
+
+    <section id="motto" class="story-split story-motto-section">
+      <figure class="story-photo reveal">
+        <img src={assetUrl('/media/photos/about-forest-learners.jpg')} alt={photoAlt[1]} width="2048" height="1280" loading="lazy" />
+      </figure>
+      <div class="story-text">
+        <h2><ProtectedText text={story.mottoHeading} /></h2>
+        {story.motto.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <section id="philosophy" class="story-reading prose">
+      <h2><ProtectedText text={story.peaceHeading} /></h2>
+      {story.peace.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+
+    <figure class="story-photo story-photo-wide reveal">
       <img src={assetUrl('/media/photos/about-school-graduates.jpg')} alt={photoAlt[2]} width="2048" height="1365" loading="lazy" />
     </figure>
-    {story.dimensions.map((dimension) => (
-      <section>
-        <h3>{dimension.title}</h3>
-        {dimension.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      </section>
-    ))}
-    {story.closing.map((paragraph) => <p>{paragraph}</p>)}
-    <p><a href={withBase('/peace/', locale)}>{copy.peaceLink}</a></p>
 
-    <p><a href={withBase('/about/founder/', locale)}>{copy.founderPageTitle}</a></p>
-
-    {
-      aboutRecords.length > 0 && (
-        <>
-          <h2>{copy.learningSitesHeading}</h2>
-
-          <div class="imported-list">
-            {aboutRecords.map((record) => (
-              <ImportedRecord record={record} locale={locale} />
-            ))}
-          </div>
-        </>
-      )
-    }
-
-    <h2 id="timeline">{copy.timelineHeading}</h2>
-
-    <div class="imported-list">
-      <ImportedRecord record={founding} locale={locale} />
-      {timelineRecords.map((record) => (
-        <ImportedRecord record={record} locale={locale} />
+    <section class="story-reading prose story-dimensions">
+      {story.dimensions.map((dimension) => (
+        <section class="story-dimension">
+          <h3><ProtectedText text={dimension.title} /></h3>
+          {dimension.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
       ))}
-    </div>
-  </div>
+      {story.closing.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="story-actions">
+        <a class="btn" href={withBase('/peace/', locale)}>{copy.peaceLink}</a>
+        <a class="btn btn-secondary" href={withBase('/about/founder/', locale)}>{copy.founderPageTitle}</a>
+      </div>
+    </section>
+
+    {aboutRecords.length > 0 && (
+      <section id="learning-sites" class="story-reading story-records prose">
+        <h2><ProtectedText text={copy.learningSitesHeading} /></h2>
+        <div class="imported-list">
+          {aboutRecords.map((record) => <ImportedRecord record={record} locale={locale} />)}
+        </div>
+      </section>
+    )}
+
+    <section class="story-reading story-records prose" id="timeline">
+      <h2><ProtectedText text={copy.timelineHeading} /></h2>
+      <div class="imported-list">
+        <ImportedRecord record={founding} locale={locale} />
+        {timelineRecords.map((record) => <ImportedRecord record={record} locale={locale} />)}
+      </div>
+    </section>
+  </article>
 </InnerPage>
 
 <style>
-  .story-photo { margin: 2rem 0; }
-  .story-photo-intro { margin-top: 1.25rem; }
+  .school-story {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    min-width: 0;
+  }
+  .story-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  .story-text { min-width: 0; }
+  .story-text > :first-child { margin-top: 0; }
+  .story-text > :last-child { margin-bottom: 0; }
+  .story-photo { margin: 0; }
   .story-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
-  .school-motto { color: var(--color-canopy); font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 700; }
-  .prose h2 { margin-top: 2.5rem; }
-  .prose h3 { margin-top: 1.8rem; }
-  .prose li + li { margin-top: .65rem; }
+  .story-photo-wide { width: 100%; max-width: 55rem; margin-inline: auto; }
+  .school-motto { color: var(--color-canopy); font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 700; line-height: 1.5; }
+  .story-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .65rem;
+    margin-block: -1rem;
+    padding: 1rem 0;
+    border-block: 1px solid var(--color-line);
+  }
+  .story-nav a {
+    color: var(--color-canopy);
+    text-decoration: none;
+    border-radius: 999px;
+    background: var(--color-sage);
+    padding: .65rem 1rem;
+    max-width: 100%;
+    line-height: 1.5;
+  }
+  .story-nav a:hover, .story-nav a:focus-visible { background: var(--color-sage-strong); }
+  .story-objectives > h2 { text-align: center; margin-top: 0; }
+  .story-objectives-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    list-style: none;
+  }
+  .story-objectives-list li {
+    margin: 0;
+    background: var(--color-sage);
+    border: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-leaf);
+    border-radius: var(--radius-md);
+    padding: clamp(1.15rem, 2vw, 1.65rem);
+  }
+  .story-reading { width: 100%; max-width: var(--measure); margin-inline: auto; }
+  .story-reading > h2 { margin-top: 0; text-align: center; }
+  .story-records { max-width: 52rem; }
+  .story-dimension {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.4rem;
+    margin-bottom: 2rem;
+  }
+  .story-dimension > h3 { color: var(--color-canopy); margin-top: 0; }
+  .story-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+  @media (min-width: 900px) {
+    .story-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-motto-section { grid-template-areas: "copy photo"; }
+    .story-motto-section .story-photo { grid-area: photo; }
+    .story-motto-section .story-text { grid-area: copy; }
+    .story-objectives-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
 </style>

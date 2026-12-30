@@ -7,7 +7,7 @@
   display: grid;
   align-items: stretch;
   color: var(--color-white);
-  background: #084d32;
+  background: var(--color-canopy);
   overflow: hidden;
 }
 
@@ -39,7 +39,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 1.25rem;
-  padding: calc(var(--header-h) + 3.5rem) 0 1.5rem;
+  padding: calc(var(--header-offset, var(--header-h)) + 2.75rem) 0 1.5rem;
   min-width: 0;
 }
 .hero-copy { padding-block: 1rem 2rem; max-width: 42rem; }
@@ -84,7 +84,7 @@
 .hero-motion-control:hover, .hero-full-video:hover { color: white; background: rgba(0, 30, 15, .85); }
 .hero-controls :focus-visible { outline-color: white; }
 @media (min-width: 720px) {
-  .hero-content { padding-top: calc(var(--header-h) + 4rem); }
+  .hero-content { padding-top: calc(var(--header-offset, var(--header-h)) + 2.75rem); }
   .hero-copy { margin-top: auto; margin-bottom: auto; }
 }
 @media (max-width: 719px) {
@@ -337,27 +337,6 @@
   background: var(--color-white);
 }
 
-html.js-motion .reveal {
-  opacity: 0;
-  transform: translateY(1.1rem);
-  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
-}
-
-html.js-motion .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-html.js-motion .reveal-delay-1 {
-  transition-delay: 80ms;
-}
-html.js-motion .reveal-delay-2 {
-  transition-delay: 160ms;
-}
-html.js-motion .reveal-delay-3 {
-  transition-delay: 240ms;
-}
-
 @media (min-width: 720px) {
   .pillars-grid,
   .seed-grid,
@@ -415,35 +394,35 @@ html.js-motion .reveal-delay-3 {
   }
 }
 
-.course-overview { background: #f2f7ec; }
+.course-overview { background: var(--color-sage); }
 .course-overview-heading { margin-inline: auto; text-align: center; max-width: none; }
 .course-motto, .course-schedule-heading, .course-mode {
-  display: inline-block; background: #087c36; color: white; border-radius: 999px; padding: .4rem 1.25rem; font-weight: 700;
+  display: inline-block; background: var(--color-brand); color: white; border-radius: 999px; padding: .4rem 1.25rem; font-weight: 700;
 }
-.revised-course { border: 2px solid #087c36; border-radius: 1.5rem; overflow: hidden; background: white; }
+.revised-course { border: 1px solid var(--color-line); border-radius: 1.5rem; overflow: hidden; background: white; }
 .course-card-top { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: .75rem; }
 .course-card-top img { height: 100%; min-height: 9rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0 0 45% 0; }
 .course-card-intro { padding: 1rem .85rem 1rem 0; text-align: center; }
 .course-card-intro h3 { margin: .5rem 0; font-size: clamp(1rem, 1.8vw, 1.5rem); }
-.course-number { display: inline-grid; place-items: center; background: #087c36; color: white; border-radius: 50%; width: 2rem; height: 2rem; font-weight: 700; }
+.course-number { display: inline-grid; place-items: center; background: var(--color-brand); color: white; border-radius: 50%; width: 2rem; height: 2rem; font-weight: 700; }
 .course-mode { font-size: .9rem; letter-spacing: .04em; padding: .3rem .7rem; }
 .course-description { text-align: center; font-weight: 700; }
 .course-schedule-heading { display: block; text-align: center; font-size: 1.15rem; }
 .course-dates { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .4rem; }
-.course-dates li { border-radius: 999px; padding: .35rem .6rem; background: #e0f3d9; color: #124b24; text-align: center; font-weight: 700; }
+.course-dates li { border-radius: 999px; padding: .35rem .6rem; background: var(--color-sage-strong); color: var(--color-canopy); text-align: center; font-weight: 700; }
 .course-enrollment { text-align: center; margin-block: 1rem; }
 .course-benefits { border-top: 1px solid var(--color-line); padding-top: 1.25rem; margin-top: 1.25rem; }
 .course-benefits ul { padding-inline-start: 1.25rem; }
 .course-benefits li + li { margin-top: .5rem; }
 .course-all-link { text-align: center; margin-top: 1.5rem; }
-.peace-feature { color: white; background: #07862e; }
+.peace-feature { color: white; background: #176540; }
 .peace-feature-content { text-align: center; max-width: 68rem; }
 .peace-feature h2 { color: white; margin-block: .5rem; }
 .peace-tree { margin-inline: auto; width: 6.5rem; height: auto; }
 .peace-subtitle { font-size: .9rem; font-weight: 700; margin-top: .5rem; }
 .peace-intro { max-width: 60rem; margin: 1.5rem auto; text-align: start; }
 .peace-dimension-links { display: grid; gap: .6rem; max-width: 48rem; margin: 2rem auto; }
-.peace-dimension-links a { display: flex; align-items: center; justify-content: center; padding: .7rem .65rem; min-height: var(--touch); background: #e3f1d0; color: #164c29; font-weight: 700; text-decoration: none; }
+.peace-dimension-links a { display: flex; align-items: center; justify-content: center; padding: .7rem .65rem; min-height: var(--touch); background: var(--color-sage-strong); color: var(--color-canopy); font-weight: 700; text-decoration: none; }
 .peace-dimension-links a:hover { background: white; }
 .peace-dimension-links span { margin-inline-end: .35rem; }
 .peace-quote { margin: 2rem auto; font-weight: 700; max-width: 38rem; padding: 0 1rem; }
@@ -456,4 +435,130 @@ html.js-motion .reveal-delay-3 {
 @media (min-width: 920px) {
   .channel-media-grid.channel-media-single { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
   .channel-media-single h3 { min-height: 0; }
+}
+
+
+/* Cohesive homepage finish: forest tones, a calm rhythm, and meaningful hover. */
+#pillars .section-head, #courses .section-head, #impact .section-head,
+#peace .section-head, #seed-bank .section-head, #news .section-head, #gallery .section-head {
+  max-width: min(100%, 66rem);
+  margin-inline: auto;
+  text-align: center;
+}
+#pillars .section-head h2, #courses .section-head h2, #impact .section-head h2,
+#seed-bank .section-head h2, #news .section-head h2, #gallery .section-head h2 {
+  margin-inline: auto;
+}
+#courses .course-overview-heading { max-width: min(100%, 70rem); }
+#courses .course-title-phrase { display: inline-block; max-width: 100%; text-wrap: balance; }
+#courses .course-school-name { font-size: var(--text-md); color: var(--color-muted); margin-bottom: .7rem; }
+#courses .course-motto { margin-bottom: 0; }
+#pillars .pillar-card { text-align: center; display: flex; flex-direction: column; }
+#pillars .pillar-card .body { display: flex; flex-direction: column; flex: 1; gap: .6rem; }
+#pillars .pillar-card .body p { margin: 0; }
+#pillars .pillar-card .body a { margin-top: auto; font-weight: 700; }
+#pillars .pillar-icon { width: min(100%, 8.8rem); }
+#about { background: var(--color-paper); }
+#about .about-photo { margin: 0; min-width: 0; }
+#about .about-photo figcaption { margin-top: .65rem; }
+#about .fact-list div { background: var(--color-sage); border: 1px solid var(--color-line); }
+#impact .metric-grid { gap: 1rem; }
+#impact .metric {
+  text-align: center;
+  padding: clamp(1.4rem, 3vw, 2.3rem);
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.075);
+}
+#impact .metric strong { font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+#impact .metric p { margin: .65rem 0 0; }
+#impact .metric-grid + .note { max-width: 65rem; margin: 1.5rem auto .65rem; text-align: start; }
+#impact .metric-grid ~ .note:last-child { max-width: 65rem; margin-inline: auto; }
+#courses .course-grid { grid-template-columns: minmax(0,1fr); }
+#courses .course-card-top { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+#courses .course-card-top img { border-radius: 0 0 1.5rem 0; }
+#courses .course-card-intro { min-width: 0; }
+#courses .course-card .body { padding: clamp(1.1rem, 2.5vw, 1.8rem); }
+#courses .course-card { padding-bottom: 0; border-top: 3px solid var(--color-brand); }
+#courses .course-enrollment .note { margin-top: .7rem; }
+#courses .course-description { line-height: 1.6; }
+#courses .course-dates li { border-radius: .7rem; font-weight: 400; border: 1px solid rgba(8,77,50,.07); }
+#courses .course-benefits h3 { font-size: var(--text-lg); }
+#courses .course-benefits ul { margin-bottom: 0; }
+#courses .course-card .body > p:last-child { margin-top: 1.4rem; margin-bottom: 0; }
+#peace.peace-feature { background: linear-gradient(135deg, #176540, #0b4f34); }
+#peace .peace-intro { max-width: 48rem; line-height: 1.8; }
+#peace .peace-dimension-links a { border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,.2); text-align: center; min-width: 0; }
+#peace .peace-dimension-links a span { flex-shrink: 0; }
+#peace .peace-quote { border-top: 1px solid rgba(255,255,255,.25); padding-top: 1.5rem; }
+#seed-bank .seed-banner { max-width: 62rem; margin-inline: auto; }
+#seed-bank .seed-banner img { box-shadow: var(--shadow-soft); }
+.section-action { text-align: center; margin: 1.5rem 0 0; }
+#channel { background: var(--color-sage); }
+#channel .channel-panel { border: 1px solid var(--color-line); background: var(--color-paper); padding: clamp(1.25rem, 4vw, 3rem); }
+#channel .channel-panel > h2, #channel .channel-panel > .lead, #channel .channel-panel > p:last-child { text-align: center; }
+#channel .channel-panel > .lead { max-width: var(--measure); margin-inline: auto; }
+#channel .channel-media-single {
+  grid-template-columns: minmax(0,1fr);
+  width: 100%;
+  max-width: 54rem;
+  margin-inline: auto;
+}
+#channel .channel-media-item h3 { min-height: 0; text-align: center; margin-block: .8rem 1rem; }
+#channel .video-resource .video-fallback { text-align: center; }
+#news .news-home-actions { text-align: center; }
+#gallery { background: var(--color-paper); }
+#gallery .gallery-grid button { position: relative; box-shadow: var(--shadow-soft); }
+#gallery .gallery-grid button::after {
+  content: "↗";
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  background: rgba(8,77,50,.85);
+  color: white;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+@media (min-width: 720px) {
+  #impact .metric-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #pillars .pillars-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 900px) {
+  #courses .course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
+  #courses .course-description { min-height: 3.2em; }
+  #courses .course-dates { min-height: 15.7rem; align-content: start; }
+}
+@media (max-width: 899px) {
+  #courses .course-card-top { grid-template-columns: minmax(0,1fr); }
+  #courses .course-card-top img { aspect-ratio: 16 / 9; height: auto; min-height: 0; border-radius: 0; }
+  #courses .course-card-intro { padding: 1rem 1rem .25rem; }
+}
+@media (max-width: 719px) {
+  .hero-content { padding-top: calc(var(--header-offset, var(--header-h)) + 2rem); }
+  .hero-actions { gap: .6rem; }
+  .hero-actions .btn { padding-inline: .95rem; }
+  #pillars .pillar-card .body, #pillars .pillar-card .body p { gap: .5rem; }
+  #impact .metric-grid { gap: .75rem; }
+  #channel .channel-media-item h3 { font-size: var(--text-md); }
+  .lightbox { padding: .7rem; }
+  .lightbox-bar { flex-wrap: wrap; gap: .5rem; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .hero-content { padding-top: calc(var(--header-offset, var(--header-h)) + 1rem); gap: .5rem; padding-bottom: 1rem; }
+  .hero-copy { padding-block: .4rem .7rem; }
+  .hero h1 { font-size: clamp(2.8rem, 4.6vw, 3.7rem); line-height: 1.12; }
+  .hero .motto { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+  .hero-copy p { margin-bottom: .55rem; }
+  .hero-copy .lead { font-size: var(--text-md); }
+  .hero-actions { margin-top: .9rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pillars .pillar-card, #courses .revised-course { transition: opacity var(--dur-slow), transform var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease); }
+  #pillars .pillar-card.is-visible:hover, #courses .revised-course.is-visible:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(8,77,50,.12); }
+  #peace .peace-dimension-links a { transition: background-color var(--dur-fast), transform var(--dur-fast); }
+  #peace .peace-dimension-links a:hover { transform: translateY(-2px); }
 }

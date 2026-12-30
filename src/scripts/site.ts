@@ -56,10 +56,40 @@ window.addEventListener('scroll', syncHeader, { passive: true });
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const menu = document.querySelector<HTMLElement>('[data-menu]');
 const menuLabel = document.querySelector<HTMLElement>('[data-menu-label]');
+
+// Keep anchor links and the immersive home banner clear of the actual header,
+// including translated navigation labels and browser text zoom.
+function syncHeaderOffset() {
+  if (header && toggle?.getAttribute('aria-expanded') !== 'true') {
+    document.documentElement.style.setProperty('--header-offset', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+  }
+}
+syncHeaderOffset();
+window.addEventListener('resize', syncHeaderOffset, { passive: true });
+if (header && 'ResizeObserver' in window) {
+  const headerObserver = new ResizeObserver(syncHeaderOffset);
+  headerObserver.observe(header);
+}
+
+const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+if (backToTop) {
+  const syncBackToTop = () => {
+    const show = window.scrollY > Math.max(360, window.innerHeight * 0.75);
+    if (!show && document.activeElement === backToTop) {
+      header?.querySelector<HTMLAnchorElement>('.brand')?.focus({ preventScroll: true });
+    }
+    backToTop.hidden = !show;
+  };
+  syncBackToTop();
+  window.addEventListener('scroll', syncBackToTop, { passive: true });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+}
+
 toggle?.addEventListener('click', () => {
   const open = toggle.getAttribute('aria-expanded') === 'true';
   toggle.setAttribute('aria-expanded', String(!open));
   menu?.classList.toggle('is-open', !open);
+  if (open) requestAnimationFrame(syncHeaderOffset);
   if (open) {
     document.querySelectorAll<HTMLElement>('[data-nav-dropdown]').forEach((root) => {
       root.classList.remove('is-open');
@@ -255,7 +285,7 @@ window.addEventListener('hashchange', () => {
   syncLocaleSwitchHash();
 });
 
-if (!reduceMotion && !saveData) {
+if (!reduceMotion && !saveData && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js-motion');
   const reveals = document.querySelectorAll<HTMLElement>('.reveal');
   const observer = new IntersectionObserver(
@@ -267,7 +297,7 @@ if (!reduceMotion && !saveData) {
         }
       }
     },
-    { threshold: 0.16, rootMargin: '0px 0px -8% 0px' },
+    { threshold: 0, rootMargin: '0px 0px -4% 0px' },
   );
   reveals.forEach((el) => observer.observe(el));
 

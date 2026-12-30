@@ -1,0 +1,12 @@
+---
+/** Keep names and short Thai terms together without making entire headings
+ * non-wrapping. The surrounding text still wraps naturally on narrow screens. */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const protectedWords = /^(?:มิยาวากิ|ไร่เชิญตะวัน|ว\.วชิรเมธี|สันติภาพ|กล้าไม้)$/;
+const parts = text.split(/(มิยาวากิ|ไร่เชิญตะวัน|ว\.วชิรเมธี|สันติภาพ|กล้าไม้)/g);
+---
+{parts.map((part) => protectedWords.test(part) ? <span class="keep-word">{part}</span> : part)}

@@ -3,16 +3,19 @@
    rather than inventing a second visual system. */
 :root {
   --color-canopy: #084d32;
-  --color-brand: #078a36;
+  --color-brand: #176f43;
   --color-leaf: #92b85a;
-  --color-ivory: #f5f2e8;
+  --color-ivory: #f7f6ef;
+  --color-paper: #fffefa;
+  --color-sage: #edf3e8;
+  --color-sage-strong: #e0ecd9;
   --color-white: #ffffff;
   --color-ink: #17362a;
-  --color-muted: #3f5a4c;
-  --color-line: #d7d1c3;
+  --color-muted: #466052;
+  --color-line: #d8dfd2;
   --color-focus: #0b5f2c;
   --color-overlay: rgba(8, 77, 50, 0.62);
-  --color-header-solid: rgba(245, 242, 232, 0.96);
+  --color-header-solid: rgba(250, 249, 244, 0.98);
   /* Approximate poster fill samples from the asset README. Not official brand guidelines.
      Existing canopy, brand, leaf, ivory, and ink tokens remain the site palette. */
   --color-poster-green: #038d33;
@@ -38,11 +41,11 @@
   --radius-sm: 0.5rem;
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
-  --shadow-soft: 0 10px 30px rgba(23, 54, 42, 0.08);
+  --shadow-soft: 0 8px 24px rgba(23, 54, 42, 0.07);
   --shadow-header: 0 8px 24px rgba(23, 54, 42, 0.08);
 
   --content-max: 72rem;
-  --measure: 42rem;
+  --measure: 46rem;
   --header-h: 5.75rem;
   --touch: 2.75rem;
 
@@ -50,7 +53,8 @@
   --text-sm: 0.9375rem;
   --text-md: 1.0625rem;
   --text-lg: 1.25rem;
-  --text-xl: clamp(1.6rem, 2.4vw, 2.25rem);
+  --text-xl: clamp(1.55rem, 2.4vw, 2.2rem);
+  --text-page-title: clamp(2rem, 4.3vw, 3.5rem);
   --text-hero: clamp(2.2rem, 6vw, 4.4rem);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
