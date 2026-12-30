@@ -23,7 +23,8 @@ const galleryRecords = recordsForSection('gallery');
   canonicalPath={`/${locale}/gallery/`}
   heading={copy.galleryTitle}
 >
-  <p class="note">{copy.galleryPendingApproval}</p>
+
+  <p class="lead">{copy.galleryLead}</p>
   <div class="gallery-grid" style="display:grid; gap:1.25rem;">
     {
       galleryPageIds.map((id) => {
@@ -40,7 +41,7 @@ const galleryRecords = recordsForSection('gallery');
   </div>
   <div class="prose" style="margin-top: 2rem;">
     <h2>{copy.pastActivitiesHeading}</h2>
-    <p class="note">{copy.galleryFacebookNote}</p>
+
     <div class="imported-list">
       {galleryRecords.map((record) => (
         <ImportedRecord record={record} locale={locale} compact={true} />

@@ -1,6 +1,7 @@
 ---
 import '../../../styles/news.css';
 import InnerPage from '../../../components/layout/InnerPage.astro';
+import VideoResource from '../../../components/content/VideoResource.astro';
 import { locales, withBase } from '../../../data/site';
 import { requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
@@ -37,7 +38,6 @@ const resource = article.resource;
   description={text.summary}
   canonicalPath={`/${locale}/news/${article.slug}/`}
   heading={text.title}
-  showPreparation={false}
 >
   <article class="prose news-article" data-news-id={article.id}>
     {
@@ -74,21 +74,7 @@ const resource = article.resource;
     <div class="news-article-body">
       {text.body.map((paragraph) => <p>{paragraph}</p>)}
     </div>
-    {
-      resource && (
-        <p>
-          {resource.destinationVerified ? (
-            <a href={resource.url} rel="noopener noreferrer">
-              {copy.openVerifiedVideo}
-            </a>
-          ) : (
-            <span class="note">
-              {copy.unconfirmedResource}: {resource.url}
-            </span>
-          )}
-        </p>
-      )
-    }
+    {resource && <VideoResource resource={resource} title={text.title} locale={locale} />}
     {
       article.sources.length > 0 && (
         <div class="source-list">

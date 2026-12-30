@@ -3,6 +3,7 @@ import '../../styles/home.css';
 import '../../styles/news.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsCard from '../../components/news/NewsCard.astro';
+import VideoResource from '../../components/content/VideoResource.astro';
 import { getAsset, homepageGalleryIds } from '../../data/assets';
 import { galleryCopy } from '../../data/gallery-copy';
 import { upcomingEvents } from '../../data/events';
@@ -84,7 +85,7 @@ const dimensions = [
         <a class="btn" href={withBase('/about/', locale)}>{copy.discoverMfs}</a>
         <a class="btn btn-ghost" href={withBase('/programs/', locale)}>{copy.exploreCourses}</a>
       </div>
-      <p class="hero-caption">{copy.heroCaption}</p>
+
     </div>
   </section>
 
@@ -186,10 +187,7 @@ const dimensions = [
       </div>
       <p class="note reveal">{copy.impactCaveat}</p>
       <p class="note">
-        {copy.statusAsOf}{' '}
-        {locale === 'th' ? '1 พฤศจิกายน 2569' : locale === 'zh' ? '2026年11月1日' : locale === 'ja' ? '2026年11月1日' : '1 November 2026'}
-        {' · '}
-        {copy.sourceLabel}: {impact.source}
+        {copy.sourceLabel}: {locale === 'th' ? 'อีบุ๊กไร่เชิญตะวัน หน้า 24' : impact.source}
       </p>
     </div>
   </section>
@@ -212,7 +210,7 @@ const dimensions = [
           <div class="body">
             <h3>{copy.onlineTitle}</h3>
             <p>{copy.onlineBody}</p>
-            <p class="badge">{copy.tentative}</p>
+            <p class="badge">{copy.registrationClosed}</p>
             <p><a href={withBase('/programs/online/', locale)}>{copy.learnMore}</a></p>
           </div>
         </article>
@@ -228,7 +226,7 @@ const dimensions = [
           <div class="body">
             <h3>{copy.onsiteTitle}</h3>
             <p>{copy.onsiteBody}</p>
-            <p class="badge">{copy.tentative}</p>
+            <p class="badge">{copy.registrationClosed}</p>
             <p><a href={withBase('/programs/onsite/', locale)}>{copy.learnMore}</a></p>
           </div>
         </article>
@@ -242,7 +240,7 @@ const dimensions = [
       <div class="section-head reveal">
         <h2 id="peace-title">{copy.peaceTitle}</h2>
         <p class="lead">{copy.peaceLead}</p>
-        <p class="note">{copy.peaceNote}</p>
+
       </div>
       <div class="peace-tabs" role="tablist" aria-label={copy.peaceTabsLabel} data-peace-tabs>
         {
@@ -323,52 +321,33 @@ const dimensions = [
     <div class="wrap">
       <div class="channel-panel reveal">
         <h2 id="channel-title">{copy.channelTitle}</h2>
-        <div class="channel-embed">
-          <iframe
-            src={site.channelVideo.embedSrc}
-            title={`${copy.channelReelHeading}: ${site.channelVideo.publicTitle}`}
-            width="560"
-            height="315"
-            style="border:none;overflow:hidden"
-            allow="encrypted-media; picture-in-picture; web-share"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
+        <p class="lead">{copy.channelBody}</p>
+        <div class="channel-media-grid">
+          <article class="channel-media-item">
+            <h3>{site.channelVideo.publicTitle}</h3>
+            <div class="video-embed">
+              <iframe
+                src={site.channelVideo.embedSrc}
+                title={site.channelVideo.publicTitle}
+                width="560"
+                height="315"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen; web-share"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <p class="note video-fallback"><a href={site.channelVideo.reelUrl} target="_blank" rel="noopener noreferrer">{copy.channelOpenReel}</a></p>
+            <p>{site.channelVideo.publicCaption}</p>
+          </article>
+          <article class="channel-media-item">
+            <h3>{channelText.title}</h3>
+            {channelVideo.resource && <VideoResource resource={channelVideo.resource} title={channelText.title} locale={locale} />}
+            <p>{channelText.summary}</p>
+            {channelVideo.publishedOn && <p class="note">{copy.postDateLabel}: {formatIsoDate(channelVideo.publishedOn, locale)}</p>}
+          </article>
         </div>
-        <h3>{copy.channelReelHeading}</h3>
-        <p>{site.channelVideo.publicTitle}</p>
-        <p class="note">{copy.channelReelCaptionLabel}</p>
-        <p>{site.channelVideo.publicCaption}</p>
-        <p class="note">{copy.channelEmbedNote}</p>
-        <p>
-          <a class="btn" href={site.channelVideo.reelUrl} rel="noopener noreferrer">{copy.channelOpenReel}</a>
-        </p>
-        <p>{copy.channelBody}</p>
-        <h3>{copy.channelFacebookLabel}</h3>
-        <p class="note">{copy.channelFacebookNote}</p>
-        <p>
-          <a class="btn btn-secondary" href={site.contact.facebookUrl} rel="noopener noreferrer">{site.contact.facebookLabel}</a>
-        </p>
-        <h3>{copy.channelVideoLabel}</h3>
-        <p>{channelText.title}</p>
-        <p>{channelText.summary}</p>
-        {
-          channelVideo.publishedOn && (
-            <p class="note">{copy.postDateLabel}: {formatIsoDate(channelVideo.publishedOn, locale)}</p>
-          )
-        }
-        {
-          channelVideo.resource?.destinationVerified ? (
-            <>
-              <p class="note">{copy.channelVerifiedNote}</p>
-              <p>
-                <a class="btn" href={channelVideo.resource.url} rel="noopener noreferrer">{copy.openVerifiedVideo}</a>
-              </p>
-            </>
-          ) : (
-            <p class="note">{copy.unconfirmedResource}</p>
-          )
-        }
+        <p><a class="btn btn-secondary" href={site.contact.facebookUrl} rel="noopener noreferrer">{copy.channelFacebookLabel}</a></p>
       </div>
     </div>
   </section>
@@ -419,7 +398,7 @@ const dimensions = [
       <div class="section-head reveal">
         <h2 id="gallery-title">{copy.galleryTitle}</h2>
         <p class="lead">{copy.galleryLead}</p>
-        <p class="note">{copy.galleryPendingApproval}</p>
+
       </div>
       <div class="gallery-grid">
         {

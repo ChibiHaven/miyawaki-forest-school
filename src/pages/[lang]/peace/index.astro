@@ -32,7 +32,7 @@ const peaceRecords = recordsForSection('peace');
   <div class="prose">
     <p>{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
     <p>{copy.peaceLead}</p>
-    <p class="note">{copy.peaceNote}</p>
+
     {
       dimensions.map((dimension) => (
         <article id={dimension.id}>
@@ -42,7 +42,7 @@ const peaceRecords = recordsForSection('peace');
       ))
     }
     <h2>{copy.pastActivitiesHeading}</h2>
-    <p class="note">{copy.draftPreviewNote}</p>
+
     <div class="imported-list">
       {peaceRecords.map((record) => (
         <ImportedRecord record={record} locale={locale} />
