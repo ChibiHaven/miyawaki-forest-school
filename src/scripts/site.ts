@@ -3,6 +3,43 @@ document.documentElement.classList.add('js');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
 
+// The hero is decorative and carries no audio. Use the poster until playback
+// actually begins, and respect motion and data-saving preferences.
+const heroVideo = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+const heroToggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+if (heroVideo && heroToggle && heroVideo.dataset.src) {
+  const video = heroVideo;
+  const button = heroToggle;
+  const refresh = () => {
+    button.textContent = video.paused ? (button.dataset.playLabel ?? '') : (button.dataset.pauseLabel ?? '');
+  };
+  const play = async () => {
+    if (!video.getAttribute('src')) video.src = video.dataset.src ?? '';
+    video.muted = true;
+    try {
+      await video.play();
+    } catch {
+      refresh();
+    }
+  };
+  video.addEventListener('playing', () => {
+    video.classList.add('is-playing');
+    refresh();
+  });
+  video.addEventListener('pause', refresh);
+  video.addEventListener('error', () => {
+    video.classList.remove('is-playing');
+    button.hidden = true;
+  });
+  button.hidden = false;
+  refresh();
+  button.addEventListener('click', () => {
+    if (video.paused) void play();
+    else video.pause();
+  });
+  if (!reduceMotion && !saveData) void play();
+}
+
 const header = document.querySelector<HTMLElement>('[data-header]');
 const overlay = header?.dataset.overlay === 'true';
 

@@ -27,6 +27,12 @@ if (!isLocale(langParam)) {
 const locale: Locale = langParam;
 const copy = t(locale);
 const revision = homeRevision[locale];
+const heroMediaCopy = {
+  th: { pause: 'หยุดวิดีโอพื้นหลัง', play: 'เล่นวิดีโอพื้นหลัง', full: 'ชมวิดีโอฉบับเต็ม' },
+  en: { pause: 'Pause background video', play: 'Play background video', full: 'Watch the full video' },
+  zh: { pause: '暂停背景视频', play: '播放背景视频', full: '观看完整视频' },
+  ja: { pause: '背景動画を一時停止', play: '背景動画を再生', full: '動画の全編を見る' },
+}[locale];
 const seedPhoto = assetUrl('/media/photos/seed-and-seedling-bank.jpeg');
 const aboutPhoto = getAsset('mfs-forest-guided-learning');
 const aboutCopy = galleryCopy(copy, aboutPhoto.id);
@@ -55,10 +61,25 @@ const dimensions = [
   locale={locale}
   title={copy.metaHomeTitle}
   description={copy.metaHomeDescription}
-  overlayHeader={false}
+  overlayHeader={true}
   canonicalPath={`/${locale}/`}
 >
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-poster" src={assetUrl('/media/video/mfs-hero-poster.jpg')} alt="" width="1280" height="720" fetchpriority="high" />
+      <video
+        class="hero-background-video"
+        data-hero-video
+        data-src={assetUrl('/media/video/mfs-hero.mp4')}
+        poster={assetUrl('/media/video/mfs-hero-poster.jpg')}
+        muted
+        loop
+        playsinline
+        preload="none"
+        tabindex="-1"
+      ></video>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-content">
       <div class="hero-copy">
         <p class="eyebrow">{copy.heroEyebrow}</p>
@@ -71,14 +92,10 @@ const dimensions = [
           <a class="btn btn-ghost" href={withBase('/programs/', locale)}>{copy.exploreCourses}</a>
         </div>
       </div>
-      <figure class="hero-video">
-        <div class="video-embed">
-          <iframe src={site.channelVideo.embedSrc} title={site.channelVideo.publicTitle}
-            width="560" height="315" referrerpolicy="strict-origin-when-cross-origin"
-            allow="encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe>
-        </div>
-        <figcaption><a href={site.channelVideo.reelUrl} target="_blank" rel="noopener noreferrer">{copy.channelOpenReel}</a></figcaption>
-      </figure>
+      <div class="hero-controls">
+        <button class="hero-motion-control" type="button" data-hero-toggle data-play-label={heroMediaCopy.play} data-pause-label={heroMediaCopy.pause} hidden>{heroMediaCopy.play}</button>
+        <a class="hero-full-video" href={site.channelVideo.reelUrl} target="_blank" rel="noopener noreferrer">{heroMediaCopy.full}</a>
+      </div>
     </div>
   </section>
 

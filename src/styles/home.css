@@ -1,60 +1,95 @@
+/* Immersive full-bleed, muted background video with a matching static poster. */
 .hero {
   position: relative;
+  isolation: isolate;
+  min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  align-items: end;
+  align-items: stretch;
   color: var(--color-white);
+  background: #084d32;
   overflow: hidden;
 }
 
-.hero-media,
-.hero-media img {
+.hero-media, .hero-media img, .hero-media video, .hero-shade {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.hero-media img, .hero-media video {
   object-fit: cover;
+  object-position: center;
+  max-width: none;
 }
 
-.hero-media img {
-  transform: scale(1.02);
-  object-position: center 42%;
-}
-
+.hero-media { z-index: -2; }
+.hero-background-video { opacity: 0; }
+.hero-background-video.is-playing { opacity: 1; }
 .hero-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(8, 77, 50, 0.62) 0%, rgba(8, 77, 50, 0.34) 32%, rgba(8, 77, 50, 0.84) 100%);
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(4, 30, 19, .83) 0%, rgba(4, 30, 19, .56) 44%, rgba(4, 30, 19, .16) 100%),
+    linear-gradient(180deg, rgba(4, 30, 19, .68) 0%, transparent 32%, rgba(4, 30, 19, .40) 100%);
+  pointer-events: none;
 }
 
-.hero-copy {
-  position: relative;
-  z-index: 1;
-  padding: calc(var(--header-h) + 5.5rem) 0 var(--space-8);
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: calc(var(--header-h) + 3.5rem) 0 1.5rem;
+  min-width: 0;
 }
-
-.hero h1 {
-  color: var(--color-white);
-  max-width: 16ch;
-}
-
+.hero-copy { padding-block: 1rem 2rem; max-width: 42rem; }
+.hero-copy .eyebrow { color: #d7ecc0; }
+.hero-copy .lead { color: #f5f2e8; max-width: 38rem; }
+.hero h1 { color: var(--color-white); max-width: 16ch; text-wrap: balance; }
 .hero .motto {
   font-size: clamp(1.2rem, 2.5vw, 1.8rem);
   font-weight: 700;
   margin-bottom: var(--space-3);
 }
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-5);
 }
-
-.hero-caption {
-  margin-top: var(--space-4);
+.hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem 1.15rem;
+  margin-top: auto;
+}
+.hero-motion-control, .hero-full-video {
+  min-height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 30, 15, .54);
+  border: 1px solid rgba(255, 255, 255, .75);
+  color: white;
+  border-radius: 999px;
+  padding: .55rem .9rem;
+  font: inherit;
   font-size: var(--text-sm);
-  opacity: 0.88;
+  cursor: pointer;
+  text-decoration: none;
+}
+.hero-motion-control[hidden] { display: none; }
+.hero-motion-control:hover, .hero-full-video:hover { color: white; background: rgba(0, 30, 15, .85); }
+.hero-controls :focus-visible { outline-color: white; }
+@media (min-width: 720px) {
+  .hero-content { padding-top: calc(var(--header-h) + 4rem); }
+  .hero-copy { margin-top: auto; margin-bottom: auto; }
+}
+@media (max-width: 719px) {
+  .hero-shade { background: linear-gradient(180deg, rgba(4, 30, 19, .76), rgba(4, 30, 19, .66) 47%, rgba(4, 30, 19, .77)); }
+  .hero-controls { justify-content: flex-start; }
 }
 
 .pillars-grid,
@@ -368,12 +403,6 @@ html.js-motion .reveal-delay-3 {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-media img {
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .card-link:hover img,
   .gallery-grid button:hover img {
@@ -386,21 +415,6 @@ html.js-motion .reveal-delay-3 {
   }
 }
 
-/* Homepage layout from the school's revised brief. Keep the Facebook player
-   interactive instead of placing text or a dark layer over its controls. */
-.hero { min-height: auto; display: block; background: #084d32; overflow: visible; }
-.hero-content { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(2rem, 5vw, 5rem); align-items: center; }
-.hero-copy { padding: 0; }
-.hero-copy .eyebrow { color: #d7ecc0; }
-.hero-copy .lead { color: #f5f2e8; max-width: 38rem; }
-.hero-video { margin: 0; min-width: 0; }
-.hero-video .video-embed { aspect-ratio: 16 / 9; background: #062e1e; border-radius: var(--radius-lg); overflow: hidden; }
-.hero-video iframe { display: block; width: 100%; height: 100%; border: 0; }
-.hero-video figcaption { margin-top: .65rem; text-align: right; }
-.hero-video figcaption a { color: #e6f5d7; }
-@media (min-width: 930px) {
-  .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-}
 .course-overview { background: #f2f7ec; }
 .course-overview-heading { margin-inline: auto; text-align: center; max-width: none; }
 .course-motto, .course-schedule-heading, .course-mode {

@@ -3,7 +3,7 @@ import InnerPage from '../../../components/layout/InnerPage.astro';
 import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
-import { withBase } from '../../../data/site';
+import { assetUrl, withBase } from '../../../data/site';
 import { schoolStory } from '../../../data/school-story';
 import { getImportedRecord, recordsForSection } from '../../../data/imported-records';
 
@@ -14,6 +14,12 @@ export function getStaticPaths() {
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
 const story = schoolStory[locale];
+const photoAlt = {
+  th: ['พระสงฆ์และผู้เรียนยืนรอบแปลงกล้าไม้ในสวนป่าไผ่', 'กลุ่มผู้เรียนยืนร่วมกันท่ามกลางต้นไม้ในสวนป่า', 'พระสงฆ์และผู้เรียนถ่ายภาพร่วมกันพร้อมใบประกาศนียบัตรของโรงเรียน'],
+  en: ['A monk and learners beside seedlings in a bamboo grove', 'A group of learners standing together in a forest garden', 'A monk and learners with their Miyawaki Forest School certificates'],
+  zh: ['僧侣与学员站在竹林中的苗圃旁', '学员们在森林园地合影', '僧侣与学员手持宫胁森林学校的证书合影'],
+  ja: ['竹林の苗木のそばに立つ僧侶と受講者', '森林の中で集合写真を撮る受講者', 'ミヤワキ森林学校の修了証を手にした受講者と僧侶'],
+}[locale];
 const founding = getImportedRecord('mfs-foundation-2026');
 const timelineRecords = recordsForSection('timeline').filter((record) => record.id !== 'mfs-foundation-2026');
 const aboutRecords = recordsForSection('about').filter(
@@ -29,15 +35,24 @@ const aboutRecords = recordsForSection('about').filter(
   heading={story.heading}
 >
   <div class="prose">
+    <figure class="story-photo story-photo-intro">
+      <img src={assetUrl('/media/photos/about-forest-school.jpg')} alt={photoAlt[0]} width="2048" height="1149" fetchpriority="high" />
+    </figure>
     <p class="lead">{story.founded}</p>
     <p class="school-motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
     {story.intro.map((paragraph) => <p>{paragraph}</p>)}
     <h2>{copy.aboutObjectivesTitle}</h2>
     <ol>{story.objectives.map((objective) => <li>{objective}</li>)}</ol>
+    <figure class="story-photo">
+      <img src={assetUrl('/media/photos/about-forest-learners.jpg')} alt={photoAlt[1]} width="2048" height="1280" loading="lazy" />
+    </figure>
     <h2>{story.mottoHeading}</h2>
     {story.motto.map((paragraph) => <p>{paragraph}</p>)}
     <h2>{story.peaceHeading}</h2>
     {story.peace.map((paragraph) => <p>{paragraph}</p>)}
+    <figure class="story-photo">
+      <img src={assetUrl('/media/photos/about-school-graduates.jpg')} alt={photoAlt[2]} width="2048" height="1365" loading="lazy" />
+    </figure>
     {story.dimensions.map((dimension) => (
       <section>
         <h3>{dimension.title}</h3>
@@ -75,6 +90,9 @@ const aboutRecords = recordsForSection('about').filter(
 </InnerPage>
 
 <style>
+  .story-photo { margin: 2rem 0; }
+  .story-photo-intro { margin-top: 1.25rem; }
+  .story-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
   .school-motto { color: var(--color-canopy); font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 700; }
   .prose h2 { margin-top: 2.5rem; }
   .prose h3 { margin-top: 1.8rem; }
