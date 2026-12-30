@@ -71,7 +71,7 @@ export const primaryNav: NavItem[] = [
   {
     id: 'seed-bank',
     path: '/seed-bank/',
-    labels: { th: 'ธนาคารเมล็ดพันธุ์', en: 'Seed Bank', zh: '种子库', ja: '種子バンク' },
+    labels: { th: 'ธนาคารเมล็ดพันธุ์และกล้าไม้', en: 'Seed & Seedling Bank', zh: '种子与苗木库', ja: '種子・苗木バンク' },
   },
   {
     id: 'news',

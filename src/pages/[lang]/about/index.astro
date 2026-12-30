@@ -4,6 +4,7 @@ import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { withBase } from '../../../data/site';
+import { schoolStory } from '../../../data/school-story';
 import { getImportedRecord, recordsForSection } from '../../../data/imported-records';
 
 export function getStaticPaths() {
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
+const story = schoolStory[locale];
 const founding = getImportedRecord('mfs-foundation-2026');
 const timelineRecords = recordsForSection('timeline').filter((record) => record.id !== 'mfs-foundation-2026');
 const aboutRecords = recordsForSection('about').filter(
@@ -24,17 +26,26 @@ const aboutRecords = recordsForSection('about').filter(
   title={copy.metaAboutTitle}
   description={copy.metaAboutDescription}
   canonicalPath={`/${locale}/about/`}
-  heading={copy.aboutTitle}
+  heading={story.heading}
 >
   <div class="prose">
-    <p>{copy.aboutLead}</p>
-    <p>{copy.aboutBody}</p>
+    <p class="lead">{story.founded}</p>
+    <p class="school-motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
+    {story.intro.map((paragraph) => <p>{paragraph}</p>)}
     <h2>{copy.aboutObjectivesTitle}</h2>
-    <ul>
-      <li>{copy.objective1}</li>
-      <li>{copy.objective2}</li>
-      <li>{copy.objective3}</li>
-    </ul>
+    <ol>{story.objectives.map((objective) => <li>{objective}</li>)}</ol>
+    <h2>{story.mottoHeading}</h2>
+    {story.motto.map((paragraph) => <p>{paragraph}</p>)}
+    <h2>{story.peaceHeading}</h2>
+    {story.peace.map((paragraph) => <p>{paragraph}</p>)}
+    {story.dimensions.map((dimension) => (
+      <section>
+        <h3>{dimension.title}</h3>
+        {dimension.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </section>
+    ))}
+    {story.closing.map((paragraph) => <p>{paragraph}</p>)}
+    <p><a href={withBase('/peace/', locale)}>{copy.peaceLink}</a></p>
 
     <p><a href={withBase('/about/founder/', locale)}>{copy.founderPageTitle}</a></p>
 
@@ -62,3 +73,10 @@ const aboutRecords = recordsForSection('about').filter(
     </div>
   </div>
 </InnerPage>
+
+<style>
+  .school-motto { color: var(--color-canopy); font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 700; }
+  .prose h2 { margin-top: 2.5rem; }
+  .prose h3 { margin-top: 1.8rem; }
+  .prose li + li { margin-top: .65rem; }
+</style>

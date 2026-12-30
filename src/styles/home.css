@@ -385,3 +385,61 @@ html.js-motion .reveal-delay-3 {
     transition: transform var(--dur-med) var(--ease);
   }
 }
+
+/* Homepage layout from the school's revised brief. Keep the Facebook player
+   interactive instead of placing text or a dark layer over its controls. */
+.hero { min-height: auto; display: block; background: #084d32; overflow: visible; }
+.hero-content { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(2rem, 5vw, 5rem); align-items: center; }
+.hero-copy { padding: 0; }
+.hero-copy .eyebrow { color: #d7ecc0; }
+.hero-copy .lead { color: #f5f2e8; max-width: 38rem; }
+.hero-video { margin: 0; min-width: 0; }
+.hero-video .video-embed { aspect-ratio: 16 / 9; background: #062e1e; border-radius: var(--radius-lg); overflow: hidden; }
+.hero-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.hero-video figcaption { margin-top: .65rem; text-align: right; }
+.hero-video figcaption a { color: #e6f5d7; }
+@media (min-width: 930px) {
+  .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+}
+.course-overview { background: #f2f7ec; }
+.course-overview-heading { margin-inline: auto; text-align: center; max-width: none; }
+.course-motto, .course-schedule-heading, .course-mode {
+  display: inline-block; background: #087c36; color: white; border-radius: 999px; padding: .4rem 1.25rem; font-weight: 700;
+}
+.revised-course { border: 2px solid #087c36; border-radius: 1.5rem; overflow: hidden; background: white; }
+.course-card-top { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: .75rem; }
+.course-card-top img { height: 100%; min-height: 9rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0 0 45% 0; }
+.course-card-intro { padding: 1rem .85rem 1rem 0; text-align: center; }
+.course-card-intro h3 { margin: .5rem 0; font-size: clamp(1rem, 1.8vw, 1.5rem); }
+.course-number { display: inline-grid; place-items: center; background: #087c36; color: white; border-radius: 50%; width: 2rem; height: 2rem; font-weight: 700; }
+.course-mode { font-size: .9rem; letter-spacing: .04em; padding: .3rem .7rem; }
+.course-description { text-align: center; font-weight: 700; }
+.course-schedule-heading { display: block; text-align: center; font-size: 1.15rem; }
+.course-dates { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .4rem; }
+.course-dates li { border-radius: 999px; padding: .35rem .6rem; background: #e0f3d9; color: #124b24; text-align: center; font-weight: 700; }
+.course-enrollment { text-align: center; margin-block: 1rem; }
+.course-benefits { border-top: 1px solid var(--color-line); padding-top: 1.25rem; margin-top: 1.25rem; }
+.course-benefits ul { padding-inline-start: 1.25rem; }
+.course-benefits li + li { margin-top: .5rem; }
+.course-all-link { text-align: center; margin-top: 1.5rem; }
+.peace-feature { color: white; background: #07862e; }
+.peace-feature-content { text-align: center; max-width: 68rem; }
+.peace-feature h2 { color: white; margin-block: .5rem; }
+.peace-tree { margin-inline: auto; width: 6.5rem; height: auto; }
+.peace-subtitle { font-size: .9rem; font-weight: 700; margin-top: .5rem; }
+.peace-intro { max-width: 60rem; margin: 1.5rem auto; text-align: start; }
+.peace-dimension-links { display: grid; gap: .6rem; max-width: 48rem; margin: 2rem auto; }
+.peace-dimension-links a { display: flex; align-items: center; justify-content: center; padding: .7rem .65rem; min-height: var(--touch); background: #e3f1d0; color: #164c29; font-weight: 700; text-decoration: none; }
+.peace-dimension-links a:hover { background: white; }
+.peace-dimension-links span { margin-inline-end: .35rem; }
+.peace-quote { margin: 2rem auto; font-weight: 700; max-width: 38rem; padding: 0 1rem; }
+.peace-quote span { display: block; }
+.peace-quote::before { content: '“'; display: block; font-size: 3rem; line-height: .7; color: #d7ecc0; }
+@media (min-width: 720px) { .peace-dimension-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.seed-banner { margin: 0; }
+.seed-banner img { width: 100%; height: auto; border-radius: var(--radius-md); }
+.seed-banner figcaption { margin-top: .8rem; color: var(--color-muted); }
+@media (min-width: 920px) {
+  .channel-media-grid.channel-media-single { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
+  .channel-media-single h3 { min-height: 0; }
+}

@@ -14,6 +14,7 @@ import { assetUrl, isLocale, locales, site, withBase, type Locale } from '../../
 import { t } from '../../i18n';
 import { formatEventLabel, formatIsoDate } from '../../lib/format';
 import { getPublicCourse } from '../../data/courses';
+import { homeRevision } from '../../data/home-revision';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -25,7 +26,8 @@ if (!isLocale(langParam)) {
 }
 const locale: Locale = langParam;
 const copy = t(locale);
-const hero = getAsset('mfs-forest-group-hero');
+const revision = homeRevision[locale];
+const seedPhoto = assetUrl('/media/photos/seed-and-seedling-bank.jpeg');
 const aboutPhoto = getAsset('mfs-forest-guided-learning');
 const aboutCopy = galleryCopy(copy, aboutPhoto.id);
 const dhammaIcon = getAsset('icon-planting-dhamma');
@@ -53,39 +55,30 @@ const dimensions = [
   locale={locale}
   title={copy.metaHomeTitle}
   description={copy.metaHomeDescription}
-  overlayHeader={true}
+  overlayHeader={false}
   canonicalPath={`/${locale}/`}
 >
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-media">
-      <picture>
-        <source
-          type="image/webp"
-          srcset={hero.srcsetWebp}
-          sizes="100vw"
-        />
-        <img
-          src={hero.src}
-          alt={copy.heroImageAlt}
-          width={hero.width}
-          height={hero.height}
-          fetchpriority="high"
-          data-parallax
-        />
-      </picture>
-    </div>
-    <div class="hero-shade"></div>
-    <div class="wrap hero-copy">
-      <p class="eyebrow" style="color: #d7ecc0;">{copy.heroEyebrow}</p>
-      <h1 id="hero-title">{copy.brandName}</h1>
-      <p class="motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
-      {locale === 'th' && <p>{copy.mottoEn}</p>}
-      <p class="lead" style="color: #f5f2e8; max-width: 38rem;">{copy.heroLead}</p>
-      <div class="hero-actions">
-        <a class="btn" href={withBase('/about/', locale)}>{copy.discoverMfs}</a>
-        <a class="btn btn-ghost" href={withBase('/programs/', locale)}>{copy.exploreCourses}</a>
+    <div class="wrap hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow">{copy.heroEyebrow}</p>
+        <h1 id="hero-title">{copy.brandName}</h1>
+        <p class="motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
+        {locale === 'th' && <p>{copy.mottoEn}</p>}
+        <p class="lead">{copy.heroLead}</p>
+        <div class="hero-actions">
+          <a class="btn" href={withBase('/about/', locale)}>{copy.discoverMfs}</a>
+          <a class="btn btn-ghost" href={withBase('/programs/', locale)}>{copy.exploreCourses}</a>
+        </div>
       </div>
-
+      <figure class="hero-video">
+        <div class="video-embed">
+          <iframe src={site.channelVideo.embedSrc} title={site.channelVideo.publicTitle}
+            width="560" height="315" referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe>
+        </div>
+        <figcaption><a href={site.channelVideo.reelUrl} target="_blank" rel="noopener noreferrer">{copy.channelOpenReel}</a></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -93,7 +86,6 @@ const dimensions = [
     <div class="wrap">
       <div class="section-head reveal">
         <h2 id="pillars-title">{copy.pillarsTitle}</h2>
-        <p class="lead">{copy.pillarsLead}</p>
       </div>
       <div class="pillars-grid">
         <article class="card pillar-card reveal">
@@ -136,10 +128,6 @@ const dimensions = [
             <dd>{copy.foundedValue}</dd>
           </div>
           <div>
-            <dt>{copy.campusFoundedLabel}</dt>
-            <dd>{copy.campusFoundedValue}</dd>
-          </div>
-          <div>
             <dt>{copy.founderLabel}</dt>
             <dd>{copy.founderValue}</dd>
           </div>
@@ -168,21 +156,21 @@ const dimensions = [
             <span class="visually-hidden">{impact.seedlingsTotal.toLocaleString()}</span>
             <span data-count={impact.seedlingsTotal} aria-hidden="true">{impact.seedlingsTotal.toLocaleString()}</span>
           </strong>
-          <p>{copy.impactSeedlings} · {copy.impactUnitSeedlings}</p>
+          <p>{copy.impactSeedlings}</p>
         </div>
         <div class="metric reveal reveal-delay-1">
           <strong>
             <span class="visually-hidden">{impact.speciesListRecords}</span>
             <span data-count={impact.speciesListRecords} aria-hidden="true">{impact.speciesListRecords}</span>
           </strong>
-          <p>{copy.impactSpecies} · {copy.impactUnitSpecies}</p>
+          <p>{copy.impactSpecies}</p>
         </div>
         <div class="metric reveal reveal-delay-2">
           <strong>
             <span class="visually-hidden">{impact.plantingAreaSqm.toLocaleString()}</span>
             <span data-count={impact.plantingAreaSqm} aria-hidden="true">{impact.plantingAreaSqm.toLocaleString()}</span>
           </strong>
-          <p>{copy.impactArea} · {copy.impactUnitArea}</p>
+          <p>{copy.impactArea} ({copy.impactUnitArea})</p>
         </div>
       </div>
       <p class="note reveal">{copy.impactCaveat}</p>
@@ -192,97 +180,73 @@ const dimensions = [
     </div>
   </section>
 
-  <section class="section" id="courses" aria-labelledby="courses-title">
+  <section class="section course-overview" id="courses" aria-labelledby="courses-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="courses-title">{copy.coursesTitle}</h2>
+      <div class="section-head course-overview-heading reveal">
+        <h2 id="courses-title">{revision.coursesHeading}</h2>
+        <p class="lead">{copy.brandName} (MFS)</p>
+        <p class="course-motto">{locale === 'th' ? copy.mottoTh : copy.mottoEn}</p>
       </div>
       <div class="course-grid">
-        <article class="card course-card reveal" data-course-id={onlineCourse.id} data-enrollment={onlineCourse.enrollment}>
-          <img
-            class="course-photo course-photo-online"
-            src={onlinePhoto.srcWebp ?? onlinePhoto.src}
-            alt={copy.courseOnlineImageAlt}
-            width={onlinePhoto.width}
-            height={onlinePhoto.height}
-            loading="lazy"
-          />
-          <div class="body">
-            <h3>{copy.onlineTitle}</h3>
-            <p>{copy.onlineBody}</p>
-            <p class="badge">{copy.registrationClosed}</p>
-            <p><a href={withBase('/programs/online/', locale)}>{copy.learnMore}</a></p>
-          </div>
-        </article>
-        <article class="card course-card reveal reveal-delay-1" data-course-id={onsiteCourse.id} data-enrollment={onsiteCourse.enrollment}>
-          <img
-            class="course-photo course-photo-onsite"
-            src={onsitePhoto.srcWebp ?? onsitePhoto.src}
-            alt={copy.courseOnsiteImageAlt}
-            width={onsitePhoto.width}
-            height={onsitePhoto.height}
-            loading="lazy"
-          />
-          <div class="body">
-            <h3>{copy.onsiteTitle}</h3>
-            <p>{copy.onsiteBody}</p>
-            <p class="badge">{copy.registrationClosed}</p>
-            <p><a href={withBase('/programs/onsite/', locale)}>{copy.learnMore}</a></p>
-          </div>
-        </article>
+        {([
+          { kind: 'onsite', course: onsiteCourse, photo: onsitePhoto, alt: copy.courseOnsiteImageAlt },
+          { kind: 'online', course: onlineCourse, photo: onlinePhoto, alt: copy.courseOnlineImageAlt },
+        ] as const).map(({ kind, course, photo, alt }, index) => (
+          <article class="card course-card revised-course reveal" data-course-id={course.id} data-enrollment={course.enrollment}>
+            <div class="course-card-top">
+              <img src={photo.srcWebp ?? photo.src} alt={alt} width={photo.width} height={photo.height} loading="lazy" />
+              <div class="course-card-intro">
+                <span class="course-number">{index + 1}</span>
+                <h3>{revision[kind].title}</h3>
+                <span class="course-mode">{kind.toUpperCase()}</span>
+              </div>
+            </div>
+            <div class="body">
+              <p class="course-description">{revision[kind].description}</p>
+              <h3 class="course-schedule-heading">{revision.scheduleHeading}</h3>
+              <ul class="course-dates">
+                {upcomingEvents.filter((event) => event.kind === kind && event.yearCe === 2027).map((event) => (
+                  <li>{formatEventLabel(event, locale)}</li>
+                ))}
+              </ul>
+              <p class="note">{revision.scheduleNote}</p>
+              <div class="course-enrollment">
+                <a class="btn" href={withBase('/contact/', locale)}>{revision.apply}</a>
+                <p class="note">{copy.registrationClosed} · {revision.registrationNote}</p>
+              </div>
+              <div class="course-benefits">
+                <h3>{revision.rolesHeading}</h3>
+                <ul>{revision[kind].roles.map((item) => <li>{item}</li>)}</ul>
+              </div>
+              <div class="course-benefits">
+                <h3>{revision.outcomesHeading}</h3>
+                <ul>{revision[kind].outcomes.map((item) => <li>{item}</li>)}</ul>
+              </div>
+              <p><a href={withBase(course.publicPath, locale)}>{copy.learnMore}</a></p>
+            </div>
+          </article>
+        ))}
       </div>
-      <p style="margin-top: 1.5rem;"><a class="btn" href={withBase('/programs/', locale)}>{copy.coursesLink}</a></p>
+      <p class="course-all-link"><a class="btn" href={withBase('/programs/', locale)}>{copy.coursesLink}</a></p>
     </div>
   </section>
 
-  <section class="section" id="peace" aria-labelledby="peace-title">
-    <div class="wrap peace-layout">
-      <div class="section-head reveal">
-        <h2 id="peace-title">{copy.peaceTitle}</h2>
-        <p class="lead">{copy.peaceLead}</p>
-
-      </div>
-      <div class="peace-tabs" role="tablist" aria-label={copy.peaceTabsLabel} data-peace-tabs>
-        {
-          dimensions.map((dimension, index) => (
-            <button
-              type="button"
-              role="tab"
-              id={`tab-${dimension.id}`}
-              aria-controls={`panel-${dimension.id}`}
-              aria-selected={index === 0 ? 'true' : 'false'}
-              tabindex={index === 0 ? 0 : -1}
-            >
-              {dimension.title}
-            </button>
-          ))
-        }
-      </div>
-      {
-        dimensions.map((dimension, index) => (
-          <div
-            class="peace-panel"
-            role="tabpanel"
-            id={`panel-${dimension.id}`}
-            aria-labelledby={`tab-${dimension.id}`}
-            hidden={index !== 0}
-          >
-            <h3>{dimension.title}</h3>
-            <p>{dimension.body}</p>
-          </div>
-        ))
-      }
-      <div class="peace-stack">
-        {
-          dimensions.map((dimension) => (
-            <article class="reveal">
-              <h3>{dimension.title}</h3>
-              <p>{dimension.body}</p>
-            </article>
-          ))
-        }
-      </div>
-      <p><a class="btn btn-secondary" href={withBase('/peace/', locale)}>{copy.peaceLink}</a></p>
+  <section class="section peace-feature" id="peace" aria-labelledby="peace-title">
+    <div class="wrap peace-feature-content">
+      <img class="peace-tree" src={assetUrl('/media/brand/mfs-logo-tree-256.png')} alt="" width="112" height="112" loading="lazy" />
+      <h2 id="peace-title">{revision.peaceHeading}</h2>
+      {locale === 'th' && <p class="peace-subtitle" lang="en">PLANTING FORESTS IS PLANTING PEACE IN SIX DIMENSIONS</p>}
+      <p class="peace-intro">{revision.peaceIntro}</p>
+      <nav class="peace-dimension-links" aria-label={copy.peaceTabsLabel}>
+        {dimensions.map((dimension, i) => (
+          <a href={withBase('/peace/#' + dimension.id, locale)}><span>{locale === 'th' ? ['๑', '๒', '๓', '๔', '๕', '๖'][i] : i + 1}</span> {dimension.title}</a>
+        ))}
+      </nav>
+      <p class="peace-intro">{revision.peaceSummary}</p>
+      <blockquote class="peace-quote">
+        {revision.peaceQuote.map((line) => <span>{line}</span>)}
+      </blockquote>
+      <p><a class="btn btn-ghost" href={withBase('/peace/', locale)}>{copy.peaceLink}</a></p>
     </div>
   </section>
 
@@ -292,27 +256,9 @@ const dimensions = [
         <h2 id="seed-title">{copy.seedTitle}</h2>
         <p class="lead">{copy.seedLead}</p>
       </div>
-      <div class="seed-grid">
-        <article class="card seed-card reveal">
-          <div class="body">
-            <h3>{copy.seedSeedsTitle}</h3>
-            <p>{copy.seedSeedsBody}</p>
-          </div>
-        </article>
-        <article class="card seed-card reveal reveal-delay-1">
-          <div class="body">
-            <h3>{copy.seedPropTitle}</h3>
-            <p>{copy.seedPropBody}</p>
-          </div>
-        </article>
-        <article class="card seed-card reveal reveal-delay-2">
-          <div class="body">
-            <h3>{copy.seedStatusTitle}</h3>
-            <p>{copy.seedStatusBody}</p>
-            <p class="badge">{copy.seedRequestsClosed}</p>
-          </div>
-        </article>
-      </div>
+      <figure class="seed-banner reveal">
+        <img src={seedPhoto} alt={revision.seedImageAlt} width="1672" height="941" loading="lazy" />
+      </figure>
       <p style="margin-top: 1.5rem;"><a class="btn" href={withBase('/seed-bank/', locale)}>{copy.seedLink}</a></p>
     </div>
   </section>
@@ -322,24 +268,7 @@ const dimensions = [
       <div class="channel-panel reveal">
         <h2 id="channel-title">{copy.channelTitle}</h2>
         <p class="lead">{copy.channelBody}</p>
-        <div class="channel-media-grid">
-          <article class="channel-media-item">
-            <h3>{site.channelVideo.publicTitle}</h3>
-            <div class="video-embed">
-              <iframe
-                src={site.channelVideo.embedSrc}
-                title={site.channelVideo.publicTitle}
-                width="560"
-                height="315"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture; fullscreen; web-share"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
-            <p class="note video-fallback"><a href={site.channelVideo.reelUrl} target="_blank" rel="noopener noreferrer">{copy.channelOpenReel}</a></p>
-            <p>{site.channelVideo.publicCaption}</p>
-          </article>
+        <div class="channel-media-grid channel-media-single">
           <article class="channel-media-item">
             <h3>{channelText.title}</h3>
             {channelVideo.resource && <VideoResource resource={channelVideo.resource} title={channelText.title} locale={locale} />}
@@ -349,30 +278,6 @@ const dimensions = [
         </div>
         <p><a class="btn btn-secondary" href={site.contact.facebookUrl} rel="noopener noreferrer">{copy.channelFacebookLabel}</a></p>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="upcoming" aria-labelledby="upcoming-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="upcoming-title">{copy.upcomingTitle}</h2>
-        <p class="lead">{copy.upcomingLead}</p>
-      </div>
-      {
-        upcomingEvents.length === 0 ? (
-          <div class="empty-state">{copy.upcomingEmpty}</div>
-        ) : (
-          <div class="event-list">
-            {upcomingEvents.map((event) => (
-              <article class="event-item reveal">
-                <span class="badge">{copy.tentative}</span>
-                <h3>{event.kind === 'onsite' ? copy.eventOnsite : copy.eventOnline}</h3>
-                <p>{formatEventLabel(event, locale)}</p>
-              </article>
-            ))}
-          </div>
-        )
-      }
     </div>
   </section>
 
@@ -427,16 +332,6 @@ const dimensions = [
         }
       </div>
       <p style="margin-top: 1.5rem;"><a class="btn btn-secondary" href={withBase('/gallery/', locale)}>{copy.galleryLink}</a></p>
-    </div>
-  </section>
-
-  <section class="section interest" id="interest" aria-labelledby="interest-title">
-    <div class="wrap prose reveal">
-      <h2 id="interest-title">{copy.interestTitle}</h2>
-      <p>{copy.interestBody}</p>
-      <p>
-        <a class="btn" href={withBase('/contact/', locale)}>{copy.contactUs}</a>
-      </p>
     </div>
   </section>
 
