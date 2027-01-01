@@ -32,7 +32,7 @@ const first = channelVideos[0]!;
     </div>
     <div class="channel-gallery-meta">
       <h3 data-channel-title aria-live="polite" aria-atomic="true">{first.title[locale]}</h3>
-      <a class="channel-source" data-channel-source href={first.url} target="_blank" rel="noopener noreferrer">
+      <a class="channel-source" data-channel-source href={first.url} target="_blank" rel="noopener noreferrer" hidden={first.provider === 'Facebook'}>
         <span data-channel-source-label>{copy.open} {first.provider}</span> <span aria-hidden="true">↗</span>
       </a>
     </div>
@@ -59,6 +59,7 @@ const first = channelVideos[0]!;
             data-embed={video.embedUrl}
             data-poster={video.poster}
             data-thumbnail={video.thumbnail}
+            data-provider={video.provider}
             data-source-label={`${copy.open} ${video.provider}`}
             aria-current={index === 0 ? 'true' : undefined}
             href={video.url}
@@ -209,6 +210,7 @@ const first = channelVideos[0]!;
     font-weight: 700;
     text-decoration: none;
   }
+  .channel-source[hidden] { display: none; }
   .channel-source:hover { text-decoration: underline; }
 
   .channel-carousel {

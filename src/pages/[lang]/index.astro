@@ -282,7 +282,7 @@ const dimensions = [
         <h2 id="channel-title"><ProtectedText text={copy.channelTitle} /></h2>
         <p class="lead">{copy.channelBody}</p>
         <ChannelGallery locale={locale} />
-        <p><a class="btn btn-secondary" href={site.contact.facebookUrl} rel="noopener noreferrer">{copy.channelFacebookLabel}</a></p>
+        <p><a class="btn btn-secondary" href={withBase('/news/', locale)}>MFS Channel</a></p>
       </div>
     </div>
   </section>

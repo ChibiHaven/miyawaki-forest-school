@@ -3,7 +3,7 @@ function isPlainActivation(event: MouseEvent): boolean {
 }
 
 // No HTML from a video provider is injected. Only the two known embed origins
-// are allowed, and an external source link is always available.
+// are allowed. The thumbnail and play links retain their source URLs.
 function isSupportedEmbed(raw: string | undefined): raw is string {
   if (!raw) return false;
   try {
@@ -77,6 +77,7 @@ export function initChannelGalleries(): void {
         title.textContent = text;
         source.href = item.href;
         sourceLabel.textContent = item.dataset.sourceLabel ?? '';
+        source.hidden = item.dataset.provider === 'Facebook';
         play.href = item.href;
         play.setAttribute('aria-label', `${play.dataset.playLabel ?? ''}: ${text}`);
         poster.hidden = false;

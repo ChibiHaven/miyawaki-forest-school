@@ -38,13 +38,12 @@ export const site = {
     },
   },
   contact: {
-    phoneDisplay: '082-804-8954',
-    phoneHref: 'tel:+66828048954',
+    phoneDisplay: '081-727-3961',
+    phoneHref: 'tel:+66817273961',
     email: 'raicherntawan.official@gmail.com',
     phones: [
-      { display: '082-804-8954', href: 'tel:+66828048954' },
       { display: '081-727-3961', href: 'tel:+66817273961' },
-      { display: '082-787-1445', href: 'tel:+66827871445' },
+      { display: '065-662-4199', href: 'tel:+66656624199' },
     ],
     address: {
       th: '217 หมู่25 บ้านใหม่สันป่าเหียง ต.ห้วยสัก อ.เมือง จ.เชียงราย 57000',
