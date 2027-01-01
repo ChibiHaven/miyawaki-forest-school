@@ -794,6 +794,41 @@ html { scroll-padding-top: calc(var(--header-offset, var(--header-h)) + 1rem); }
 .site-footer :focus-visible { outline-color: var(--color-leaf); }
 .footer-grid p { margin-bottom: .8rem; }
 .footer-grid > div:last-child p:last-child { margin-bottom: 0; }
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  list-style: none;
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: 50%;
+  color: var(--color-ivory);
+  background: transparent;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  color: var(--color-leaf);
+  background: rgba(255, 255, 255, .1);
+  transform: translateY(-1px);
+}
+.footer-social svg {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+@media (max-width: 719px) {
+  .footer-social { justify-content: flex-start; }
+}
 .site-header.is-solid { border-bottom: 1px solid var(--color-line); }
 .site-header.is-overlay .nav-desktop a:hover, .site-header.is-overlay .nav-dropdown-toggle:hover,
 .site-header.is-overlay .lang-switch a:hover { background: rgba(255, 255, 255, .12); }

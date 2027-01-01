@@ -24,9 +24,7 @@ const photoAlt = {
 const navigationLabel = { th: 'เนื้อหาในหน้านี้', en: 'On this page', zh: '本页内容', ja: 'このページの内容' }[locale];
 const founding = getImportedRecord('mfs-foundation-2026');
 const timelineRecords = recordsForSection('timeline').filter((record) => record.id !== 'mfs-foundation-2026');
-const aboutRecords = recordsForSection('about').filter(
-  (record) => record.id !== 'mfs-foundation-2026',
-);
+const aboutDimensions = story.dimensions.slice(0, 3);
 ---
 
 <InnerPage
@@ -52,8 +50,6 @@ const aboutRecords = recordsForSection('about').filter(
       <a href="#objectives"><ProtectedText text={copy.aboutObjectivesTitle} /></a>
       <a href="#motto"><ProtectedText text={story.mottoHeading} /></a>
       <a href="#philosophy"><ProtectedText text={story.peaceHeading} /></a>
-      {aboutRecords.length > 0 && <a href="#learning-sites"><ProtectedText text={copy.learningSitesHeading} /></a>}
-      <a href="#timeline"><ProtectedText text={copy.timelineHeading} /></a>
     </nav>
 
     <section id="objectives" class="story-objectives">
@@ -83,7 +79,7 @@ const aboutRecords = recordsForSection('about').filter(
     </figure>
 
     <section class="story-reading prose story-dimensions">
-      {story.dimensions.map((dimension) => (
+      {aboutDimensions.map((dimension) => (
         <section class="story-dimension">
           <h3><ProtectedText text={dimension.title} /></h3>
           {dimension.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -92,18 +88,8 @@ const aboutRecords = recordsForSection('about').filter(
       {story.closing.map((paragraph) => <p>{paragraph}</p>)}
       <div class="story-actions">
         <a class="btn" href={withBase('/peace/', locale)}>{copy.peaceLink}</a>
-        <a class="btn btn-secondary" href={withBase('/about/founder/', locale)}>{copy.founderPageTitle}</a>
       </div>
     </section>
-
-    {aboutRecords.length > 0 && (
-      <section id="learning-sites" class="story-reading story-records prose">
-        <h2><ProtectedText text={copy.learningSitesHeading} /></h2>
-        <div class="imported-list">
-          {aboutRecords.map((record) => <ImportedRecord record={record} locale={locale} />)}
-        </div>
-      </section>
-    )}
 
     <section class="story-reading story-records prose" id="timeline">
       <h2><ProtectedText text={copy.timelineHeading} /></h2>
@@ -138,7 +124,8 @@ const aboutRecords = recordsForSection('about').filter(
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: .65rem;
+    align-items: center;
+    gap: .75rem 1rem;
     margin-block: -1rem;
     padding: 1rem 0;
     border-block: 1px solid var(--color-line);
@@ -148,8 +135,13 @@ const aboutRecords = recordsForSection('about').filter(
     text-decoration: none;
     border-radius: 999px;
     background: var(--color-sage);
-    padding: .65rem 1rem;
+    padding: .7rem 1.15rem;
     max-width: 100%;
+    min-height: var(--touch);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     line-height: 1.5;
   }
   .story-nav a:hover, .story-nav a:focus-visible { background: var(--color-sage-strong); }

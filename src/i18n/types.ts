@@ -20,6 +20,11 @@ export type Messages = {
   copyright: string;
   phone: string;
   facebook: string;
+  footerSocial: string;
+  socialFacebookLabel: string;
+  socialInstagramLabel: string;
+  socialXLabel: string;
+  socialYoutubeLabel: string;
   locationLabel: string;
   locationValue: string;
   detailsAnnounced: string;
