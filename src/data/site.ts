@@ -40,7 +40,7 @@ export const site = {
   contact: {
     phoneDisplay: '081-727-3961',
     phoneHref: 'tel:+66817273961',
-    email: 'raicherntawan.official@gmail.com',
+    email: 'miyawakiforestschool@gmail.com',
     phones: [
       { display: '081-727-3961', href: 'tel:+66817273961' },
       { display: '065-662-4199', href: 'tel:+66656624199' },

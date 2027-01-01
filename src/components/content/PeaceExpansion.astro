@@ -1,0 +1,285 @@
+---
+import { assetUrl, type Locale } from '../../data/site';
+import { climateImages, peaceExpansion, reflectionImages } from '../../data/peace-expansion';
+import ProtectedText from './ProtectedText.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = peaceExpansion[locale];
+const img = (file: string) => assetUrl('/images/peace/' + file);
+const closeLabel = { th: 'ปิดภาพ', en: 'Close image', zh: '关闭图片', ja: '画像を閉じる' }[locale];
+const photoAlt = {
+  th: ['ทางเดินท่ามกลางต้นไม้สูงใหญ่', 'พระภิกษุยืนข้างต้นไม้ใหญ่', 'พระภิกษุเดินในป่า', 'พระภิกษุท่ามกลางป่าเขียวขจี'],
+  en: ['A path among towering trees', 'A monk beside a large tree', 'A monk walking in a forest', 'A monk amidst a green forest'],
+  zh: ['高大树木之间的小径', '站在大树旁的僧人', '行走在森林中的僧人', '葱郁森林中的僧人'],
+  ja: ['大木の間に続く小道', '大木のそばに立つ僧侶', '森の中を歩く僧侶', '緑豊かな森の中の僧侶'],
+}[locale];
+---
+<section class="peace-expansion" aria-labelledby="peace-expansion-title">
+  <header class="expansion-heading">
+    <h2 id="peace-expansion-title"><ProtectedText text={copy.title} /></h2>
+  </header>
+
+  <section class="peace-chapter" aria-labelledby="dharma-heading">
+    <div class="chapter-head">
+      <h3 id="dharma-heading">{copy.dharmaTitle}</h3>
+      <p>{copy.dharmaIntro}</p>
+    </div>
+    <dl class="truth-grid">
+      {copy.truths.map(([term, explanation]) => (
+        <div class="truth-cell">
+          <dt>{term}</dt>
+          <dd>{explanation}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="principles">
+      <h4>{copy.principlesTitle}</h4>
+      <ul>
+        {copy.principles.map((principle) => <li>{principle}</li>)}
+      </ul>
+    </div>
+
+    <section class="climate-section" aria-labelledby="climate-heading">
+      <header>
+        <h4 id="climate-heading">{copy.climateTitle}</h4>
+        <p>{copy.climateIntro}</p>
+      </header>
+      <div class="climate-grid">
+        {climateImages.map((image, i) => (
+          <figure class="climate-card">
+            <a href={img(image.file)} class="climate-image" data-peace-preview
+               data-caption={copy.climateTopics[i] + ' · ' + image.credit}
+               aria-label={copy.openImage + ': ' + copy.climateTopics[i]}>
+              <img src={img(image.file)} width={image.width} height={image.height}
+                   alt={copy.climateTopics[i] + ' — ' + image.credit}
+                   loading="lazy" decoding="async" />
+            </a>
+            <figcaption>
+              <strong>{copy.climateTopics[i]}</strong>
+              <small>{image.credit}</small>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <dialog class="peace-image-dialog" aria-label={copy.openImage} data-peace-image-dialog>
+        <div class="dialog-content">
+          <button type="button" class="dialog-close" aria-label={closeLabel} data-peace-close>×</button>
+          <img alt="" data-peace-full-image />
+          <p data-peace-full-caption></p>
+        </div>
+      </dialog>
+    </section>
+    <figure class="peace-video">
+      <div class="video-embed">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/Hcksx2gzCrs"
+          title={copy.videoTitle}
+          width="560"
+          height="315"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture; fullscreen; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </figure>
+  </section>
+
+  <section class="peace-chapter forest-chapter" aria-labelledby="forest-heading">
+    <div class="chapter-head">
+      <h3 id="forest-heading">{copy.forestTitle}</h3>
+      <p>{copy.forestIntro}</p>
+    </div>
+    <dl class="quality-grid">
+      {copy.forestQualities.map(([term, explanation]) => (
+        <div class="quality-cell">
+          <dt>{term}</dt>
+          <dd>{explanation}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="forest-practices">
+      <article>
+        <h4>{copy.meritTitle}</h4>
+        <p>{copy.meritBody}</p>
+      </article>
+      <article>
+        <h4><ProtectedText text={copy.miyawakiTitle} /></h4>
+        <p>{copy.miyawakiBody}</p>
+      </article>
+    </div>
+    <figure class="merit-quote">
+      <blockquote>
+        {copy.buddhistQuote.map((line) => <span>{line}</span>)}
+      </blockquote>
+      <figcaption>{copy.buddha}</figcaption>
+    </figure>
+  </section>
+
+  <section class="peace-chapter" aria-labelledby="cultivating-heading">
+    <div class="chapter-head">
+      <h3 id="cultivating-heading">{copy.peaceTitle}</h3>
+      <p class="peace-conclusion">{copy.peaceBody}</p>
+    </div>
+    <h4 class="reflection-heading">{copy.reflectionsTitle}</h4>
+    <div class="reflections-grid">
+      {reflectionImages.map((image, i) => (
+        <figure class:list={['reflection-card', i < 2 ? 'reflection-portrait' : 'reflection-landscape']}>
+          <img src={img(image.file)} width={image.width} height={image.height}
+               alt={photoAlt[i]} loading="lazy" decoding="async" />
+          <figcaption>
+            <blockquote>{copy.reflections[i]}</blockquote>
+            <p>{i === 2 ? copy.buddha : copy.author}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <figure class="peace-closing">
+      <img src={img('gentle-earth.webp')} width="813" height="140"
+           alt="" loading="lazy" decoding="async" />
+      <figcaption>{copy.closing}</figcaption>
+    </figure>
+  </section>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-peace-image-dialog]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const fullImage = dialog.querySelector<HTMLImageElement>('[data-peace-full-image]');
+    const caption = dialog.querySelector<HTMLElement>('[data-peace-full-caption]');
+    const close = dialog.querySelector<HTMLButtonElement>('[data-peace-close]');
+    if (fullImage && caption && close) {
+      const imageElement = fullImage;
+      const captionElement = caption;
+      let previous: HTMLAnchorElement | null = null;
+      document.querySelectorAll<HTMLAnchorElement>('[data-peace-preview]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          previous = link;
+          imageElement.src = link.href;
+          imageElement.alt = link.querySelector('img')?.alt || '';
+          captionElement.textContent = link.dataset.caption || '';
+          dialog.showModal();
+        });
+      });
+      close.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => {
+        imageElement.removeAttribute('src');
+        previous?.focus();
+      });
+    }
+  }
+</script>
+
+<style>
+  .peace-expansion {
+    margin-block: clamp(3rem, 7vw, 6rem) 1rem;
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+    min-width: 0;
+  }
+  .expansion-heading {
+    text-align: center;
+    border-top: 1px solid var(--color-line);
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+  .expansion-heading h2 { margin: 0; color: var(--color-canopy); }
+  .expansion-heading::after {
+    content: '';
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    margin: 1rem auto 0;
+    border-radius: 999px;
+    background: var(--color-brand);
+  }
+  .peace-chapter { display: grid; gap: clamp(1.4rem, 3vw, 2.5rem); min-width: 0; }
+  .chapter-head { text-align: center; max-width: 53rem; margin-inline: auto; }
+  .chapter-head h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .6rem; color: var(--color-canopy); }
+  .chapter-head p { margin: 0; color: var(--color-muted); }
+  h4 { color: var(--color-canopy); font-size: clamp(1.12rem, 2vw, 1.35rem); line-height: 1.45; margin: 0 0 .7rem; text-wrap: balance; }
+  .truth-grid, .quality-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .85rem; margin: 0; }
+  .truth-cell, .quality-cell {
+    min-width: 0; border: 1px solid var(--color-line); border-top: 3px solid var(--color-brand);
+    border-radius: var(--radius-md); padding: clamp(1rem, 2.1vw, 1.65rem);
+    background: var(--color-paper);
+  }
+  dt { color: var(--color-canopy); font-weight: 700; margin-bottom: .4rem; line-height: 1.45; overflow-wrap: anywhere; }
+  dd { color: var(--color-muted); margin: 0; overflow-wrap: break-word; }
+  .principles {
+    background: var(--color-sage); border-radius: var(--radius-md);
+    padding: clamp(1.25rem, 3vw, 2.15rem); border-left: 4px solid var(--color-brand);
+  }
+  .principles ul { display: grid; gap: .6rem; padding-inline-start: 1.3rem; margin: 0; }
+  .principles li::marker { color: var(--color-brand); }
+  .climate-section header { text-align: center; margin-bottom: 1.35rem; }
+  .climate-section header p { margin: 0; color: var(--color-muted); }
+  .peace-video { width: min(100%, 48rem); margin: 0 auto; }
+  .peace-video .video-embed { border-radius: var(--radius-md); }
+  .climate-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .climate-card {
+    flex: 0 1 calc((100% - 1rem)/2);
+    min-width: 0; margin: 0; display: grid; grid-template-rows: auto 1fr;
+    border: 1px solid var(--color-line); border-radius: var(--radius-md);
+    background: var(--color-paper); overflow: hidden;
+  }
+  .climate-image { display: block; cursor: zoom-in; overflow: hidden; }
+  .climate-image img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; transition: transform var(--dur-med) var(--ease); }
+  .climate-image:focus-visible { outline-offset: -4px; }
+  .climate-card figcaption { display: grid; align-content: start; gap: .25rem; text-align: center; padding: .7rem .5rem .9rem; }
+  .climate-card strong { font-size: var(--text-sm); line-height: 1.45; color: var(--color-canopy); }
+  .climate-card small { font-size: var(--text-xs); color: var(--color-muted); }
+  .peace-image-dialog { padding: 0; margin: auto; border: 0; border-radius: var(--radius-md); background: var(--color-paper); max-width: min(calc(100% - 1.5rem), 50rem); max-height: calc(100% - 1.5rem); color: var(--color-ink); }
+  .peace-image-dialog::backdrop { background: rgb(8 25 16 / 85%); }
+  .dialog-content { position: relative; display: grid; gap: .7rem; padding: 1rem; justify-items: center; }
+  .dialog-content img { max-width: 100%; max-height: 76dvh; width: auto; height: auto; object-fit: contain; }
+  .dialog-content p { margin: 0; text-align: center; padding-inline: .5rem; }
+  .dialog-close { position: absolute; inset: .75rem .75rem auto auto; z-index: 1; border: none; border-radius: 50%; width: 2.75rem; height: 2.75rem; background: var(--color-canopy); color: white; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .forest-practices { display: grid; gap: 1rem; }
+  .forest-practices article { padding: clamp(1rem, 2.5vw, 1.6rem); border-bottom: 1px solid var(--color-line); }
+  .forest-practices p { margin: 0; color: var(--color-muted); }
+  .merit-quote { margin: 0; padding: clamp(1.5rem, 4vw, 3rem); background: var(--color-canopy); color: var(--color-white); border-radius: var(--radius-lg); text-align: center; }
+  .merit-quote blockquote { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; padding-inline: clamp(.7rem, 3vw, 2.25rem); font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.3rem); line-height: 1.85; }
+  .merit-quote blockquote::before, .merit-quote blockquote::after { position: absolute; color: var(--color-leaf); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1; font-family: inherit; }
+  .merit-quote blockquote::before { content: '“'; top: -.35rem; left: -.2rem; }
+  .merit-quote blockquote::after { content: '”'; bottom: -.45rem; right: -.2rem; }
+  .merit-quote blockquote span { display: block; }
+  .merit-quote figcaption { font-size: var(--text-sm); margin-top: 1rem; }
+  .peace-conclusion { max-width: 48rem; margin-inline: auto !important; }
+  .reflection-heading { text-align: center; margin: .5rem 0 -1rem; }
+  .reflections-grid { display: grid; gap: 1rem; min-width: 0; }
+  .reflection-card { margin: 0; min-width: 0; display: grid; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; }
+  .reflection-card img { width: 100%; height: auto; display: block; object-fit: cover; }
+  .reflection-card figcaption { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(1.25rem, 2.5vw, 2rem); min-width: 0; }
+  .reflection-card blockquote { margin: 0; color: var(--color-canopy); font-weight: 600; white-space: pre-line; text-wrap: pretty; line-height: 1.85; }
+  .reflection-card blockquote::before { content: '“'; display: block; color: var(--color-brand); font-size: 2.2rem; line-height: .9; margin-bottom: .6rem; }
+  .reflection-card figcaption p { font-size: var(--text-sm); color: var(--color-muted); margin: .8rem 0 0; }
+  .reflection-portrait img { width: 100%; height: auto; object-fit: contain; object-position: center; }
+  .reflection-landscape img { aspect-ratio: 1400 / 934; }
+  .peace-closing { margin: 0; width: min(100%, 813px); justify-self: center; text-align: center; }
+  .peace-closing img { width: 100%; border-radius: var(--radius-md); }
+  .peace-closing figcaption { font-weight: 600; margin: .7rem 0 0; color: var(--color-canopy); }
+  @media (min-width: 700px) {
+    .truth-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .climate-card { flex-basis: calc((100% - 2rem)/3); }
+    .forest-practices, .reflections-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .forest-practices article { border-bottom: 0; border-left: 3px solid var(--color-brand); background: var(--color-sage); border-radius: var(--radius-md); }
+    .reflection-portrait { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    .reflection-portrait img { height: 100%; min-height: 15rem; max-height: none; aspect-ratio: 2/3; object-fit: contain; background: var(--color-sage); }
+  }
+  @media (min-width: 1050px) {
+    .climate-card { flex-basis: calc((100% - 4rem)/5); }
+    .quality-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 360px) {
+    .truth-grid, .quality-grid { grid-template-columns: minmax(0, 1fr); }
+    .climate-grid { gap: .6rem; }
+    .climate-card { flex-basis: calc((100% - .6rem)/2); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .climate-image:hover img { transform: scale(1.035); }
+  }
+</style>

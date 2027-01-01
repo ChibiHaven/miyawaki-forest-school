@@ -1,6 +1,7 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
 import ProtectedText from '../../../components/content/ProtectedText.astro';
+import PeaceExpansion from '../../../components/content/PeaceExpansion.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { homeRevision } from '../../../data/home-revision';
 import { t } from '../../../i18n';
@@ -43,6 +44,7 @@ const dimensions = [
       ))}
     </div>
   </div>
+  <PeaceExpansion locale={locale} />
 </InnerPage>
 
 <style>
