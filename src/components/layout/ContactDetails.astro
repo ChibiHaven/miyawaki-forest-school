@@ -12,7 +12,7 @@ const copy = t(locale);
 
 <address class="school-contact-details">
   <p class="school-contact-name">{locale === 'en' ? copy.brandName : copy.brandNameLocal}</p>
-  <p>{site.contact.address[locale]}</p>
+  <p class="school-contact-address">{site.contact.address[locale]}</p>
   <p>E-mail : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
   <ul class="school-contact-phones">
     {site.contact.phones.map((phone) => <li><a href={phone.href}>{phone.display}</a></li>)}
@@ -23,6 +23,7 @@ const copy = t(locale);
   .school-contact-details { font-style: normal; min-width: 0; overflow-wrap: anywhere; }
   .school-contact-details p { margin: 0 0 .6rem; }
   .school-contact-name { font-weight: 700; }
+  .school-contact-address { white-space: pre-line; }
   address .school-contact-phones { margin: 0 0 1.15rem; padding: 0; list-style: none; }
   .school-contact-phones li { margin: .2rem 0; }
   .school-contact-phones a { display: inline-block; min-height: 1.8rem; }
