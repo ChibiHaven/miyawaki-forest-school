@@ -6,9 +6,9 @@ import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { withBase } from '../../../data/site';
 import { programs } from '../../../data/programs';
-import { formatEventLabel } from '../../../lib/format';
 import { getPublicCourse } from '../../../data/courses';
 import { recordsForSection } from '../../../data/imported-records';
+import type { Locale } from '../../../data/site';
 
 export function getStaticPaths() {
   return localePaths();
@@ -22,6 +22,23 @@ const onsitePhoto = getAsset('course-onsite');
 const onlinePhoto = getAsset('course-online');
 const pastOnsite = recordsForSection('programs/onsite');
 const pastOnline = recordsForSection('programs/online');
+
+function formatProgramsMonth(month: number, yearCe: number, yearBe: number, locale: Locale): string {
+  const monthName = copy.monthNames[month - 1];
+  if (locale === 'th') return `${monthName} พ.ศ. ${yearBe}`;
+  if (locale === 'zh' || locale === 'ja') return `${yearCe}年${month}月`;
+  return `${monthName} ${yearCe}`;
+}
+
+function formatProgramsDate(iso: string, locale: Locale): string {
+  const yearCe = Number(iso.slice(0, 4));
+  const month = Number(iso.slice(5, 7));
+  const day = Number(iso.slice(8, 10));
+  const monthName = copy.monthNames[month - 1];
+  if (locale === 'th') return `${day} ${monthName} พ.ศ. ${yearCe + 543}`;
+  if (locale === 'zh' || locale === 'ja') return `${yearCe}年${month}月${day}日`;
+  return `${day} ${monthName} ${yearCe}`;
+}
 ---
 
 <InnerPage
@@ -32,8 +49,6 @@ const pastOnline = recordsForSection('programs/online');
   heading={copy.coursesTitle}
 >
   <div class="programs-layout">
-    <p>{copy.coursesLead}</p>
-
     <div class="programs-categories">
       <section
         class="card program-category reveal"
@@ -44,29 +59,13 @@ const pastOnline = recordsForSection('programs/online');
         <img class="program-card-photo" src={onsitePhoto.srcWebp ?? onsitePhoto.src} alt={copy.courseOnsiteImageAlt} width={onsitePhoto.width} height={onsitePhoto.height} loading="lazy" />
         <div class="body">
           <h2 id="onsite-category-title"><ProtectedText text={copy.programsOnsiteTitle} /></h2>
-          <p>{copy.onsiteBody}</p>
-          <p class="badge">{copy.registrationClosed}</p>
           <h3>{copy.tentativeScheduleHeading}</h3>
           <p class="note">{copy.proposedMonthsNote}</p>
           <ul>
             {
               programs.onsite.proposedMonths.map((item) => (
                 <li>
-                  {formatEventLabel(
-                    {
-                      id: item.id,
-                      kind: 'onsite',
-                      status: 'tentative',
-                      startDate: null,
-                      endDate: null,
-                      month: item.month,
-                      yearCe: 2027,
-                      yearBe: 2570,
-                      showAsUpcoming: true,
-                    },
-                    locale,
-                  )}
-                  — {copy.tentative}
+                  {formatProgramsMonth(item.month, programs.onsite.proposedYearCe, programs.onsite.proposedYearBe, locale)}
                 </li>
               ))
             }
@@ -77,7 +76,6 @@ const pastOnline = recordsForSection('programs/online');
             {
               pastOnsite.map((record) => (
                 <li>
-                  <span class="badge">{copy.archived}</span>
                   <a href={withBase('/programs/onsite/', locale)}>{record.locales[locale].title}</a>
                 </li>
               ))
@@ -96,29 +94,13 @@ const pastOnline = recordsForSection('programs/online');
         <img class="program-card-photo" src={onlinePhoto.srcWebp ?? onlinePhoto.src} alt={copy.courseOnlineImageAlt} width={onlinePhoto.width} height={onlinePhoto.height} loading="lazy" />
         <div class="body">
           <h2 id="online-category-title"><ProtectedText text={copy.programsOnlineTitle} /></h2>
-          <p>{copy.onlineBody}</p>
-          <p class="badge">{copy.registrationClosed}</p>
           <h3>{copy.tentativeScheduleHeading}</h3>
           <p class="note">{copy.proposedDatesNote}</p>
           <ul>
             {
               programs.online.proposedDates.map((date) => (
                 <li>
-                  {formatEventLabel(
-                    {
-                      id: date,
-                      kind: 'online',
-                      status: 'tentative',
-                      startDate: date,
-                      endDate: date,
-                      month: Number(date.slice(5, 7)),
-                      yearCe: 2027,
-                      yearBe: 2570,
-                      showAsUpcoming: true,
-                    },
-                    locale,
-                  )}
-                  — {copy.tentative}
+                  {formatProgramsDate(date, locale)}
                 </li>
               ))
             }
@@ -129,7 +111,6 @@ const pastOnline = recordsForSection('programs/online');
             {
               pastOnline.map((record) => (
                 <li>
-                  <span class="badge">{copy.archived}</span>
                   <a href={withBase('/programs/online/', locale)}>{record.locales[locale].title}</a>
                 </li>
               ))
@@ -149,13 +130,6 @@ const pastOnline = recordsForSection('programs/online');
 
       <p class="note">{copy.instructorsPlaceholder}</p>
     </section>
-
-    <section class="program-resource reveal" aria-labelledby="learning-resources-title">
-      <h2 id="learning-resources-title">{copy.learningResourcesHeading}</h2>
-
-      <p>{copy.ebookBody}</p>
-      <p><a href={withBase('/programs/ebooks/', locale)}>{copy.programsEbookTitle}</a></p>
-    </section>
   </div>
 </InnerPage>
 
@@ -167,4 +141,5 @@ const pastOnline = recordsForSection('programs/online');
   .program-category .body > p, .program-category .body > ul { margin-block: 0; }
   .program-category .body > ul:not(.program-archive-list) { padding-inline-start: 1.3em; }
   .program-category .body > h3 { margin-top: .5rem; }
+  .program-archive-list li { gap: 0; }
 </style>
