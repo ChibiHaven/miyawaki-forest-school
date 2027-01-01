@@ -6,6 +6,7 @@ export type Messages = {
   languageSwitcher: string;
   primaryNav: string;
   coursesMenu: string;
+  coursesMenuToggle: string;
   home: string;
   brandShort: string;
   brandName: string;

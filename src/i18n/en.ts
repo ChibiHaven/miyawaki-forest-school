@@ -8,6 +8,7 @@ export const en: Messages = {
   languageSwitcher: 'Choose language',
   primaryNav: 'Primary',
   coursesMenu: 'Courses menu',
+  coursesMenuToggle: 'Open or close the courses menu',
   home: 'Home',
   brandShort: 'MFS',
   brandName: 'Miyawaki Forest School',

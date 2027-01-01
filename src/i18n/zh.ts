@@ -9,6 +9,7 @@ export const zh: Messages = {
   languageSwitcher: '选择语言',
   primaryNav: '主导航',
   coursesMenu: '课程菜单',
+  coursesMenuToggle: '打开或关闭课程菜单',
   home: '首页',
   brandShort: 'MFS',
   brandName: 'Miyawaki Forest School',

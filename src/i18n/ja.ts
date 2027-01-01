@@ -9,6 +9,7 @@ export const ja: Messages = {
   languageSwitcher: '言語を選択',
   primaryNav: 'メインメニュー',
   coursesMenu: '講座メニュー',
+  coursesMenuToggle: '講座メニューを開くまたは閉じる',
   home: 'ホーム',
   brandShort: 'MFS',
   brandName: 'Miyawaki Forest School',

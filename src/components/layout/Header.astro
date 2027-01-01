@@ -52,18 +52,27 @@ function submenuItemCurrent(path: string): boolean {
         primaryNav.map((item) =>
           item.children ? (
             <div class="nav-dropdown" data-nav-dropdown>
-              <button
-                type="button"
-                class="nav-dropdown-toggle"
-                data-nav-dropdown-toggle
-                aria-expanded="false"
-                aria-haspopup="true"
-                aria-controls={`nav-dropdown-${item.id}`}
-                aria-current={isCurrent(item.path) ? 'page' : undefined}
-              >
-                {item.labels[locale]}
-                <span class="nav-caret" aria-hidden="true"></span>
-              </button>
+              <div class="nav-dropdown-split">
+                <a
+                  class="nav-dropdown-link"
+                  data-nav-dropdown-link
+                  href={navHref(item, locale)}
+                  aria-current={isCurrent(item.path) ? 'page' : undefined}
+                >
+                  {item.labels[locale]}
+                </a>
+                <button
+                  type="button"
+                  class="nav-dropdown-toggle"
+                  data-nav-dropdown-toggle
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  aria-controls={`nav-dropdown-${item.id}`}
+                  aria-label={copy.coursesMenuToggle}
+                >
+                  <span class="nav-caret" aria-hidden="true"></span>
+                </button>
+              </div>
               <ul
                 id={`nav-dropdown-${item.id}`}
                 class="nav-dropdown-menu"
@@ -121,18 +130,27 @@ function submenuItemCurrent(path: string): boolean {
       primaryNav.map((item) =>
         item.children ? (
           <div class="nav-dropdown nav-dropdown-drawer" data-nav-dropdown>
-            <button
-              type="button"
-              class="nav-dropdown-toggle"
-              data-nav-dropdown-toggle
-              aria-expanded="false"
-              aria-haspopup="true"
-              aria-controls={`nav-drawer-dropdown-${item.id}`}
-              aria-current={isCurrent(item.path) ? 'page' : undefined}
-            >
-              {item.labels[locale]}
-              <span class="nav-caret" aria-hidden="true"></span>
-            </button>
+            <div class="nav-dropdown-split">
+              <a
+                class="nav-dropdown-link"
+                data-nav-dropdown-link
+                href={navHref(item, locale)}
+                aria-current={isCurrent(item.path) ? 'page' : undefined}
+              >
+                {item.labels[locale]}
+              </a>
+              <button
+                type="button"
+                class="nav-dropdown-toggle"
+                data-nav-dropdown-toggle
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls={`nav-drawer-dropdown-${item.id}`}
+                aria-label={copy.coursesMenuToggle}
+              >
+                <span class="nav-caret" aria-hidden="true"></span>
+              </button>
+            </div>
             <ul
               id={`nav-drawer-dropdown-${item.id}`}
               class="nav-dropdown-menu"

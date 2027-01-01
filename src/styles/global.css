@@ -329,7 +329,7 @@ p {
 }
 
 .nav-desktop a[aria-current="page"],
-.nav-desktop .nav-dropdown-toggle[aria-current="page"],
+.nav-desktop .nav-dropdown-link[aria-current="page"],
 .lang-switch a[aria-current="true"] {
   font-weight: 700;
   text-decoration: underline;
@@ -340,22 +340,37 @@ p {
   position: relative;
 }
 
+.nav-dropdown-split {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+}
+
+.nav-desktop .nav-dropdown-split .nav-dropdown-link {
+  min-width: 0;
+  padding-right: 0.15rem;
+}
+
 .nav-dropdown-toggle {
   min-height: var(--touch);
   min-width: var(--touch);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
   background: transparent;
   border: 0;
   color: inherit;
   font: inherit;
-  padding: 0 0.55rem;
+  padding: 0 0.45rem;
   border-radius: var(--radius-sm);
   font-size: 0.86rem;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.nav-desktop .nav-dropdown-toggle {
+  min-width: 1.75rem;
+  padding: 0 0.45rem 0 0.15rem;
 }
 
 .nav-caret {
@@ -450,7 +465,7 @@ p {
 }
 
 .nav-drawer a,
-.nav-drawer .nav-dropdown-toggle {
+.nav-drawer .nav-dropdown-split {
   display: flex;
   align-items: center;
   min-height: var(--touch);
@@ -463,15 +478,32 @@ p {
   font-size: var(--text-md);
 }
 
+.nav-drawer .nav-dropdown-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  border-bottom: 0;
+  justify-content: flex-start;
+}
+
+.nav-drawer .nav-dropdown-toggle {
+  display: inline-flex;
+  width: var(--touch);
+  min-width: var(--touch);
+  border-bottom: 0;
+  justify-content: center;
+  padding: 0;
+}
+
 .nav-drawer a[aria-current="page"],
-.nav-drawer .nav-dropdown-toggle[aria-current="page"] {
+.nav-drawer .nav-dropdown-link[aria-current="page"] {
   font-weight: 700;
 }
 
 .site-header.is-solid .nav-drawer a,
 .site-header:not(.is-overlay) .nav-drawer a,
-.site-header.is-solid .nav-drawer .nav-dropdown-toggle,
-.site-header:not(.is-overlay) .nav-drawer .nav-dropdown-toggle {
+.site-header.is-solid .nav-drawer .nav-dropdown-split,
+.site-header:not(.is-overlay) .nav-drawer .nav-dropdown-split {
   border-bottom-color: var(--color-line);
 }
 
@@ -831,13 +863,19 @@ html { scroll-padding-top: calc(var(--header-offset, var(--header-h)) + 1rem); }
 }
 .site-header.is-solid { border-bottom: 1px solid var(--color-line); }
 .site-header.is-overlay .nav-desktop a:hover, .site-header.is-overlay .nav-dropdown-toggle:hover,
+.site-header.is-overlay .nav-dropdown-split:hover,
 .site-header.is-overlay .lang-switch a:hover { background: rgba(255, 255, 255, .12); }
 .site-header.is-overlay .nav-dropdown-menu a:hover,
 .site-header.is-solid .nav-desktop a:hover, .site-header.is-solid .nav-dropdown-toggle:hover,
+.site-header.is-solid .nav-desktop .nav-dropdown-split:hover,
 .site-header.is-solid .lang-switch a:hover { background: var(--color-sage-strong); }
+.site-header.is-overlay .nav-desktop .nav-dropdown-split a:hover,
+.site-header.is-overlay .nav-desktop .nav-dropdown-split .nav-dropdown-toggle:hover,
+.site-header.is-solid .nav-desktop .nav-dropdown-split a:hover,
+.site-header.is-solid .nav-desktop .nav-dropdown-split .nav-dropdown-toggle:hover { background: transparent; }
 .site-header.is-overlay a:focus-visible, .site-header.is-overlay button:focus-visible { outline-color: white; }
 .nav-drawer.is-open { max-height: min(70vh, 42rem); overflow-y: auto; }
-.nav-drawer.is-open a, .nav-drawer.is-open .nav-dropdown-toggle { white-space: normal; }
+.nav-drawer.is-open a, .nav-drawer.is-open .nav-dropdown-link { white-space: normal; }
 .back-to-top {
   position: fixed;
   z-index: 30;
@@ -882,7 +920,7 @@ html { scroll-padding-top: calc(var(--header-offset, var(--header-h)) + 1rem); }
   .page-hero .imported-record { padding: 1.1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn, .back-to-top, .nav-desktop a, .nav-dropdown-toggle, .lang-switch a {
+  .btn, .back-to-top, .nav-desktop a, .nav-dropdown-toggle, .nav-dropdown-split, .lang-switch a {
     transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
   }
   .btn:hover { box-shadow: 0 5px 15px rgba(8,77,50,.15); }

@@ -134,6 +134,7 @@ function dropdownLinks(root: HTMLElement): HTMLAnchorElement[] {
 
 dropdowns.forEach((root) => {
   const button = root.querySelector<HTMLButtonElement>('[data-nav-dropdown-toggle]');
+  const parentLink = root.querySelector<HTMLAnchorElement>('[data-nav-dropdown-link]');
   const panel = root.querySelector<HTMLElement>('[data-nav-dropdown-menu]');
   if (!button || !panel) return;
 
@@ -143,9 +144,8 @@ dropdowns.forEach((root) => {
     else openDropdown(root);
   });
 
-  button.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
-      if (event.key === 'Enter' || event.key === ' ') return;
+  const openFromKeyboard = (event: KeyboardEvent) => {
+    if (event.key === 'ArrowDown') {
       event.preventDefault();
       openDropdown(root, true);
     }
@@ -155,6 +155,15 @@ dropdowns.forEach((root) => {
       const links = dropdownLinks(root);
       links[links.length - 1]?.focus();
     }
+  };
+
+  button.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') return;
+    openFromKeyboard(event);
+  });
+
+  parentLink?.addEventListener('keydown', (event) => {
+    openFromKeyboard(event);
   });
 
   panel.addEventListener('keydown', (event) => {
