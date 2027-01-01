@@ -26,11 +26,11 @@ export type Messages = {
   socialInstagramLabel: string;
   socialXLabel: string;
   socialYoutubeLabel: string;
+  socialLinkedinLabel: string;
   locationLabel: string;
   locationValue: string;
   detailsAnnounced: string;
   registrationClosed: string;
-  seedRequestsClosed: string;
   notAcceptingApplications: string;
   followAnnouncements: string;
   contactUs: string;
@@ -42,7 +42,6 @@ export type Messages = {
   statusAsOf: string;
   pageInPreparation: string;
   pageInPreparationBody: string;
-  backHome: string;
   notFoundTitle: string;
   notFoundBody: string;
   privacyUnavailable: string;
@@ -131,7 +130,6 @@ export type Messages = {
   eventOnline: string;
   monthNames: string[];
   newsTitle: string;
-  newsLead: string;
   newsEmpty: string;
   newsArchiveLabel: string;
   symposiumTitle: string;
@@ -244,7 +242,6 @@ export type Messages = {
   tentativeScheduleHeading: string;
   programsPastNote: string;
   learningResourcesHeading: string;
-  ebookLearningResourceNote: string;
   instructorsTitle: string;
   instructorsLead: string;
   instructorsPlaceholder: string;

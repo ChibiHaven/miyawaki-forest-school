@@ -5,7 +5,6 @@ import NewsCard from '../../../components/news/NewsCard.astro';
 import NewsPagination from '../../../components/news/NewsPagination.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
-import { withBase } from '../../../data/site';
 import {
   localizedNews,
   newsArchivePageSize,
@@ -34,7 +33,6 @@ const knowledge = localizedNews(newsKnowledge, locale);
   canonicalPath={`/${locale}/news/`}
   heading={copy.newsTitle}
 >
-  <p class="lead">{copy.newsLead}</p>
   <div class="news-grid news-grid-archive">
     {articles.map((article) => (
       <NewsCard article={article} locale={locale} />
@@ -56,14 +54,6 @@ const knowledge = localizedNews(newsKnowledge, locale);
       <p>{knowledge.summary}</p>
       {knowledge.body.map((paragraph) => <p>{paragraph}</p>)}
     </article>
-  </section>
-
-  <section class="news-related prose" aria-labelledby="resources-heading">
-    <h2 id="resources-heading">{copy.learningResourcesHeading}</h2>
-    <p>{copy.ebookLearningResourceNote}</p>
-    <p>
-      <a href={withBase('/programs/ebooks/', locale)}>{copy.programsEbookTitle}</a>
-    </p>
   </section>
 
   <section class="news-related prose" aria-labelledby="archive-heading">

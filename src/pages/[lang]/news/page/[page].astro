@@ -38,7 +38,6 @@ const articles = newsArticlesForPage(currentPage, newsArchivePageSize);
   canonicalPath={`/${locale}/news/page/${currentPage}/`}
   heading={copy.newsTitle}
 >
-  <p class="lead">{copy.newsLead}</p>
   <div class="news-grid news-grid-archive">
     {articles.map((article) => (
       <NewsCard article={article} locale={locale} />

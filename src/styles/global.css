@@ -814,7 +814,6 @@ html { scroll-padding-top: calc(var(--header-offset, var(--header-h)) + 1rem); }
 .page-hero .prose :where(ul, ol) { padding-inline-start: 1.35em; }
 .page-hero .prose li + li { margin-top: .5rem; }
 .page-hero .prose a, .site-footer a { overflow-wrap: anywhere; }
-.inner-page-return { margin: clamp(2.5rem, 5vw, 4rem) 0 0; text-align: center; }
 .page-hero > .prose.news-article { max-width: 50rem; }
 .page-hero .imported-record {
   background: var(--color-paper);
