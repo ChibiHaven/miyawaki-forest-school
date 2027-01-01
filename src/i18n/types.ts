@@ -251,6 +251,11 @@ export type Messages = {
   scheduleTitle: string;
   scheduleLead: string;
   scheduleUnconfirmedNote: string;
+  scheduleFeaturedHeading: string;
+  scheduleFeaturedTitle: string;
+  scheduleFeaturedLocation: string;
+  scheduleFeaturedPosterAlt: string;
+  scheduleFeaturedRegister: string;
   metaInstructorsTitle: string;
   metaInstructorsDescription: string;
   metaScheduleTitle: string;

@@ -2,9 +2,8 @@
 import InnerPage from '../../../../components/layout/InnerPage.astro';
 import { localePaths, requireLocale } from '../../../../lib/locale';
 import { t } from '../../../../i18n';
-import { withBase } from '../../../../data/site';
+import { assetUrl, withBase, type Locale } from '../../../../data/site';
 import { programs } from '../../../../data/programs';
-import { formatEventLabel } from '../../../../lib/format';
 import { recordsForSection } from '../../../../data/imported-records';
 
 export function getStaticPaths() {
@@ -15,6 +14,26 @@ const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
 const pastOnsite = recordsForSection('programs/onsite');
 const pastOnline = recordsForSection('programs/online');
+const featuredPoster = assetUrl('/media/photos/ecotourism-rai-cherntawan-2027.webp');
+const featuredDate = '2027-02-13';
+const registerUrl = 'https://forms.gle/1rUrra6g7MdmVEv57';
+
+function formatScheduleMonth(month: number, yearCe: number, yearBe: number, locale: Locale): string {
+  const monthName = copy.monthNames[month - 1];
+  if (locale === 'th') return `${monthName} พ.ศ. ${yearBe}`;
+  if (locale === 'zh' || locale === 'ja') return `${yearCe}年${month}月`;
+  return `${monthName} ${yearCe}`;
+}
+
+function formatScheduleDate(iso: string, locale: Locale): string {
+  const yearCe = Number(iso.slice(0, 4));
+  const month = Number(iso.slice(5, 7));
+  const day = Number(iso.slice(8, 10));
+  const monthName = copy.monthNames[month - 1];
+  if (locale === 'th') return `${day} ${monthName} พ.ศ. ${yearCe + 543}`;
+  if (locale === 'zh' || locale === 'ja') return `${yearCe}年${month}月${day}日`;
+  return `${day} ${monthName} ${yearCe}`;
+}
 ---
 
 <InnerPage
@@ -24,84 +43,139 @@ const pastOnline = recordsForSection('programs/online');
   canonicalPath={`/${locale}/programs/schedule/`}
   heading={copy.scheduleTitle}
 >
-  <div class="prose">
-    <p>{copy.scheduleLead}</p>
-    <p class="badge">{copy.registrationClosed}</p>
-    <p class="note">{copy.scheduleUnconfirmedNote}</p>
+  <div class="schedule-page">
+    <section class="schedule-featured" aria-labelledby="featured-event-title">
+      <p class="eyebrow">{copy.scheduleFeaturedHeading}</p>
+      <h2 id="featured-event-title">{copy.scheduleFeaturedTitle}</h2>
+      <p class="schedule-featured-meta">
+        <span>{copy.eventDateLabel}: {formatScheduleDate(featuredDate, locale)}</span>
+        <span>{copy.locationLabel}: {copy.scheduleFeaturedLocation}</span>
+      </p>
+      <img
+        class="schedule-featured-poster"
+        src={featuredPoster}
+        alt={copy.scheduleFeaturedPosterAlt}
+        width="1024"
+        height="576"
+        fetchpriority="high"
+      />
+      <p class="schedule-featured-register">
+        <a class="btn" href={registerUrl} target="_blank" rel="noopener noreferrer">{copy.scheduleFeaturedRegister}</a>
+      </p>
+    </section>
 
-    <h2>{copy.onsiteCategoryLabel}</h2>
-    <h3>{copy.tentativeScheduleHeading}</h3>
-    <p class="note">{copy.proposedMonthsNote}</p>
-    <ul>
-      {
-        programs.onsite.proposedMonths.map((item) => (
-          <li>
-            {formatEventLabel(
-              {
-                id: item.id,
-                kind: 'onsite',
-                status: 'tentative',
-                startDate: null,
-                endDate: null,
-                month: item.month,
-                yearCe: 2027,
-                yearBe: 2570,
-                showAsUpcoming: true,
-              },
-              locale,
-            )}
-            — {copy.tentative}
-          </li>
-        ))
-      }
-    </ul>
+    <div class="prose">
+      <p>{copy.scheduleLead}</p>
+      <p class="badge">{copy.registrationClosed}</p>
+      <p class="note">{copy.scheduleUnconfirmedNote}</p>
 
-    <h2>{copy.onlineCategoryLabel}</h2>
-    <h3>{copy.tentativeScheduleHeading}</h3>
-    <p class="note">{copy.proposedDatesNote}</p>
-    <ul>
-      {
-        programs.online.proposedDates.map((date) => (
-          <li>
-            {formatEventLabel(
-              {
-                id: date,
-                kind: 'online',
-                status: 'tentative',
-                startDate: date,
-                endDate: date,
-                month: Number(date.slice(5, 7)),
-                yearCe: 2027,
-                yearBe: 2570,
-                showAsUpcoming: true,
-              },
-              locale,
-            )}
-            — {copy.tentative}
-          </li>
-        ))
-      }
-    </ul>
+      <h2>{copy.onsiteCategoryLabel}</h2>
+      <p class="note">{copy.proposedMonthsNote}</p>
+      <ul>
+        {
+          programs.onsite.proposedMonths.map((item) => (
+            <li>
+              {formatScheduleMonth(item.month, programs.onsite.proposedYearCe, programs.onsite.proposedYearBe, locale)}
+            </li>
+          ))
+        }
+      </ul>
 
-    <h2>{copy.pastActivitiesHeading}</h2>
+      <h2>{copy.onlineCategoryLabel}</h2>
+      <p class="note">{copy.proposedDatesNote}</p>
+      <ul>
+        {
+          programs.online.proposedDates.map((date) => (
+            <li>
+              {formatScheduleDate(date, locale)}
+            </li>
+          ))
+        }
+      </ul>
 
-    <ul class="program-archive-list">
-      {
-        pastOnsite.map((record) => (
-          <li>
-            <span class="badge">{copy.archived}</span>
-            <a href={withBase('/programs/onsite/', locale)}>{record.locales[locale].title}</a>
-          </li>
-        ))
-      }
-      {
-        pastOnline.map((record) => (
-          <li>
-            <span class="badge">{copy.archived}</span>
-            <a href={withBase('/programs/online/', locale)}>{record.locales[locale].title}</a>
-          </li>
-        ))
-      }
-    </ul>
+      <h2>{copy.pastActivitiesHeading}</h2>
+
+      <ul class="program-archive-list">
+        {
+          pastOnsite.map((record) => (
+            <li>
+              <a href={withBase('/programs/onsite/', locale)}>{record.locales[locale].title}</a>
+            </li>
+          ))
+        }
+        {
+          pastOnline.map((record) => (
+            <li>
+              <a href={withBase('/programs/online/', locale)}>{record.locales[locale].title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </InnerPage>
+
+<style>
+  .schedule-page {
+    display: grid;
+    gap: var(--space-6);
+    width: 100%;
+  }
+
+  .schedule-featured {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: stretch;
+    width: 100%;
+    margin-inline: auto;
+    padding: var(--space-5);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .schedule-featured h2 {
+    margin: 0;
+  }
+
+  .schedule-featured-meta {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .schedule-featured-poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: center;
+    background: var(--color-ivory);
+    border-radius: var(--radius-sm);
+  }
+
+  .schedule-featured-register {
+    margin: 0;
+  }
+
+  .schedule-page > .prose {
+    margin-inline: auto;
+  }
+
+  .schedule-page .program-archive-list li {
+    gap: 0;
+  }
+
+  @media (max-width: 719px) {
+    .schedule-featured {
+      padding: var(--space-4);
+    }
+
+    .schedule-featured-register .btn {
+      width: 100%;
+    }
+  }
+</style>
