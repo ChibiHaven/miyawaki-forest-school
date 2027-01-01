@@ -2,9 +2,7 @@
 import InnerPage from '../../../../components/layout/InnerPage.astro';
 import { localePaths, requireLocale } from '../../../../lib/locale';
 import { t } from '../../../../i18n';
-import { assetUrl, withBase, type Locale } from '../../../../data/site';
-import { programs } from '../../../../data/programs';
-import { recordsForSection } from '../../../../data/imported-records';
+import { assetUrl, type Locale } from '../../../../data/site';
 
 export function getStaticPaths() {
   return localePaths();
@@ -12,18 +10,9 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
-const pastOnsite = recordsForSection('programs/onsite');
-const pastOnline = recordsForSection('programs/online');
 const featuredPoster = assetUrl('/media/photos/ecotourism-rai-cherntawan-2027.webp');
 const featuredDate = '2027-02-13';
 const registerUrl = 'https://forms.gle/1rUrra6g7MdmVEv57';
-
-function formatScheduleMonth(month: number, yearCe: number, yearBe: number, locale: Locale): string {
-  const monthName = copy.monthNames[month - 1];
-  if (locale === 'th') return `${monthName} พ.ศ. ${yearBe}`;
-  if (locale === 'zh' || locale === 'ja') return `${yearCe}年${month}月`;
-  return `${monthName} ${yearCe}`;
-}
 
 function formatScheduleDate(iso: string, locale: Locale): string {
   const yearCe = Number(iso.slice(0, 4));
@@ -63,76 +52,32 @@ function formatScheduleDate(iso: string, locale: Locale): string {
         <a class="btn" href={registerUrl} target="_blank" rel="noopener noreferrer">{copy.scheduleFeaturedRegister}</a>
       </p>
     </section>
-
-    <div class="prose">
-      <p>{copy.scheduleLead}</p>
-      <p class="badge">{copy.registrationClosed}</p>
-      <p class="note">{copy.scheduleUnconfirmedNote}</p>
-
-      <h2>{copy.onsiteCategoryLabel}</h2>
-      <p class="note">{copy.proposedMonthsNote}</p>
-      <ul>
-        {
-          programs.onsite.proposedMonths.map((item) => (
-            <li>
-              {formatScheduleMonth(item.month, programs.onsite.proposedYearCe, programs.onsite.proposedYearBe, locale)}
-            </li>
-          ))
-        }
-      </ul>
-
-      <h2>{copy.onlineCategoryLabel}</h2>
-      <p class="note">{copy.proposedDatesNote}</p>
-      <ul>
-        {
-          programs.online.proposedDates.map((date) => (
-            <li>
-              {formatScheduleDate(date, locale)}
-            </li>
-          ))
-        }
-      </ul>
-
-      <h2>{copy.pastActivitiesHeading}</h2>
-
-      <ul class="program-archive-list">
-        {
-          pastOnsite.map((record) => (
-            <li>
-              <a href={withBase('/programs/onsite/', locale)}>{record.locales[locale].title}</a>
-            </li>
-          ))
-        }
-        {
-          pastOnline.map((record) => (
-            <li>
-              <a href={withBase('/programs/online/', locale)}>{record.locales[locale].title}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
   </div>
 </InnerPage>
 
 <style>
   .schedule-page {
     display: grid;
-    gap: var(--space-6);
+    justify-items: center;
     width: 100%;
   }
 
   .schedule-featured {
     display: grid;
     gap: var(--space-3);
-    justify-items: stretch;
-    width: 100%;
+    justify-items: center;
+    width: min(100%, 64rem);
     margin-inline: auto;
     padding: var(--space-5);
+    text-align: center;
     background: var(--color-paper);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-soft);
+  }
+
+  .schedule-featured .eyebrow {
+    margin: 0;
   }
 
   .schedule-featured h2 {
@@ -142,6 +87,7 @@ function formatScheduleDate(iso: string, locale: Locale): string {
   .schedule-featured-meta {
     display: grid;
     gap: var(--space-1);
+    justify-items: center;
     margin: 0;
     color: var(--color-muted);
   }
@@ -150,7 +96,6 @@ function formatScheduleDate(iso: string, locale: Locale): string {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 9;
     object-fit: contain;
     object-position: center;
     background: var(--color-ivory);
@@ -158,24 +103,15 @@ function formatScheduleDate(iso: string, locale: Locale): string {
   }
 
   .schedule-featured-register {
+    display: flex;
+    justify-content: center;
+    width: 100%;
     margin: 0;
-  }
-
-  .schedule-page > .prose {
-    margin-inline: auto;
-  }
-
-  .schedule-page .program-archive-list li {
-    gap: 0;
   }
 
   @media (max-width: 719px) {
     .schedule-featured {
       padding: var(--space-4);
-    }
-
-    .schedule-featured-register .btn {
-      width: 100%;
     }
   }
 </style>
