@@ -1,11 +1,9 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
 import ProtectedText from '../../../components/content/ProtectedText.astro';
-import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { homeRevision } from '../../../data/home-revision';
 import { t } from '../../../i18n';
-import { recordsForSection } from '../../../data/imported-records';
 
 export function getStaticPaths() {
   return localePaths();
@@ -21,7 +19,6 @@ const dimensions = [
   { id: 'inner', title: copy.dimInnerTitle, body: copy.dimInnerBody },
   { id: 'global', title: copy.dimGlobalTitle, body: copy.dimGlobalBody },
 ];
-const peaceRecords = recordsForSection('peace');
 ---
 
 <InnerPage
@@ -45,22 +42,15 @@ const peaceRecords = recordsForSection('peace');
         </article>
       ))}
     </div>
-    <section class="prose peace-records">
-      <h2><ProtectedText text={copy.pastActivitiesHeading} /></h2>
-      <div class="imported-list">
-        {peaceRecords.map((record) => <ImportedRecord record={record} locale={locale} />)}
-      </div>
-    </section>
   </div>
 </InnerPage>
 
 <style>
-  .peace-editorial { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
-  .peace-intro, .peace-records { width: 100%; margin-inline: auto; }
+  .peace-editorial { display: grid; gap: clamp(2rem, 4vw, 3.5rem); padding-bottom: clamp(0.5rem, 2vw, 1.25rem); }
+  .peace-intro { width: 100%; margin-inline: auto; }
   .peace-intro > p:first-child { color: var(--color-canopy); font-size: var(--text-lg); font-weight: 700; }
-  .peace-records > h2 { text-align: center; margin-top: 0; }
   .peace-dimensions { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; }
-  .peace-dimension { min-width: 0; padding: clamp(1.25rem, 2.6vw, 2rem); background: var(--color-sage); border: 1px solid var(--color-line); border-top: 3px solid var(--color-leaf); border-radius: var(--radius-md); }
+  .peace-dimension { min-width: 0; padding: clamp(1.25rem, 2.6vw, 2rem); background: var(--color-sage); border: 1px solid var(--color-line); border-top: 3px solid var(--color-brand); border-radius: var(--radius-md); }
   .peace-dimension > h2 { margin: 0 0 .8rem; font-size: var(--text-lg); }
   .peace-dimension > p { margin: 0; }
   @media (min-width: 720px) {

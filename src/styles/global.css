@@ -52,7 +52,8 @@ a {
 }
 
 a:hover {
-  color: var(--color-brand);
+  color: var(--color-canopy);
+  text-decoration-color: var(--color-brand);
 }
 
 :focus-visible {
@@ -97,7 +98,7 @@ a:hover {
 
 .eyebrow {
   margin: 0 0 var(--space-2);
-  color: var(--color-brand);
+  color: var(--color-canopy);
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -155,6 +156,7 @@ p {
   text-decoration: none;
   text-align: center;
   max-inline-size: 100%;
+  font-size: 1.1875rem;
   font-weight: 700;
   cursor: pointer;
   background: var(--color-brand);
@@ -333,7 +335,18 @@ p {
 .lang-switch a[aria-current="true"] {
   font-weight: 700;
   text-decoration: underline;
+  text-decoration-color: var(--color-brand);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
+}
+
+.site-header.is-solid .nav-desktop a[aria-current="page"],
+.site-header:not(.is-overlay) .nav-desktop a[aria-current="page"],
+.site-header.is-solid .nav-desktop .nav-dropdown-link[aria-current="page"],
+.site-header:not(.is-overlay) .nav-desktop .nav-dropdown-link[aria-current="page"],
+.site-header.is-solid .lang-switch a[aria-current="true"],
+.site-header:not(.is-overlay) .lang-switch a[aria-current="true"] {
+  color: var(--color-canopy);
 }
 
 .nav-dropdown {
@@ -416,12 +429,15 @@ p {
 
 .nav-dropdown-menu a:hover,
 .nav-dropdown-menu a[aria-current="page"] {
-  color: var(--color-brand);
+  color: var(--color-canopy);
+  text-decoration-color: var(--color-brand);
 }
 
 .nav-dropdown-menu a[aria-current="page"] {
   font-weight: 700;
   text-decoration: underline;
+  text-decoration-color: var(--color-brand);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
 }
 
@@ -498,6 +514,8 @@ p {
 .nav-drawer a[aria-current="page"],
 .nav-drawer .nav-dropdown-link[aria-current="page"] {
   font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--color-brand);
+  padding-inline-start: 0.55rem;
 }
 
 .site-header.is-solid .nav-drawer a,
@@ -776,7 +794,7 @@ html { scroll-padding-top: calc(var(--header-offset, var(--header-h)) + 1rem); }
   width: 3.5rem;
   height: 3px;
   border-radius: 2px;
-  background: var(--color-leaf);
+  background: var(--color-brand);
   margin: 1.1rem auto 0;
 }
 .page-hero > .prose,

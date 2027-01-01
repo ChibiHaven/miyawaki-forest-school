@@ -3,7 +3,7 @@
    rather than inventing a second visual system. */
 :root {
   --color-canopy: #084d32;
-  --color-brand: #176f43;
+  --color-brand: #038d33;
   --color-leaf: #92b85a;
   --color-ivory: #f7f6ef;
   --color-paper: #fffefa;
@@ -13,11 +13,10 @@
   --color-ink: #17362a;
   --color-muted: #466052;
   --color-line: #d8dfd2;
-  --color-focus: #0b5f2c;
+  --color-focus: #038d33;
   --color-overlay: rgba(8, 77, 50, 0.62);
   --color-header-solid: rgba(250, 249, 244, 0.98);
-  /* Approximate poster fill samples from the asset README. Not official brand guidelines.
-     Existing canopy, brand, leaf, ivory, and ink tokens remain the site palette. */
+  /* Poster fill samples from the asset README. Brand green is the site primary. */
   --color-poster-green: #038d33;
   --color-poster-ivory: #f2f1eb;
   --color-poster-leaf: #f3fadc;

@@ -74,6 +74,12 @@
 
 .news-card-more a {
   font-weight: 700;
+  color: var(--color-canopy);
+}
+
+.news-card-more a:hover,
+.news-card-more a:focus-visible {
+  color: var(--color-brand);
 }
 
 .news-home-actions,
@@ -113,8 +119,9 @@
 }
 
 .news-pagination span[aria-current='page'] {
-  background: var(--color-canopy);
+  background: var(--color-brand);
   color: var(--color-white);
+  font-size: 1.1875rem;
 }
 
 .news-pagination .is-disabled {
