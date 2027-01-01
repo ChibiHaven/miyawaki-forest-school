@@ -505,6 +505,12 @@ p {
 
 .site-footer a {
   color: var(--color-ivory);
+  text-decoration: none;
+}
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-leaf);
+  text-decoration: none;
 }
 
 .footer-grid {
@@ -784,7 +790,6 @@ html { scroll-padding-top: calc(var(--header-offset, var(--header-h)) + 1rem); }
 .footer-grid > div { min-width: 0; }
 .footer-grid h2 { margin-bottom: .8rem; }
 .footer-list a { min-height: 2.2rem; line-height: 1.5; }
-.footer-list a:hover { color: var(--color-leaf); text-decoration: none; }
 .site-footer :focus-visible { outline-color: var(--color-leaf); }
 .footer-grid p { margin-bottom: .8rem; }
 .site-header.is-solid { border-bottom: 1px solid var(--color-line); }

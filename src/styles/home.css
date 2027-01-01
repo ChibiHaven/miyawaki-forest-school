@@ -426,26 +426,53 @@
 .peace-dimension-links span { margin-inline-end: .35rem; }
 .peace-quote {
   position: relative;
+  width: fit-content;
+  max-width: min(100%, 62rem);
   margin: 2rem auto;
-  max-width: 62rem;
   font-size: clamp(1rem, 1.85vw, 1.45rem);
   font-weight: 700;
-  line-height: 1.85;
+  line-height: 1.7;
   text-align: center;
-  padding: 1.8rem clamp(1.9rem, 5vw, 4.6rem) 2.35rem;
+  padding: 1.8rem clamp(2.25rem, 4vw, 3.5rem) 2.4rem;
 }
-.peace-quote span { display: block; overflow-wrap: anywhere; }
-.peace-quote::before, .peace-quote::after {
+
+/* The marks follow the actual first and last lines, not the page edges. */
+.peace-quote span {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.peace-quote span:first-child::before,
+.peace-quote span:last-child::after {
   position: absolute;
   color: #fff;
-  font-family: "Noto Sans", sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
-  font-size: clamp(3rem, 6.5vw, 5rem);
-  line-height: 1;
+  font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+  line-height: .95;
   pointer-events: none;
 }
-.peace-quote::before { content: '“'; inset: .8rem auto auto 0; }
-.peace-quote::after { content: '”'; inset: auto 0 -.5rem auto; }
+.peace-quote span:first-child::before {
+  content: '“';
+  inset-inline-end: calc(100% + .55rem);
+  inset-block-start: -.14em;
+}
+.peace-quote span:last-child::after {
+  content: '”';
+  inset-inline-start: calc(100% + .55rem);
+  inset-block-end: -.42em;
+}
+@media (max-width: 420px) {
+  .peace-quote span:first-child::before {
+    inset-inline-end: calc(100% + .25rem);
+  }
+  .peace-quote span:last-child::after {
+    inset-inline-start: calc(100% + .25rem);
+  }
+}
 @media (min-width: 720px) { .peace-dimension-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .seed-banner { margin: 0; }
 .seed-banner img { width: 100%; height: auto; border-radius: var(--radius-md); }
