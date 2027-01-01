@@ -1,29 +1,91 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
+import ProtectedText from '../../../components/content/ProtectedText.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { sdgs } from '../../../data/sdgs';
+import { sdgEditorial, sdgColors } from '../../../data/sdg-editorial';
+import { assetUrl } from '../../../data/site';
 
-export function getStaticPaths() {
-  return localePaths();
-}
-
+export function getStaticPaths() { return localePaths(); }
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
+const editorial = sdgEditorial[locale];
+const poster = assetUrl('/images/sdgs/miyawaki-sdgs-10.webp');
 ---
 
-<InnerPage
-  locale={locale}
-  title={copy.metaSdgsTitle}
-  description={copy.metaSdgsDescription}
-  canonicalPath={`/${locale}/sdgs/`}
-  heading="UN SDGs"
->
-  <div class="prose">
-    <p>{copy.sdgDisclaimer}</p>
-    <ul>
-      {sdgs.map((goal) => <li>SDG {goal.id}</li>)}
-    </ul>
-
-  </div>
+<InnerPage locale={locale} title={copy.metaSdgsTitle} description={editorial.intro}
+  canonicalPath={`/${locale}/sdgs/`} heading={editorial.heading}>
+  <section class="sdg-intro" aria-labelledby="sdg-intro-title">
+    <div class="sdg-ratio" aria-hidden="true"><strong>10</strong><span>/ 17</span></div>
+    <div class="sdg-intro-copy">
+      <h2 id="sdg-intro-title"><ProtectedText text={editorial.section} /></h2>
+      <p>{editorial.intro}</p>
+      <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener noreferrer">{editorial.unLink} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="sdg-section" aria-labelledby="sdg-goals-title">
+    <h2 id="sdg-goals-title">{editorial.example}</h2>
+    <div class="sdg-grid">
+      {sdgs.map((goal, index) => (
+        <article class="sdg-card" id={goal.slug} style={`--goal-color: ${sdgColors[index]}`}>
+          <div class="sdg-number" aria-hidden="true"><small>SDG</small><strong>{goal.id}</strong></div>
+          <div class="sdg-content">
+            <h3><span class="visually-hidden">SDG {goal.id}: </span><ProtectedText text={editorial.goals[index][0]} /></h3>
+            <p>{editorial.goals[index][1]}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <details class="sdg-poster">
+    <summary>{editorial.poster}<span aria-hidden="true">+</span></summary>
+    <figure>
+      <a href={poster} target="_blank" rel="noopener noreferrer" aria-label={editorial.enlarge}>
+        <img src={poster} width="1199" height="1312" alt={editorial.posterAlt} loading="lazy" decoding="async" />
+      </a>
+      <figcaption><a href={poster} target="_blank" rel="noopener noreferrer">{editorial.enlarge} ↗</a></figcaption>
+    </figure>
+  </details>
+  <p class="sdg-note">{editorial.disclaimer}</p>
 </InnerPage>
+
+<style>
+  .sdg-intro {
+    display: grid; gap: clamp(1rem,3vw,2.5rem); align-items: center;
+    background: var(--color-sage); border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg); padding: clamp(1.4rem,4vw,3rem);
+    margin-bottom: clamp(2.5rem,6vw,4.5rem);
+  }
+  .sdg-ratio { display: flex; align-items: baseline; justify-content: center; gap: .6rem; color: var(--color-canopy); white-space: nowrap; }
+  .sdg-ratio strong { font-size: clamp(4rem,12vw,7rem); line-height: 1; color: var(--color-brand); font-variant-numeric: tabular-nums; }
+  .sdg-ratio span { font-size: clamp(1.45rem,4vw,2.5rem); font-weight: 700; }
+  .sdg-intro-copy { text-align: center; min-width: 0; }
+  .sdg-intro-copy h2 { margin-bottom: .75rem; }
+  .sdg-intro-copy p { color: var(--color-muted); margin-bottom: .75rem; }
+  .sdg-intro-copy a { font-size: var(--text-sm); text-underline-offset: .22em; font-weight: 700; }
+  .sdg-section > h2 { text-align: center; margin-bottom: clamp(1.15rem,3vw,2rem); }
+  .sdg-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .sdg-card { display: grid; grid-template-columns: clamp(3.25rem,14vw,5rem) minmax(0,1fr); gap: clamp(.8rem,2vw,1.3rem); align-items: start; min-width: 0; background: var(--color-paper); border: 1px solid var(--color-line); border-left: 4px solid var(--goal-color); border-radius: var(--radius-md); padding: clamp(.95rem,2.6vw,1.6rem); }
+  .sdg-number { aspect-ratio: 1; display: flex; align-items: center; flex-direction: column; justify-content: center; color: white; background: var(--goal-color); border-radius: var(--radius-sm); line-height: 1.05; }
+  .sdg-number small { font-size: .78rem; font-weight: 700; letter-spacing: .025em; }
+  .sdg-number strong { font-size: clamp(1.65rem,4vw,2.5rem); font-variant-numeric: tabular-nums; }
+  .sdg-content { min-width: 0; }
+  .sdg-content h3 { margin: .1rem 0 .55rem; line-height: 1.45; text-wrap: balance; }
+  .sdg-content p { margin: 0; color: var(--color-muted); overflow-wrap: break-word; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sdg-poster { margin: clamp(2rem,5vw,3rem) auto 1.25rem; max-width: 48rem; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: hidden; }
+  .sdg-poster summary { display: flex; gap: 1rem; align-items: center; justify-content: space-between; cursor: pointer; padding: 1rem 1.4rem; font-weight: 700; color: var(--color-canopy); list-style: none; }
+  .sdg-poster summary::-webkit-details-marker { display: none; }
+  .sdg-poster summary span { font-size: 1.6rem; line-height: 1; color: var(--color-brand); }
+  .sdg-poster[open] summary span { transform: rotate(45deg); }
+  .sdg-poster figure { margin: 0; padding: 0 1rem 1rem; }
+  .sdg-poster img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+  .sdg-poster figcaption { text-align: center; font-size: var(--text-sm); margin-top: .6rem; }
+  .sdg-note { max-width: 52rem; margin: 0 auto; color: var(--color-muted); text-align: center; font-size: var(--text-sm); }
+  @media (min-width: 760px) {
+    .sdg-intro { grid-template-columns: minmax(0, .85fr) minmax(0,1.6fr); }
+    .sdg-intro-copy { text-align: start; }
+    .sdg-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+</style>

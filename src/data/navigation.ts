@@ -84,6 +84,11 @@ export const primaryNav: NavItem[] = [
     },
   },
   {
+    id: 'sdgs',
+    path: '/sdgs/',
+    labels: { th: 'UN SDGs', en: 'UN SDGs', zh: 'UN SDGs', ja: 'UN SDGs' },
+  },
+  {
     id: 'join',
     path: '/join/',
     labels: { th: 'สมัครเข้าร่วม', en: 'Join Us', zh: '加入我们', ja: '参加・募集' },

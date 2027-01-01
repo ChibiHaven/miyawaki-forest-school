@@ -1,0 +1,210 @@
+[
+  {
+    "id": "about",
+    "title": "About the school",
+    "items": [
+      {
+        "q": "What is Miyawaki Forest School?",
+        "a": "It is a learning centre for ecosystem restoration and forest planting following Professor Akira Miyawaki’s approach, with a focus on biodiversity and sustainable coexistence with nature."
+      },
+      {
+        "q": "Why was Miyawaki Forest School founded?",
+        "a": "To share forest-planting knowledge, raise awareness of environmental conservation and promote peace through the restoration of nature."
+      },
+      {
+        "q": "Who founded Miyawaki Forest School?",
+        "a": "Venerable Phra Medhivajirodom (V. Vajiramedhi) initiated the school with the vision of cultivating peace through forest planting and improving quality of life."
+      },
+      {
+        "q": "Where is Miyawaki Forest School located?",
+        "a": "Within Rai Cherntawan, Huai Sak Subdistrict, Mueang Chiang Rai District, Chiang Rai, Thailand."
+      },
+      {
+        "q": "How is Miyawaki Forest School different from conventional tree planting?",
+        "a": "It focuses on ecosystem restoration using diverse native tree species suited to the site and dense planting, together with environmental education and peacebuilding."
+      }
+    ]
+  },
+  {
+    "id": "founder",
+    "title": "V. Vajiramedhi",
+    "items": [
+      {
+        "q": "What role does V. Vajiramedhi play in the school?",
+        "a": "He initiated and promotes forest planting as a path to peace, applying Buddhist principles to nature conservation."
+      },
+      {
+        "q": "What does “Planting forests = cultivating peace” mean?",
+        "a": "Planting forests not only restores the environment but can also foster inner peace, social cooperation and balance between people and nature."
+      },
+      {
+        "q": "How does Buddhism relate to forest conservation?",
+        "a": "Buddhism emphasises compassion, non-harm, moderation and awareness of the interconnectedness of all things, values that support ecosystem conservation."
+      },
+      {
+        "q": "What is Buddhist ecology?",
+        "a": "An approach applying Buddhist teachings to understanding the relationship between people, nature and the environment, with the aim of harmonious coexistence."
+      },
+      {
+        "q": "How can the public carry forward V. Vajiramedhi’s vision?",
+        "a": "People can begin by planting trees, caring for the environment, reducing wasteful resource use and joining forest planting and learning activities at the school."
+      }
+    ]
+  },
+  {
+    "id": "onsite",
+    "title": "On-site training and activities",
+    "items": [
+      {
+        "q": "What does Miyawaki forest training cover?",
+        "a": "Ecosystem restoration, site assessment, selection of native species, soil preparation, planting and post-planting forest care."
+      },
+      {
+        "q": "Who can apply to take part in the courses?",
+        "a": "Members of the public, school and university students, farmers, entrepreneurs, public and private organisations, and anyone interested in nature conservation."
+      },
+      {
+        "q": "Can I attend training without previous forest-planting experience?",
+        "a": "Yes. Courses are designed to teach fundamental knowledge and promote learning through hands-on practice."
+      },
+      {
+        "q": "Will training participants receive a certificate?",
+        "a": "Certificates depend on the details and requirements of each course cohort, which will be communicated before registration."
+      },
+      {
+        "q": "How do I register for a course?",
+        "a": "Check the training schedule on the school’s website and complete the registration form according to the course details."
+      }
+    ]
+  },
+  {
+    "id": "online",
+    "title": "Online courses and e-books",
+    "items": [
+      {
+        "q": "What are Miyawaki Forest School’s online courses?",
+        "a": "Online learning about forest planting and ecosystem restoration, providing access to interested learners regardless of location."
+      },
+      {
+        "q": "What topics are covered in online learning?",
+        "a": "Miyawaki principles, tree species selection, site preparation, forest care, biodiversity and sustainable development."
+      },
+      {
+        "q": "Can I study online from elsewhere in Thailand or abroad?",
+        "a": "Yes, from anywhere with suitable devices and internet access. Review the course details and teaching language before registering."
+      },
+      {
+        "q": "Can I watch recordings or review the course content later?",
+        "a": "This depends on the format of the individual course. Check the activity details for information on recordings and learning materials."
+      },
+      {
+        "q": "Where can I download books and documents about Miyawaki forests?",
+        "a": "Find the school's published e-books, articles and documents through the e-book and Activities & News pages."
+      }
+    ]
+  },
+  {
+    "id": "peace",
+    "title": "Six Dimensions of Peace",
+    "items": [
+      {
+        "q": "What are the Six Dimensions of Peace?",
+        "a": "A holistic concept encompassing environmental, economic, social, family and inner peace, as well as global peace."
+      },
+      {
+        "q": "How does planting forests support environmental peace?",
+        "a": "Restoring ecosystems can increase biodiversity, support carbon storage and help restore balance between people and nature."
+      },
+      {
+        "q": "How is forest planting connected to economic and social peace?",
+        "a": "Forest restoration can create livelihood opportunities, support community economies and encourage cooperation in the stewardship of natural resources."
+      },
+      {
+        "q": "How can forest planting foster family and inner peace?",
+        "a": "Planting activities offer families time together, opportunities for mindfulness and responsibility, and a closer relationship with nature."
+      },
+      {
+        "q": "How can forest planting contribute to global peace?",
+        "a": "Joint restoration provides a foundation for cooperation across communities, organisations and nations in responding to environmental challenges and building a sustainable future."
+      }
+    ]
+  },
+  {
+    "id": "seed-bank",
+    "title": "Seed bank",
+    "items": [
+      {
+        "q": "What is a seed bank?",
+        "a": "A place for collecting, conserving and storing native tree seeds to preserve genetic diversity and support ecosystem restoration."
+      },
+      {
+        "q": "Why is conserving native tree seeds important?",
+        "a": "Native trees are connected to local ecosystems. Conserving their seeds helps protect biodiversity and natural resources for future generations."
+      },
+      {
+        "q": "What role does the seed bank play in Miyawaki forest planting?",
+        "a": "It supports the sourcing of native seeds and seedlings suited to local conditions for planting and restoration."
+      },
+      {
+        "q": "How can the public request seedlings?",
+        "a": "Contact the school to enquire, stating the planting purpose, site and quantity needed. Allocation depends on project readiness and criteria."
+      },
+      {
+        "q": "Can I donate seeds or support the seed bank?",
+        "a": "Contact the school about contributing seeds, seedlings, propagation equipment or volunteering."
+      }
+    ]
+  },
+  {
+    "id": "news",
+    "title": "Activities and news",
+    "items": [
+      {
+        "q": "What is a Miyawaki forest?",
+        "a": "A forest planted according to the approach of Japanese botanist Professor Akira Miyawaki, using diverse native trees planted densely to restore ecosystems."
+      },
+      {
+        "q": "What are the main steps in Miyawaki forest planting?",
+        "a": "Six steps: 1) assess the site and ecosystem; 2) select native trees; 3) prepare and improve soil; 4) prepare seedlings; 5) plant and mulch; 6) care for and monitor growth."
+      },
+      {
+        "q": "How can Miyawaki forests help address the climate crisis?",
+        "a": "They can increase green space, promote carbon storage, reduce local heat and improve ecosystem resilience to climate change."
+      },
+      {
+        "q": "What is a forest pilgrimage (Wanayatra)?",
+        "a": "An activity connecting walking, mindfulness, nature learning and forest conservation to build environmental awareness and participation."
+      },
+      {
+        "q": "Where can I follow the school’s activities and news?",
+        "a": "Follow the school’s official website and social media for news, articles, activities and training schedules."
+      }
+    ]
+  },
+  {
+    "id": "sdgs",
+    "title": "Sustainable Development Goals (UN SDGs)",
+    "items": [
+      {
+        "q": "What are the Sustainable Development Goals?",
+        "a": "The United Nations’ 17 goals address economic, social and environmental challenges for a sustainable future."
+      },
+      {
+        "q": "Which goals align with Miyawaki Forest School’s approach?",
+        "a": "The school's approach can be connected with SDGs 3, 4, 6, 10, 11, 13, 14, 15, 16 and 17. The UN SDGs page explains each goal and example contributions."
+      },
+      {
+        "q": "How does Miyawaki forest planting support climate action?",
+        "a": "Increasing forest area can support carbon storage, ecosystem restoration and adaptation to climate change, aligning with goals 13 and 15."
+      },
+      {
+        "q": "How can the school track its sustainability progress?",
+        "a": "Possible indicators include trees planted, forest area restored, tree survival rates, biodiversity, participation and partnerships."
+      },
+      {
+        "q": "How can individuals and organisations contribute to the SDGs?",
+        "a": "Join forest planting, share knowledge, attend training, develop environmental projects or partner with the school to promote sustainable development together."
+      }
+    ]
+  }
+]

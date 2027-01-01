@@ -1,0 +1,92 @@
+---
+import ProtectedText from './ProtectedText.astro';
+import { faqCopy, faqLinks, faqGroupsForPage } from '../../data/faq';
+import { withBase, type Locale } from '../../data/site';
+
+interface Props {
+  locale: Locale;
+  canonicalPath: string;
+}
+
+const { locale, canonicalPath } = Astro.props;
+const copy = faqCopy[locale];
+const groups = faqGroupsForPage(locale, canonicalPath);
+const currentRoute = canonicalPath.replace(/\/+$/, '') + '/';
+
+function usefulLink(path: string): boolean {
+  // Do not link an answer back to the same page.
+  return path.startsWith('https://') || `/${locale}${path}`.replace(/\/+$/, '') + '/' !== currentRoute;
+}
+---
+
+{groups.length > 0 && (
+  <section class="context-faq" aria-labelledby="context-faq-title">
+    <div class="wrap context-faq-inner">
+      <header class="context-faq-heading">
+        <h2 id="context-faq-title"><ProtectedText text={copy.title} /></h2>
+      </header>
+      <div class="context-faq-groups">
+        {groups.map((group) => (
+          <section class="context-faq-group" aria-labelledby={`context-faq-${group.id}`}>
+            <h3 id={`context-faq-${group.id}`} class:list={[{ 'visually-hidden': groups.length === 1 }]}>
+              <ProtectedText text={group.title} />
+            </h3>
+            <div class="context-faq-items">
+              {group.items.map((item) => (
+                <details class="context-faq-item" name="context-faq-question">
+                  <summary>
+                    <span class="context-faq-question"><ProtectedText text={item.q} /></span>
+                    <span class="context-faq-plus" aria-hidden="true"></span>
+                  </summary>
+                  <div class="context-faq-answer">
+                    <p><ProtectedText text={item.a} /></p>
+                    {faqLinks[`${group.id}:${item.index}`]?.filter((link) => usefulLink(link.path)).map((link) => (
+                      <a class="context-faq-related" href={link.path.startsWith('https://') ? link.path : withBase(link.path, locale)}>
+                        {copy[link.label]} <span aria-hidden="true">→</span>
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .context-faq {
+    background: var(--color-sage);
+    border-top: 1px solid var(--color-line);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .context-faq-inner { max-width: 58rem; }
+  .context-faq-heading { text-align: center; margin-bottom: clamp(1.5rem, 4vw, 2.25rem); }
+  .context-faq-heading h2 { margin: 0; color: var(--color-canopy); font-size: var(--text-xl); text-wrap: balance; }
+  .context-faq-heading::after { content: ''; display: block; width: 3.5rem; height: 3px; background: var(--color-brand); border-radius: 99px; margin: .9rem auto 0; }
+  .context-faq-groups { display: grid; gap: clamp(1.65rem, 4vw, 2.5rem); min-width: 0; }
+  .context-faq-group { min-width: 0; }
+  .context-faq-group h3 { margin: 0 0 .85rem; font-size: var(--text-lg); color: var(--color-canopy); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .context-faq-items { display: grid; gap: .65rem; }
+  .context-faq-item { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-sm); min-width: 0; }
+  .context-faq-item[open] { border-color: var(--color-brand); box-shadow: var(--shadow-soft); }
+  .context-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: clamp(.95rem,2.4vw,1.2rem); cursor: pointer; font-weight: 700; color: var(--color-canopy); list-style: none; min-height: var(--touch); }
+  .context-faq-item summary:hover { color: var(--color-brand); }
+  .context-faq-item summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+  .context-faq-item summary::-webkit-details-marker { display: none; }
+  .context-faq-question { min-width: 0; overflow-wrap: break-word; line-height: 1.55; }
+  .context-faq-plus { width: 1.75rem; height: 1.75rem; flex-shrink: 0; display: grid; place-items: center; position: relative; color: var(--color-brand); background: var(--color-sage); border-radius: 50%; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .context-faq-plus::before, .context-faq-plus::after { content: ''; position: absolute; width: .85rem; height: 2px; border-radius: 99px; background: currentColor; transition: transform var(--dur-fast) var(--ease); }
+  .context-faq-plus::after { transform: rotate(90deg); }
+  .context-faq-item[open] .context-faq-plus { background: var(--color-canopy); color: white; }
+  .context-faq-item[open] .context-faq-plus::after { transform: rotate(0deg); }
+  .context-faq-answer { margin: 0 clamp(.95rem,2.4vw,1.2rem); border-top: 1px solid var(--color-line); padding: .9rem 0 1.15rem; color: var(--color-muted); overflow-wrap: break-word; }
+  .context-faq-answer p { margin: 0; line-height: 1.85; }
+  .context-faq-related { display: inline-block; font-size: var(--text-sm); font-weight: 700; margin: .7rem 1rem 0 0; text-underline-offset: .2em; }
+  @media (prefers-reduced-motion: reduce) {
+    .context-faq-plus, .context-faq-plus::before, .context-faq-plus::after { transition: none; }
+  }
+</style>
