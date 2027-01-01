@@ -14,7 +14,6 @@ export type Messages = {
   mottoEn: string;
   wordmarkNote: string;
   logoAlt: string;
-  footerTagline: string;
   footerContact: string;
   footerLinks: string;
   footerLanguages: string;
