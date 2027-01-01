@@ -51,10 +51,10 @@ export const primaryNav: NavItem[] = [
     id: 'programs',
     path: '/programs/',
     labels: {
-      th: 'หลักสูตรและกิจกรรม',
-      en: 'Courses & Activities',
-      zh: '课程与活动',
-      ja: '講座と活動',
+      th: 'หลักสูตร',
+      en: 'Courses',
+      zh: '课程',
+      ja: '講座',
     },
     children: coursesNav,
   },
@@ -77,16 +77,16 @@ export const primaryNav: NavItem[] = [
     id: 'news',
     path: '/news/',
     labels: {
-      th: 'ข่าวสารและความรู้',
-      en: 'News & Knowledge',
-      zh: '新闻与知识',
-      ja: 'ニュースと知識',
+      th: 'กิจกรรมและข่าว',
+      en: 'Activities & News',
+      zh: '活动与新闻',
+      ja: '活動とニュース',
     },
   },
   {
-    id: 'sdgs',
-    path: '/sdgs/',
-    labels: { th: 'UN SDGs', en: 'UN SDGs', zh: '联合国可持续发展目标', ja: '国連SDGs' },
+    id: 'join',
+    path: '/join/',
+    labels: { th: 'สมัครเข้าร่วม', en: 'Join Us', zh: '加入我们', ja: '参加・募集' },
   },
   {
     id: 'contact',
@@ -95,21 +95,10 @@ export const primaryNav: NavItem[] = [
   },
 ];
 
-export const footerLinks: NavItem[] = [
-  ...primaryNav.flatMap((item) =>
-    item.children ? [item, ...item.children.filter((child) => child.path !== item.path)] : [item],
-  ),
-  {
-    id: 'gallery',
-    path: '/gallery/',
-    labels: { th: 'คลังภาพ', en: 'Gallery', zh: '图库', ja: 'ギャラリー' },
-  },
-  {
-    id: 'privacy',
-    path: '/privacy/',
-    labels: { th: 'ความเป็นส่วนตัว', en: 'Privacy', zh: '隐私说明', ja: 'プライバシー' },
-  },
-];
+// Keep the footer synchronized with the desktop and mobile navigation.
+export const footerLinks: NavItem[] = primaryNav.flatMap((item) =>
+  item.children ? [item, ...item.children.filter((child) => child.path !== item.path)] : [item],
+);
 
 export function navHref(item: NavItem, locale: Locale): string {
   return withBase(item.path, locale);

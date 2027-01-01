@@ -38,8 +38,20 @@ export const site = {
     },
   },
   contact: {
-    phoneDisplay: '+66 65 662 4199',
-    phoneHref: 'tel:+66656624199',
+    phoneDisplay: '082-804-8954',
+    phoneHref: 'tel:+66828048954',
+    email: 'raicherntawan.official@gmail.com',
+    phones: [
+      { display: '082-804-8954', href: 'tel:+66828048954' },
+      { display: '081-727-3961', href: 'tel:+66817273961' },
+      { display: '082-787-1445', href: 'tel:+66827871445' },
+    ],
+    address: {
+      th: '217 หมู่25 บ้านใหม่สันป่าเหียง ต.ห้วยสัก อ.เมือง จ.เชียงราย 57000',
+      en: '217 Moo 25, Ban Mai San Pa Hiang, Huai Sak Subdistrict, Mueang Chiang Rai District, Chiang Rai 57000, Thailand',
+      zh: '泰国清莱府孟清莱县 Huai Sak 区 Ban Mai San Pa Hiang 村第25组217号，57000',
+      ja: 'タイ王国チェンライ県ムアンチェンライ郡フアイサック地区 Ban Mai San Pa Hiang、25区217番地、57000',
+    },
     facebookUrl: 'https://www.facebook.com/MiyawakiForestSchool',
     facebookLabel: 'facebook.com/MiyawakiForestSchool',
   },

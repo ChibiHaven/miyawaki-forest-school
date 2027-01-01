@@ -1,8 +1,9 @@
 ---
 import { footerLinks, navHref } from '../../data/navigation';
-import { localeMeta, locales, site, type Locale } from '../../data/site';
+import { localeMeta, locales, type Locale } from '../../data/site';
 import { t } from '../../i18n';
 import BrandLockup from './BrandLockup.astro';
+import ContactDetails from './ContactDetails.astro';
 
 interface Props {
   locale: Locale;
@@ -38,16 +39,7 @@ function localeHref(next: Locale): string {
     </div>
     <div>
       <h2>{copy.footerContact}</h2>
-      <p>
-        {copy.phone}: <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
-      </p>
-      <p>
-        {copy.facebook}:
-        <a href={site.contact.facebookUrl} rel="noopener noreferrer">{site.contact.facebookLabel}</a>
-      </p>
-      <p>
-        {copy.locationLabel}: {copy.locationValue}
-      </p>
+      <ContactDetails locale={locale} />
 
       <h2>{copy.footerLanguages}</h2>
       <p>

@@ -4,16 +4,15 @@ import '../../styles/news.css';
 import ProtectedText from '../../components/content/ProtectedText.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsCard from '../../components/news/NewsCard.astro';
-import VideoResource from '../../components/content/VideoResource.astro';
+import ChannelGallery from '../../components/content/ChannelGallery.astro';
 import { getAsset, homepageGalleryIds } from '../../data/assets';
 import { galleryCopy } from '../../data/gallery-copy';
 import { upcomingEvents } from '../../data/events';
 import { impact } from '../../data/impact';
 import { homepageFeaturedArticles } from '../../data/news-articles';
-import { getImportedRecord } from '../../data/imported-records';
 import { assetUrl, isLocale, locales, site, withBase, type Locale } from '../../data/site';
 import { t } from '../../i18n';
-import { formatEventLabel, formatIsoDate } from '../../lib/format';
+import { formatEventLabel } from '../../lib/format';
 import { getPublicCourse } from '../../data/courses';
 import { homeRevision } from '../../data/home-revision';
 
@@ -40,8 +39,6 @@ const aboutCopy = galleryCopy(copy, aboutPhoto.id);
 const dhammaIcon = getAsset('icon-planting-dhamma');
 const forestIcon = getAsset('icon-planting-forests');
 const peaceIcon = getAsset('icon-cultivating-peace');
-const channelVideo = getImportedRecord('sx-2026-forest-dhamma-peace-video');
-const channelText = channelVideo.locales[locale];
 const onlineCourse = getPublicCourse('online');
 const onsiteCourse = getPublicCourse('onsite');
 const onlinePhoto = getAsset('course-online');
@@ -192,9 +189,6 @@ const dimensions = [
         </div>
       </div>
       <p class="note reveal">{copy.impactCaveat}</p>
-      <p class="note">
-        {copy.sourceLabel}: {locale === 'th' ? 'อีบุ๊กไร่เชิญตะวัน หน้า 24' : impact.source}
-      </p>
     </div>
   </section>
 
@@ -224,17 +218,14 @@ const dimensions = [
               </div>
             </div>
             <div class="body">
-              <p class="course-description">{revision[kind].description}</p>
               <h3 class="course-schedule-heading"><ProtectedText text={revision.scheduleHeading} /></h3>
               <ul class="course-dates">
                 {upcomingEvents.filter((event) => event.kind === kind && event.yearCe === 2027).map((event) => (
                   <li>{formatEventLabel(event, locale)}</li>
                 ))}
               </ul>
-              <p class="note">{revision.scheduleNote}</p>
               <div class="course-enrollment">
                 <a class="btn" href={withBase('/contact/', locale)}>{revision.apply}</a>
-                <p class="note">{copy.registrationClosed} · {revision.registrationNote}</p>
               </div>
               <div class="course-benefits">
                 <h3><ProtectedText text={revision.rolesHeading} /></h3>
@@ -290,14 +281,7 @@ const dimensions = [
       <div class="channel-panel reveal">
         <h2 id="channel-title"><ProtectedText text={copy.channelTitle} /></h2>
         <p class="lead">{copy.channelBody}</p>
-        <div class="channel-media-grid channel-media-single">
-          <article class="channel-media-item">
-            <h3><ProtectedText text={channelText.title} /></h3>
-            {channelVideo.resource && <VideoResource resource={channelVideo.resource} title={channelText.title} locale={locale} />}
-            <p>{channelText.summary}</p>
-            {channelVideo.publishedOn && <p class="note">{copy.postDateLabel}: {formatIsoDate(channelVideo.publishedOn, locale)}</p>}
-          </article>
-        </div>
+        <ChannelGallery locale={locale} />
         <p><a class="btn btn-secondary" href={site.contact.facebookUrl} rel="noopener noreferrer">{copy.channelFacebookLabel}</a></p>
       </div>
     </div>
@@ -307,7 +291,6 @@ const dimensions = [
     <div class="wrap">
       <div class="section-head reveal">
         <h2 id="news-title"><ProtectedText text={copy.newsTitle} /></h2>
-        <p class="lead">{copy.newsLead}</p>
       </div>
       <div class="news-grid news-grid-home">
         {featuredNews.map((article) => (

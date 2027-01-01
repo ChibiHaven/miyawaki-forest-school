@@ -1,0 +1,75 @@
+---
+import InnerPage from '../../../components/layout/InnerPage.astro';
+import ProtectedText from '../../../components/content/ProtectedText.astro';
+import { localePaths, requireLocale } from '../../../lib/locale';
+import { assetUrl } from '../../../data/site';
+import { recruitmentCopy } from '../../../data/recruitment';
+import { t } from '../../../i18n';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const locale = requireLocale(Astro.params.lang);
+const copy = recruitmentCopy[locale];
+const siteCopy = t(locale);
+const poster = assetUrl('/media/photos/mfs-recruitment.webp');
+---
+
+<InnerPage
+  locale={locale}
+  title={`${copy.heading} | ${locale === 'en' ? siteCopy.brandName : siteCopy.brandNameLocal}`}
+  description={copy.description}
+  canonicalPath={`/${locale}/join/`}
+  heading={copy.heading}
+>
+  <section class="recruitment" aria-labelledby="recruitment-title">
+    <figure class="recruitment-poster">
+      <a href={poster} target="_blank" rel="noopener noreferrer" aria-label={copy.viewPoster}>
+        <img src={poster} alt={copy.posterAlt} width="1199" height="1312" fetchpriority="high" />
+      </a>
+      <figcaption>
+        <a href={poster} target="_blank" rel="noopener noreferrer">{copy.viewPoster} <span aria-hidden="true">↗</span></a>
+      </figcaption>
+    </figure>
+    <div class="recruitment-content">
+      <p class="eyebrow">{copy.announcement}</p>
+      <h2 id="recruitment-title"><ProtectedText text={copy.position} /></h2>
+      <p class="vacancies">{copy.vacancies}</p>
+
+      <h3>{copy.qualificationsTitle}</h3>
+      <ul class="qualifications">
+        {copy.qualifications.map((qualification) => <li>{qualification}</li>)}
+      </ul>
+
+      <div class="salary">
+        <h3>{copy.salaryTitle}</h3>
+        <p>{copy.salary}</p>
+      </div>
+
+      <div class="recruitment-contact">
+        <h3>{copy.applyTitle}</h3>
+        <p>{copy.office} ({copy.contact})</p>
+        <a class="btn" href="tel:+66817273961">{copy.call} 081-727-3961</a>
+      </div>
+    </div>
+  </section>
+</InnerPage>
+
+<style>
+  .recruitment { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: clamp(1.5rem, 4vw, 3rem); max-width: 68rem; margin-inline: auto; }
+  .recruitment-poster { margin: 0; min-width: 0; }
+  .recruitment-poster img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: var(--radius-md); border: 1px solid var(--color-line); }
+  .recruitment-poster figcaption { text-align: center; margin-top: .65rem; font-size: var(--text-sm); }
+  .recruitment-content { padding: clamp(1.15rem, 3vw, 2rem); background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-md); min-width: 0; }
+  .recruitment-content > h2 { margin: .35rem 0 .7rem; }
+  .recruitment-content h3 { margin: 1.4rem 0 .6rem; }
+  .vacancies { display: inline-block; padding: .35rem .95rem; border-radius: 999px; background: var(--color-sage-strong); color: var(--color-canopy); font-weight: 700; }
+  .qualifications { margin: 0; padding-inline-start: 1.35rem; }
+  .qualifications li + li { margin-top: .65rem; }
+  .salary, .recruitment-contact { border-top: 1px solid var(--color-line); margin-top: 1.25rem; }
+  .recruitment-contact p { margin-bottom: .85rem; }
+  .recruitment-contact .btn { max-width: 100%; }
+  @media (min-width: 900px) { .recruitment { grid-template-columns: minmax(0,1.04fr) minmax(0,1fr); } }
+  @media (max-width: 700px) { .recruitment-poster { max-width: 35rem; margin-inline: auto; } }
+</style>

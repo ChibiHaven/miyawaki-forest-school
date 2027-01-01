@@ -406,7 +406,6 @@
 .course-card-intro h3 { margin: .5rem 0; font-size: clamp(1rem, 1.8vw, 1.5rem); }
 .course-number { display: inline-grid; place-items: center; background: var(--color-brand); color: white; border-radius: 50%; width: 2rem; height: 2rem; font-weight: 700; }
 .course-mode { font-size: .9rem; letter-spacing: .04em; padding: .3rem .7rem; }
-.course-description { text-align: center; font-weight: 700; }
 .course-schedule-heading { display: block; text-align: center; font-size: 1.15rem; }
 .course-dates { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .4rem; }
 .course-dates li { border-radius: 999px; padding: .35rem .6rem; background: var(--color-sage-strong); color: var(--color-canopy); text-align: center; font-weight: 700; }
@@ -425,9 +424,28 @@
 .peace-dimension-links a { display: flex; align-items: center; justify-content: center; padding: .7rem .65rem; min-height: var(--touch); background: var(--color-sage-strong); color: var(--color-canopy); font-weight: 700; text-decoration: none; }
 .peace-dimension-links a:hover { background: white; }
 .peace-dimension-links span { margin-inline-end: .35rem; }
-.peace-quote { margin: 2rem auto; font-weight: 700; max-width: 38rem; padding: 0 1rem; }
-.peace-quote span { display: block; }
-.peace-quote::before { content: '“'; display: block; font-size: 3rem; line-height: .7; color: #d7ecc0; }
+.peace-quote {
+  position: relative;
+  margin: 2rem auto;
+  max-width: 62rem;
+  font-size: clamp(1rem, 1.85vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.85;
+  text-align: center;
+  padding: 1.8rem clamp(1.9rem, 5vw, 4.6rem) 2.35rem;
+}
+.peace-quote span { display: block; overflow-wrap: anywhere; }
+.peace-quote::before, .peace-quote::after {
+  position: absolute;
+  color: #fff;
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 6.5vw, 5rem);
+  line-height: 1;
+  pointer-events: none;
+}
+.peace-quote::before { content: '“'; inset: .8rem auto auto 0; }
+.peace-quote::after { content: '”'; inset: auto 0 -.5rem auto; }
 @media (min-width: 720px) { .peace-dimension-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .seed-banner { margin: 0; }
 .seed-banner img { width: 100%; height: auto; border-radius: var(--radius-md); }
@@ -479,8 +497,6 @@
 #courses .course-card-intro { min-width: 0; }
 #courses .course-card .body { padding: clamp(1.1rem, 2.5vw, 1.8rem); }
 #courses .course-card { padding-bottom: 0; border-top: 3px solid var(--color-brand); }
-#courses .course-enrollment .note { margin-top: .7rem; }
-#courses .course-description { line-height: 1.6; }
 #courses .course-dates li { border-radius: .7rem; font-weight: 400; border: 1px solid rgba(8,77,50,.07); }
 #courses .course-benefits h3 { font-size: var(--text-lg); }
 #courses .course-benefits ul { margin-bottom: 0; }
@@ -489,7 +505,7 @@
 #peace .peace-intro { max-width: 48rem; line-height: 1.8; }
 #peace .peace-dimension-links a { border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,.2); text-align: center; min-width: 0; }
 #peace .peace-dimension-links a span { flex-shrink: 0; }
-#peace .peace-quote { border-top: 1px solid rgba(255,255,255,.25); padding-top: 1.5rem; }
+#peace .peace-quote { border-top: 1px solid rgba(255,255,255,.25); }
 #seed-bank .seed-banner { max-width: 62rem; margin-inline: auto; }
 #seed-bank .seed-banner img { box-shadow: var(--shadow-soft); }
 .section-action { text-align: center; margin: 1.5rem 0 0; }
@@ -529,7 +545,6 @@
 }
 @media (min-width: 900px) {
   #courses .course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
-  #courses .course-description { min-height: 3.2em; }
   #courses .course-dates { min-height: 15.7rem; align-content: start; }
 }
 @media (max-width: 899px) {

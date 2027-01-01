@@ -1,5 +1,6 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
+import ContactDetails from '../../../components/layout/ContactDetails.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { site } from '../../../data/site';
@@ -20,16 +21,10 @@ const copy = t(locale);
   heading={copy.contactUs}
 >
   <div class="prose">
-    <p>
-      {copy.phone}: <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
-    </p>
+    <ContactDetails locale={locale} />
     <p>
       {copy.facebook}:
       <a href={site.contact.facebookUrl} rel="noopener noreferrer">{site.contact.facebookLabel}</a>
     </p>
-    <p>
-      {copy.locationLabel}: {copy.locationValue}
-    </p>
-
   </div>
 </InnerPage>

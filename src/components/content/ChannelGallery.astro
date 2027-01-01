@@ -1,0 +1,373 @@
+---
+import type { Locale } from '../../data/site';
+import { channelGalleryCopy, channelVideos } from '../../data/channel-videos';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = channelGalleryCopy[locale];
+const first = channelVideos[0]!;
+---
+
+<div class="channel-gallery" data-channel-gallery>
+  <div class="channel-gallery-stage">
+    <div class="channel-gallery-screen" data-channel-screen>
+      <div class="channel-gallery-cover" data-channel-cover>
+        <img data-channel-poster src={first.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+        <a
+          class="channel-gallery-play"
+          data-channel-play
+          data-play-label={copy.play}
+          href={first.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${copy.play}: ${first.title[locale]}`}
+        >
+          <span class="channel-play-icon" aria-hidden="true"></span>
+          {copy.play}
+        </a>
+      </div>
+    </div>
+    <div class="channel-gallery-meta">
+      <h3 data-channel-title aria-live="polite" aria-atomic="true">{first.title[locale]}</h3>
+      <a class="channel-source" data-channel-source href={first.url} target="_blank" rel="noopener noreferrer">
+        <span data-channel-source-label>{copy.open} {first.provider}</span> <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="channel-carousel" role="group" aria-label={copy.list}>
+    <button
+      class="channel-carousel-arrow channel-carousel-prev"
+      type="button"
+      data-channel-prev
+      aria-label={copy.previous}
+      aria-controls="mfs-channel-videos"
+      hidden
+    ><span aria-hidden="true">‹</span></button>
+
+    <ul class="channel-carousel-track" id="mfs-channel-videos" data-channel-track>
+      {channelVideos.map((video, index) => (
+        <li class="channel-carousel-item">
+          <a
+            class="channel-thumbnail"
+            data-channel-item
+            data-video-id={video.id}
+            data-title={video.title[locale]}
+            data-embed={video.embedUrl}
+            data-poster={video.poster}
+            data-thumbnail={video.thumbnail}
+            data-source-label={`${copy.open} ${video.provider}`}
+            aria-current={index === 0 ? 'true' : undefined}
+            href={video.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="channel-thumb-media">
+              <img src={video.thumbnail} alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              <span aria-hidden="true" class="channel-thumb-play"></span>
+            </div>
+            <div class="channel-thumb-info">
+              <span class="channel-thumb-title">{video.title[locale]}</span>
+              <span class="channel-thumb-provider">{video.provider}</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <button
+      class="channel-carousel-arrow channel-carousel-next"
+      type="button"
+      data-channel-next
+      aria-label={copy.next}
+      aria-controls="mfs-channel-videos"
+      hidden
+    ><span aria-hidden="true">›</span></button>
+  </div>
+</div>
+
+<script>
+  import { initChannelGalleries } from '../../scripts/channel-gallery';
+  initChannelGalleries();
+</script>
+
+<style>
+  .channel-gallery {
+    width: 100%;
+    max-width: 62rem;
+    margin: 1.75rem auto 2rem;
+    min-width: 0;
+  }
+
+  .channel-gallery-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: #0b2419;
+  }
+
+  .channel-gallery-cover {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    background: linear-gradient(145deg, var(--color-canopy), #0b2419);
+  }
+
+  .channel-gallery-cover[hidden] { display: none; }
+
+  .channel-gallery-cover::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgba(6, 30, 18, .26), rgba(6, 30, 18, .12));
+    content: '';
+    pointer-events: none;
+  }
+
+  .channel-gallery-cover img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .channel-gallery-cover img[hidden], .channel-thumb-media img[hidden] { display: none; }
+
+  .channel-gallery-screen :global(iframe) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .channel-gallery-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: .65rem 1.3rem;
+    min-height: var(--touch);
+    border-radius: 999px;
+    background: var(--color-canopy);
+    color: white;
+    border: 1px solid rgba(255,255,255,.75);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 5px 22px rgba(0,0,0,.25);
+  }
+
+  .channel-gallery-play:hover,
+  .channel-gallery-play:focus-visible {
+    color: white;
+    background: var(--color-brand);
+    outline-color: white;
+  }
+
+  .channel-play-icon,
+  .channel-thumb-play::after {
+    display: block;
+    width: 0;
+    height: 0;
+    border-top: .42rem solid transparent;
+    border-bottom: .42rem solid transparent;
+    border-left: .65rem solid currentColor;
+  }
+
+  .channel-gallery-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    padding: 1rem 0 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: .9rem;
+  }
+
+  .channel-gallery-meta h3 {
+    flex: 1 1 24rem;
+    margin: 0;
+    min-width: 0;
+    font-size: var(--text-lg);
+    text-wrap: pretty;
+  }
+
+  .channel-source {
+    flex: 0 0 auto;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .channel-source:hover { text-decoration: underline; }
+
+  .channel-carousel {
+    display: grid;
+    grid-template-columns: var(--touch) minmax(0,1fr) var(--touch);
+    align-items: center;
+    gap: .65rem;
+  }
+
+  .channel-carousel-track {
+    --visible-videos: 4;
+    --thumb-gap: .8rem;
+    display: flex;
+    gap: var(--thumb-gap);
+    min-width: 0;
+    margin: 0;
+    padding: .3rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: .3rem;
+    scrollbar-width: none;
+  }
+
+  .channel-carousel-track::-webkit-scrollbar { display: none; }
+
+  .channel-carousel-item {
+    flex: 0 0 calc((100% - (var(--visible-videos) - 1) * var(--thumb-gap)) / var(--visible-videos));
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .channel-thumbnail {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: var(--color-ink);
+    text-decoration: none;
+    background: var(--color-paper);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+
+  .channel-thumbnail[aria-current="true"] {
+    border-color: var(--color-brand);
+    background: var(--color-sage-strong);
+    box-shadow: 0 0 0 1px var(--color-brand);
+  }
+
+  .channel-thumbnail:hover {
+    color: var(--color-canopy);
+    border-color: var(--color-brand);
+  }
+
+  .channel-thumb-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-canopy);
+  }
+
+  .channel-thumb-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .channel-thumb-play {
+    position: absolute;
+    inset: auto .5rem .5rem auto;
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: rgba(8,77,50,.88);
+    color: white;
+    pointer-events: none;
+  }
+  .channel-thumb-play::after {
+    content: '';
+    border-top-width: .28rem;
+    border-bottom-width: .28rem;
+    border-left-width: .44rem;
+    margin-left: .1rem;
+  }
+
+  .channel-thumb-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: .65rem .65rem .55rem;
+  }
+
+  .channel-thumb-title {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .channel-thumb-provider {
+    margin-top: auto;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
+
+  .channel-carousel-arrow {
+    display: grid;
+    place-items: center;
+    min-width: var(--touch);
+    min-height: var(--touch);
+    padding: 0;
+    background: var(--color-paper);
+    color: var(--color-canopy);
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    font: inherit;
+    font-size: 1.85rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .channel-carousel-arrow[hidden] { display: none; }
+  .channel-carousel-arrow:disabled { opacity: .4; cursor: default; }
+  .channel-carousel-arrow:not(:disabled):hover { color: white; background: var(--color-canopy); }
+
+  /* Non-JS visitors retain access to the original links and native scrolling. */
+  .channel-carousel-track { grid-column: 2; }
+
+  @media (max-width: 780px) {
+    .channel-carousel-track { --visible-videos: 3; }
+  }
+
+  @media (max-width: 600px) {
+    .channel-carousel { grid-template-columns: 1fr 1fr; gap: .45rem; }
+    .channel-carousel-track { --visible-videos: 2; --thumb-gap: .55rem; grid-column: 1/-1; grid-row: 1; }
+    .channel-carousel-prev { grid-row: 2; grid-column: 1; justify-self: end; }
+    .channel-carousel-next { grid-row: 2; grid-column: 2; justify-self: start; }
+    .channel-gallery-play { padding: .5rem 1rem; }
+    .channel-gallery-meta { padding-block: .8rem; }
+    .channel-gallery-meta h3 { font-size: var(--text-md); }
+    .channel-thumb-info { padding: .45rem .5rem; }
+    .channel-thumb-title { font-size: var(--text-xs); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .channel-gallery-play, .channel-thumbnail, .channel-carousel-arrow {
+      transition: background-color var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+    }
+    .channel-thumb-media img { transition: transform var(--dur-med) var(--ease); }
+    .channel-thumbnail:hover .channel-thumb-media img { transform: scale(1.035); }
+  }
+</style>
