@@ -1,24 +1,33 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
-import { t } from '../../../i18n';
+import { contactFormCopy } from '../../../data/contact-form';
+import { site } from '../../../data/site';
 
 export function getStaticPaths() {
   return localePaths();
 }
 
 const locale = requireLocale(Astro.params.lang);
-const copy = t(locale);
+const copy = contactFormCopy[locale];
 ---
 
 <InnerPage
   locale={locale}
-  title={copy.metaPrivacyTitle}
-  description={copy.metaPrivacyDescription}
+  title={copy.privacyTitle}
+  description={copy.privacyPurpose}
   canonicalPath={`/${locale}/privacy/`}
-  heading={copy.privacyUnavailable}
+  heading={copy.privacyTitle}
 >
   <div class="prose">
-    <p>{copy.privacyUnavailableBody}</p>
+    <h2>{copy.privacyPurposeTitle}</h2>
+    <p>{copy.privacyPurpose}</p>
+    <h2>{copy.privacyDataTitle}</h2>
+    <p>{copy.privacyData}</p>
+    <h2>{copy.privacyStorageTitle}</h2>
+    <p>{copy.privacyStorage}</p>
+    <h2>{copy.privacyContactTitle}</h2>
+    <p>{copy.privacyContact}</p>
+    <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
   </div>
 </InnerPage>

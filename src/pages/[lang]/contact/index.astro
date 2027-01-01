@@ -1,6 +1,8 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
 import ContactDetails from '../../../components/layout/ContactDetails.astro';
+import ContactForm from '../../../components/content/ContactForm.astro';
+import { contactFormCopy } from '../../../data/contact-form';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { site } from '../../../data/site';
@@ -11,6 +13,7 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.lang);
 const copy = t(locale);
+const formCopy = contactFormCopy[locale];
 ---
 
 <InnerPage
@@ -20,11 +23,24 @@ const copy = t(locale);
   canonicalPath={`/${locale}/contact/`}
   heading={copy.contactUs}
 >
-  <div class="prose">
-    <ContactDetails locale={locale} />
-    <p>
-      {copy.facebook}:
-      <a href={site.contact.facebookUrl} rel="noopener noreferrer">{site.contact.facebookLabel}</a>
-    </p>
+  <div class="contact-layout">
+    <section class="contact-info" aria-labelledby="contact-details-heading">
+      <h2 id="contact-details-heading">{formCopy.details}</h2>
+      <ContactDetails locale={locale} />
+      <p>
+        {copy.facebook}:
+        <a href={site.contact.facebookUrl} rel="noopener noreferrer">{site.contact.facebookLabel}</a>
+      </p>
+    </section>
+    <ContactForm locale={locale} />
   </div>
 </InnerPage>
+
+
+<style>
+  .contact-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(1.4rem,4vw,2.5rem); align-items: start; max-width: 68rem; margin-inline: auto; }
+  .contact-info { background: var(--color-sage); border-radius: var(--radius-lg); padding: clamp(1.2rem,3.5vw,2.1rem); border: 1px solid var(--color-line); overflow-wrap: anywhere; }
+  .contact-info h2 { margin: 0 0 1.1rem; font-size: var(--text-xl); color: var(--color-canopy); }
+  .contact-info p:last-child { margin-bottom: 0; }
+  @media (min-width: 850px) { .contact-layout { grid-template-columns: minmax(0, .85fr) minmax(0,1.5fr); } }
+</style>
