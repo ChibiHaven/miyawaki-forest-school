@@ -43,6 +43,38 @@ if (heroVideo && heroToggle && heroVideo.dataset.src) {
 const header = document.querySelector<HTMLElement>('[data-header]');
 const overlay = header?.dataset.overlay === 'true';
 
+// Keep a decorative reading-progress indicator in the shared sticky header.
+const scrollProgress = header?.querySelector<HTMLElement>('[data-scroll-progress]');
+const scrollProgressFill = scrollProgress?.querySelector<HTMLElement>('[data-scroll-progress-fill]');
+if (scrollProgress && scrollProgressFill) {
+  const syncScrollProgress = () => {
+    const root = document.scrollingElement ?? document.documentElement;
+    const max = root.scrollHeight - root.clientHeight;
+    scrollProgress.hidden = max <= 0;
+    const progress = max > 0 ? Math.min(1, Math.max(0, root.scrollTop / max)) : 0;
+    scrollProgressFill.style.transform = `scaleX(${progress})`;
+  };
+  let queued = false;
+  const scheduleScrollProgress = () => {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(() => {
+      queued = false;
+      syncScrollProgress();
+    });
+  };
+  syncScrollProgress();
+  window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
+  window.addEventListener('resize', scheduleScrollProgress, { passive: true });
+  window.addEventListener('pageshow', scheduleScrollProgress);
+  window.addEventListener('load', scheduleScrollProgress);
+  if ('ResizeObserver' in window) {
+    const contentObserver = new ResizeObserver(scheduleScrollProgress);
+    contentObserver.observe(document.body);
+    contentObserver.observe(document.documentElement);
+  }
+}
+
 function syncHeader() {
   if (!header || !overlay) return;
   const solid = window.scrollY > 24;
