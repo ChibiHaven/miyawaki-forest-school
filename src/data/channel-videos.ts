@@ -23,7 +23,7 @@ function youtube(id: string, title: LocalizedTitle): ChannelVideo {
   };
 }
 
-const facebookPoster = assetUrl('/media/video/mfs-hero-poster.jpg');
+const facebookPoster = assetUrl('/media/video/mfs-hero-poster-0407.jpg');
 
 // Editorial order: the first entry becomes the initial featured video.
 // Only the player for the currently selected and explicitly played item loads.
