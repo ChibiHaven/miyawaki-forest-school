@@ -1,16 +1,14 @@
 ---
 import { contactEndpoint, contactFormCopy } from '../../data/contact-form';
-import { site, withBase, type Locale } from '../../data/site';
+import { site, type Locale } from '../../data/site';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = contactFormCopy[locale];
-const privacyUrl = withBase('/privacy/', locale);
 ---
 
 <section class="contact-form-card" aria-labelledby="contact-form-title">
   <h2 id="contact-form-title">{copy.heading}</h2>
-  <p class="contact-required">{copy.required}</p>
   <form
     action={contactEndpoint}
     method="post"
@@ -54,13 +52,6 @@ const privacyUrl = withBase('/privacy/', locale);
         <label for="mfs-contact-message">{copy.message} <span aria-hidden="true">*</span></label>
         <textarea id="mfs-contact-message" name="message" rows="6" required maxlength="3000"></textarea>
       </div>
-      <div class="contact-privacy">
-        <label for="mfs-contact-privacy">
-          <input id="mfs-contact-privacy" name="privacy" type="checkbox" value="yes" required />
-          <span>{copy.acknowledgement} <span aria-hidden="true">*</span></span>
-        </label>
-        <a href={privacyUrl} target="_blank" rel="noopener noreferrer">{copy.privacy} <span aria-hidden="true">↗</span></a>
-      </div>
     </fieldset>
     <div class="contact-form-actions">
       <button class="contact-send" type="submit" disabled data-contact-send>{copy.send}</button>
@@ -78,8 +69,7 @@ const privacyUrl = withBase('/privacy/', locale);
 
 <style>
   .contact-form-card { padding: clamp(1.2rem, 3.6vw, 2.4rem); background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); min-width: 0; }
-  h2 { font-size: var(--text-xl); margin: 0 0 .45rem; color: var(--color-canopy); text-wrap: balance; }
-  .contact-required { margin: 0 0 1.25rem; font-size: var(--text-sm); color: var(--color-muted); }
+  h2 { font-size: var(--text-xl); margin: 0 0 1.25rem; color: var(--color-canopy); text-wrap: balance; }
   fieldset { padding: 0; margin: 0; border: none; min-width: 0; display: grid; gap: 1.15rem; }
   .contact-field, .contact-field-row { display: grid; gap: .45rem; min-width: 0; }
   .contact-field-row { gap: 1.15rem; grid-template-columns: minmax(0, 1fr); }
@@ -89,10 +79,6 @@ const privacyUrl = withBase('/privacy/', locale);
   .contact-field input, .contact-field textarea { display: block; width: 100%; min-width: 0; min-height: 3rem; padding: .7rem .85rem; border: 1px solid var(--color-line); border-radius: var(--radius-sm); font: inherit; font-size: 1rem; color: var(--color-ink); background: var(--color-white); }
   .contact-field textarea { min-height: 9rem; resize: vertical; }
   .contact-field input:focus, .contact-field textarea:focus { border-color: var(--color-brand); outline: 2px solid var(--color-focus); outline-offset: 1px; }
-  .contact-privacy { padding-block-start: .9rem; border-top: 1px solid var(--color-line); font-size: var(--text-sm); }
-  .contact-privacy label { display: flex; gap: .65rem; align-items: flex-start; line-height: 1.65; }
-  .contact-privacy input { flex: 0 0 1.2rem; width: 1.2rem; height: 1.2rem; margin: .15rem 0 0; accent-color: var(--color-brand); }
-  .contact-privacy a { display: inline-block; margin: .45rem 0 0 1.85rem; text-underline-offset: .2em; font-weight: 700; }
   .contact-form-actions { display: flex; justify-content: center; margin-top: 1.6rem; }
   .contact-send { background: var(--color-brand); color: var(--color-white); padding: .85rem 2rem; min-height: var(--touch); border: 0; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; transition: background var(--dur-fast) var(--ease); }
   .contact-send:hover:not(:disabled) { background: var(--color-canopy); }

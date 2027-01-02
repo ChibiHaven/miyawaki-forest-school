@@ -1,6 +1,7 @@
 ---
 import { footerLinks, navHref } from '../../data/navigation';
-import { localeMeta, locales, site, type Locale } from '../../data/site';
+import { localeMeta, locales, site, withBase, type Locale } from '../../data/site';
+import { contactFormCopy } from '../../data/contact-form';
 import { t } from '../../i18n';
 import BrandLockup from './BrandLockup.astro';
 import ContactDetails from './ContactDetails.astro';
@@ -98,7 +99,27 @@ function localeHref(next: Locale): string {
           ))
         }
       </p>
-      <p>© {copy.copyright}</p>
+      <p class="footer-legal">
+        <span>© {copy.copyright}</span>
+        <a href={withBase('/privacy/', locale)}>{contactFormCopy[locale].privacy}</a>
+      </p>
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-legal {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem .8rem;
+  }
+  .footer-legal a {
+    font-size: var(--text-xs);
+    text-decoration: none;
+  }
+  .footer-legal a:hover,
+  .footer-legal a:focus-visible {
+    text-decoration: underline;
+  }
+</style>
