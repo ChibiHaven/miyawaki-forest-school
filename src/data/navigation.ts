@@ -100,9 +100,19 @@ export const primaryNav: NavItem[] = [
   },
 ];
 
-// Keep the footer synchronized with the desktop and mobile navigation.
+// Footer key links follow the main navigation, except instructors and schedule.
+// Those destinations stay in the header, courses menu, and page content.
+const footerExcludedIds = new Set(['instructors', 'schedule']);
+
 export const footerLinks: NavItem[] = primaryNav.flatMap((item) =>
-  item.children ? [item, ...item.children.filter((child) => child.path !== item.path)] : [item],
+  item.children
+    ? [
+        item,
+        ...item.children.filter(
+          (child) => child.path !== item.path && !footerExcludedIds.has(child.id),
+        ),
+      ]
+    : [item],
 );
 
 export function navHref(item: NavItem, locale: Locale): string {

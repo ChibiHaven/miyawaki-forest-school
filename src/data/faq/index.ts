@@ -14,7 +14,7 @@ export const faqContent: Record<Locale, FaqCategory[]> = { th, en, zh, ja };
 
 export const faqCopy = {
   th: {
-    title: 'คำถามที่พบบ่อย (FAQ)',
+    title: 'FAQ',
     contact: 'ติดต่อโรงเรียน',
     schedule: 'กำหนดการอบรม',
     register: 'สมัครเข้าร่วมหลักสูตร',
@@ -24,18 +24,18 @@ export const faqCopy = {
     sdgs: 'UN SDGs',
   },
   en: {
-    title: 'Frequently Asked Questions (FAQ)',
+    title: 'FAQ',
     contact: 'Contact the school', schedule: 'Training schedule',
     register: 'Register for a course', ebooks: 'E-books',
     news: 'Activities & News', peace: 'Six Dimensions of Peace', sdgs: 'UN SDGs',
   },
   zh: {
-    title: '常见问题 (FAQ)',
+    title: 'FAQ',
     contact: '联系学校', schedule: '培训日程', register: '报名参加课程',
     ebooks: '电子书', news: '活动与新闻', peace: '和平的六个维度', sdgs: 'UN SDGs',
   },
   ja: {
-    title: 'よくある質問 (FAQ)',
+    title: 'FAQ',
     contact: '学校へのお問い合わせ', schedule: '研修日程', register: '講座へのお申し込み',
     ebooks: '電子書籍', news: '活動とニュース', peace: '平和の六つの次元', sdgs: 'UN SDGs',
   },
