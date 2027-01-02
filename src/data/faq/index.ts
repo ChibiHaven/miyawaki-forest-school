@@ -79,7 +79,7 @@ export function faqGroupsForPage(locale: Locale, canonicalPath: string): Context
   if (route.startsWith('about/founder')) {
     selection = [{ id: 'founder' }];
   } else if (route === 'about' || route.startsWith('about/')) {
-    selection = [{ id: 'about' }, { id: 'founder' }];
+    selection = [{ id: 'about' }];
   } else if (route.startsWith('programs/onsite')) {
     selection = [{ id: 'onsite' }];
   } else if (route.startsWith('programs/online')) {
@@ -88,7 +88,9 @@ export function faqGroupsForPage(locale: Locale, canonicalPath: string): Context
     selection = [{ id: 'onsite', indices: [1, 2, 4] }, { id: 'online', indices: [0, 2, 3] }];
   } else if (route.startsWith('programs/ebooks')) {
     selection = [{ id: 'online', indices: [1, 3, 4] }];
-  } else if (route === 'programs' || route.startsWith('programs/')) {
+  } else if (route === 'programs') {
+    selection = [{ id: 'onsite' }, { id: 'online' }, { id: 'founder' }];
+  } else if (route.startsWith('programs/')) {
     selection = [{ id: 'onsite' }, { id: 'online' }];
   } else if (route === 'peace' || route.startsWith('peace/')) {
     selection = [{ id: 'peace' }];

@@ -1,12 +1,10 @@
 ---
 import InnerPage from '../../../components/layout/InnerPage.astro';
 import ProtectedText from '../../../components/content/ProtectedText.astro';
-import ImportedRecord from '../../../components/content/ImportedRecord.astro';
 import { localePaths, requireLocale } from '../../../lib/locale';
 import { t } from '../../../i18n';
 import { assetUrl, withBase } from '../../../data/site';
 import { schoolStory } from '../../../data/school-story';
-import { getImportedRecord, recordsForSection } from '../../../data/imported-records';
 
 export function getStaticPaths() {
   return localePaths();
@@ -22,8 +20,6 @@ const photoAlt = {
   ja: ['竹林の苗木のそばに立つ僧侶と受講者', '森林の中で集合写真を撮る受講者', 'ミヤワキ森林学校の修了証を手にした受講者と僧侶'],
 }[locale];
 const navigationLabel = { th: 'เนื้อหาในหน้านี้', en: 'On this page', zh: '本页内容', ja: 'このページの内容' }[locale];
-const founding = getImportedRecord('mfs-foundation-2026');
-const timelineRecords = recordsForSection('timeline').filter((record) => record.id !== 'mfs-foundation-2026');
 const aboutDimensions = story.dimensions.slice(0, 3);
 ---
 
@@ -88,14 +84,6 @@ const aboutDimensions = story.dimensions.slice(0, 3);
       {story.closing.map((paragraph) => <p>{paragraph}</p>)}
       <div class="story-actions">
         <a class="btn" href={withBase('/peace/', locale)}>{copy.peaceLink}</a>
-      </div>
-    </section>
-
-    <section class="story-reading story-records prose" id="timeline">
-      <h2><ProtectedText text={copy.timelineHeading} /></h2>
-      <div class="imported-list">
-        <ImportedRecord record={founding} locale={locale} />
-        {timelineRecords.map((record) => <ImportedRecord record={record} locale={locale} />)}
       </div>
     </section>
   </article>
@@ -164,7 +152,6 @@ const aboutDimensions = story.dimensions.slice(0, 3);
   }
   .story-reading { width: 100%; max-width: var(--measure); margin-inline: auto; }
   .story-reading > h2 { margin-top: 0; text-align: center; }
-  .story-records { max-width: 52rem; }
   .story-dimension {
     border-top: 1px solid var(--color-line);
     padding-top: 1.4rem;
